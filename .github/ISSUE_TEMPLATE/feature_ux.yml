@@ -1,0 +1,60 @@
+name: 功能需求 / 交互优化
+description: 向 DrugLab 提出新功能、界面体验优化或自动化测试/维护任务（供 OpenAI Dots 接单迭代）
+title: "[Feat/UX] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 需求类型
+      options:
+        - UX 交互与展示优化 (ux)
+        - 新功能开发 (feature)
+        - 测试补全 / 代码清理 / 文档维护 (chore)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 双向筛选（靶点预测 / 化合物筛选）
+        - 分子对接与构象审核
+        - 分子动力学与后处理
+        - 成药性评价（ADMET）
+        - 结构优化
+        - 数据检索 / 导入导出 / 报告
+        - 打包 / CI / 自动化测试
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 背景痛点与期望目标
+      placeholder: 说明当前哪里不好用，或希望新增什么能力
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准（做到什么算完成）
+      placeholder: |
+        - [ ] 页面/接口行为满足...
+        - [ ] 保持现有数据与历史记录兼容...
+        - [ ] 补充对应自动化回归测试并通过 CI
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: risk
+    attributes:
+      label: 是否可能触及高风险审批区（供 Dot 提前识别）
+      options:
+        - label: 涉及 SQLite 表结构或存量数据迁移
+        - label: 涉及 v9api.py / v9link.py / v9_patch/ 真实计算调用协议
+        - label: 涉及账号权限、TLS/局域网监听或 updater/ 升级回退逻辑
+        - label: 均不涉及（低风险改动）

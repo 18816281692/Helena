@@ -1,0 +1,72 @@
+name: 台式机实测 Bug 反馈
+description: 反馈在台式机 E:\DrugLab_051 或笔记本浏览器使用过程中遇到的报错、异常或结果问题
+title: "[Bug] "
+labels: ["bug-desktop"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认日志与截图已完成脱敏（不要粘贴私钥、账号密码或私有化合物/原始实验数据）。
+        提交后 OpenAI Dots 会按仓库 `AGENTS.md` 在独立分支复现并提交修复 PR。
+
+  - type: input
+    id: version
+    attributes:
+      label: 当前 DrugLab 版本
+      placeholder: 例如 0.6.18
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 双向筛选（靶点预测 / 化合物筛选）
+        - 分子对接与构象审核（PoseBusters / 位点）
+        - 分子动力学与后处理（PoseGate / MM/GBSA）
+        - 成药性评价（ADMET）
+        - 结构优化
+        - 数据检索与中英文/编号合并
+        - 账号权限 / 局域网 TLS / 队列调度
+        - 升级与回退脚本（Update / Rollback）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 简述你的操作顺序与所选工具/参数
+      placeholder: |
+        1. 打开研究工作台，选择...
+        2. 提交任务后...
+        3. 查看结果页时出现...
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 实际现象 vs 期望结果
+      placeholder: |
+        实际现象：...
+        期望结果：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏后的报错信息 / 日志 / 截图
+      description: 可粘贴脱敏后的控制台报错、网页提示或直接拖入脱敏截图
+      render: text
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已确认不包含账号密码、私钥证书、catalog.sqlite3 或未脱敏私有实验数据
+          required: true
