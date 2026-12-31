@@ -1,0 +1,66 @@
+name: DrugLab CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_release_zip:
+        description: "Build DrugLab update zip artifact"
+        type: boolean
+        default: false
+      from_version:
+        description: "Source baseline version in updater/baselines/ (e.g. 0.6.18; leave empty for auto)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Repo Checks & Isolated Upgrade Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run repository syntax, JS, unit tests & hygiene checks
+        run: python -B scripts/check_repo.py
+
+      - name: Run isolated upgrade / rollback / tamper-guard verification
+        run: python -B scripts/stage_verify.py
+
+      - name: Build release update package (on tag or manual trigger)
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.build_release_zip == true
+        run: |
+          VERSION="$(tr -d '\r\n' < VERSION)"
+          FROM_VER="${{ inputs.from_version }}"
+          if [ -n "$FROM_VER" ]; then
+            python -B scripts/build_update.py --version "$VERSION" --from-version "$FROM_VER"
+          else
+            python -B scripts/build_update.py --version "$VERSION"
+          fi
+
+      - name: Upload update package artifact
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.build_release_zip == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: druglab-update-package
+          path: |
+            dist/DrugLab_*_Update.zip
+            dist/DrugLab_*_Update.zip.sha256
+          if-no-files-found: error

@@ -1,0 +1,4 @@
+key,name,cas,cid,chembl,aliases
+CHEMBL25,阿司匹林,50-78-2,2244,CHEMBL25,Aspirin|乙酰水杨酸|ASA
+CHEMBL113,咖啡因,58-08-2,2519,CHEMBL113,Caffeine|咖啡碱
+CHEMBL112,对乙酰氨基酚,103-90-2,1983,CHEMBL112,Acetaminophen|Paracetamol|扑热息痛

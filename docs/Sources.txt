@@ -1,0 +1,21 @@
+﻿DrugLab 0.5.1 数据来源、范围及再利用
+
+1. ChEMBL, EMBL-EBI. Release ChEMBL_37.
+https://www.ebi.ac.uk/chembl/
+https://www.ebi.ac.uk/chembl/api/data/molecule.json?max_phase=4&only=molecule_chembl_id,pref_name&limit=1000&offset=0
+按 offset 逐页，按 ChEMBL ID 去重核对。4,225 条。筛选 max_phase=4 不意味着当前获准上市，也不能作为临床依据。收录名称和编号，未附活性、三维结构、靶点或治疗主张。将名称及标识转换为 SQLite 表。ChEMBL 子集及其改编按 CC BY-SA 3.0 提供。
+https://creativecommons.org/licenses/by-sa/3.0/
+阿司匹林、咖啡因、对乙酰氨基酚补充既有 V0.5.0 公开示例的编号和中文名。参考 PubChem https://pubchem.ncbi.nlm.nih.gov/compound/2244 、/2519 和 /1983。只有这三条预填 CAS、CID。可由获授权的数据文件补录，须按来源核对。
+
+2. UniProt Consortium, UniProtKB 2026_04. CC BY 4.0
+https://www.uniprot.org/help/license
+https://creativecommons.org/licenses/by/4.0/
+https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=proteome:UP000005640&fields=accession,id,gene_primary,protein_name,organism_id,xref_pdb
+https://rest.uniprot.org/uniprotkb/stream?format=tsv&query=proteome:UP000000589&fields=accession,id,gene_primary,protein_name,organism_id,xref_pdb
+直接按上述 proteome 查询，未限制 reviewed 或每基因一个代表。核对物种和条目 ID 唯一性，转换为 SQLite 索引。人类 263,886 条，小鼠 228,903 条。补充旧版 Trp53 别名。查询集包含大量未审阅条目，不能按基因数、独立折叠结构数或已审核蛋白数解读。PDB 交叉引用不代表结构质量和适用性。未附序列、异构体全集或结构文件。数据从来源提取并重排，无原作者背书。各子集分别遵循各自许可。
+初始批次时间为编制数据库时的时间。baseline.json 记录各文件摘要及初始库 SHA-256。化合物摘要基于拼接后的编号与名称 JSON，蛋白摘要基于原始 TSV。
+
+3. Windows x64 embeddable CPython 3.13.17, Python Software Foundation.
+https://www.python.org/downloads/release/python-31317/
+SHA-256 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+许可见 app/runtime/LICENSE.txt。python313._pth 增加 .. 以导入同包应用模块。原工作台演示数据的出处见其“功能设计”。

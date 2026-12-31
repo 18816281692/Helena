@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DrugLab · 任务平台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#182846;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;padding:8px 14px;border:1px solid #d8e0ec;border-radius:8px;background:white;min-width:0}button,a{cursor:pointer}button:hover,button.active{color:#2351dc;border-color:#93afff;background:#f0f5ff}button:disabled{opacity:.5;cursor:default}.primary,.primary:hover{background:#2c59dc;color:white;border-color:#2c59dc}.primary:hover{background:#1e46c2}a{color:#2359d7;text-decoration:none}a:hover{text-decoration:underline}
+header{background:#112846;color:white}header>div,main{width:min(1320px,94vw);margin:auto}header>div,.line,.spread,nav,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{height:68px}header b{font-size:22px;letter-spacing:-.6px}header a,header span{color:#c8dbfc}header a{margin-left:auto}header i{background:#3065ef;border-radius:9px;padding:5px;height:36px;display:flex}main{padding:28px 0 50px}.spread{justify-content:space-between}.sub,p,small{color:#627591}small{font-size:12px}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:17px}p{margin-top:6px}section,article,.card,dialog{border:1px solid #dfe6f0;background:white;border-radius:13px;box-shadow:0 3px 12px #15274404}article{padding:20px}#cards{display:grid;gap:15px;grid-template-columns:repeat(4,1fr);margin:21px 0}.card{display:block;text-align:left;padding:17px 20px}.card.active{box-shadow:inset 0 0 0 1px #4166ea;border-color:#4166ea;background:white}.card strong{display:block;font-size:29px;letter-spacing:-.6px;margin:3px 0}.card svg{width:21px;height:21px;color:#3863de;float:right}.card small{display:block}
+nav{border-bottom:1px solid #e7edf7;padding:0 14px;gap:4px}nav button,nav button.active,nav button:hover{border:none;border-radius:0;background:white;padding:15px 16px;border-bottom:3px solid transparent}nav button.active{color:#214bd1;font-weight:bold;border-bottom-color:#305ef5}.pad{padding:19px 22px}.wrap{overflow:auto;max-height:56vh}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:12px 18px;border-bottom:1px solid #edf1f7}td{max-width:350px;overflow-wrap:anywhere}th{font-weight:500;font-size:13px;background:#f6f8fc;white-space:nowrap;color:#53688a;position:sticky;top:0;z-index:1}tr:hover{background:#f8faff}td:first-child{font-weight:600;color:#2253bf;white-space:nowrap}.clip{display:block;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plain{border:none;padding:3px;color:#214bd1;background:none}.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;background:#dff5ee;color:#126756;border-radius:7px;font-size:13px}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.warn{background:#fff3d9;color:#8c5911}
+#search{flex:1;min-width:190px;max-width:510px}#search input{flex:1}.tip{background:#eef4ff;color:#435d89;padding:12px 16px;border-radius:9px;margin:16px 0;overflow-wrap:anywhere}#message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193151;color:white;padding:12px 18px;z-index:4;border-radius:10px;max-width:90vw}#message:empty{display:none}dialog{width:min(650px,94vw);color:inherit;padding:23px;overflow-wrap:anywhere}dialog::backdrop{background:#14284266}dialog form{float:right}dialog p{white-space:pre-wrap}label{display:grid;gap:6px}#inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}#inputs input{width:100%}.muted{margin:18px 0;font-size:13px;color:#64768f;overflow-wrap:anywhere}#login{max-width:540px;margin:8vh auto}#login input{flex:1}#status{font-size:13px}body.busy{cursor:progress}body.busy main{pointer-events:none;opacity:.76}code{color:#304467;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #aac3ff}
+@media(max-width:900px){#cards{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:13px}.card strong{font-size:23px}header>div{height:auto;padding:12px 0}.pad{padding:14px}nav button{padding:11px 8px}nav{padding:0 4px}td,th{padding:10px}.clip{max-width:160px}#inputs{grid-template-columns:1fr}}
+#demo{border:1px solid #83a5e5;background:#234a83;color:#fff;padding:7px 15px;border-radius:9px;font-weight:600}#demo:hover{background:#305db0;text-decoration:none}#demo:focus-visible{outline:3px solid white}
+</style></head><body>
+<header><div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></i><b>DrugLab</b><span>0.6.18</span><div id="switcher" hidden><button data-a="rsDesk">研究工作台</button><button data-a="rsOt612">疾病靶点</button><button data-a="rsList">任务中心</button><button data-a="rsResults">结果中心</button><button data-a="rsQueue">计算队列</button><button data-a="rsUpdates">更新中心</button><button data-a="rsCatalog" class="active">数据库管理</button></div><div id="identity" hidden></div></div></header>
+<main><style>
+header>div{height:auto;min-height:68px;padding-block:10px}#identity{display:flex;margin-left:auto;align-items:center;gap:8px}#identity button{background:transparent;color:white;border:1px solid #547298;font-size:13px;padding:7px 12px}
+#login{max-width:920px;width:min(920px,100%);padding:0;display:grid;grid-template-columns:40% 1fr;margin:clamp(20px,8vh,90px) auto;border-radius:20px;overflow:hidden;border:1px solid #e0e7f1;background:#fff;box-shadow:0 20px 60px #1a426312}
+#login[hidden],#identity[hidden],header [hidden]{display:none!important}
+.dlArt{background:#132f56;color:white;display:flex;flex-direction:column;padding:44px 34px 30px;overflow:hidden}
+.dlArt h1{font-size:clamp(24px,2.55vw,32px);letter-spacing:1px;margin:18px 0 8px;color:white}.dlArt p{color:#b8cef4;line-height:1.9;font-size:14px}.dlArt small{color:#9ed8fc;font-weight:600;letter-spacing:1.3px}
+.dlArt svg{margin:auto -46px;min-height:190px}.dlPanel{padding:46px clamp(24px,5vw,60px);align-self:center}
+.dlPanel h2{font-size:26px;margin:0 0 10px}.dlPanel p,.dlPanel label{line-height:1.65;font-size:14px}
+#auth{display:grid;gap:13px;margin:22px 0 10px}#auth label,.acFields label{display:grid;gap:5px;color:#284164;font-weight:500}
+#auth input,.acFields input,.acFields select{width:100%;min-width:0;height:42px;padding:9px 11px;font:inherit;font-size:14px}
+#auth button{margin-top:6px;height:45px}.dlPanel .plain{padding:6px 0;color:#2455d2;border:none;background:white}
+#accountHint,#acMsg{color:#ad3819;white-space:pre-wrap;overflow-wrap:anywhere}.acFields{display:grid;gap:14px;margin:18px 0}.acFields label{font-size:14px}
+dialog.acWide{width:min(950px,96vw);max-height:90vh}dialog.acWide .wrap{max-height:52vh}#content .acFields p{margin:0}#content .acFields code{user-select:all}#content .acFields small{line-height:1.8}
+@media(max-width:730px){#login{grid-template-columns:1fr;margin-top:0}.dlArt{padding:22px}.dlArt h1{font-size:22px;margin:8px 0}.dlArt svg,.dlArt p{display:none}.dlPanel{padding:26px}#identity{margin:0}header #demo{display:none}}
+</style>
+<article id="login" hidden>
+<div class="dlArt"><small>DRUGLAB　/　研究工作台</small><h1>实验室研究空间</h1><p>浏览化合物与蛋白质目录，管理个人任务和课题组共享记录。</p>
+<svg viewBox="0 0 420 240" fill="none" aria-hidden="true">
+<g stroke="#719add" stroke-width="1.3"><path d="M0 70L64 32L126 68V140L64 176L0 140ZM126 68L188 32L250 68V140L188 176L126 140M250 68L312 32L374 68V140L312 176L250 140M64 176V248M188 176V248M312 176V248M374 68L436 32M374 140L436 176" opacity=".36"/>
+<path d="M0 140L64 176L126 140V68L188 32L250 68V140L312 176L374 140L436 176M126 140L188 176L250 140" stroke="#7ad9da" stroke-width="2.6"/></g>
+<g fill="#79e6db"><circle cx="64" cy="176" r="5"/><circle cx="126" cy="68" r="6"/><circle cx="188" cy="176" r="5"/><circle cx="250" cy="68" r="6"/><circle cx="374" cy="140" r="5"/></g>
+<g fill="#458aff" stroke="#c7dfff" stroke-width="2"><circle cx="126" cy="140" r="11"/><circle cx="250" cy="140" r="8"/><circle cx="312" cy="176" r="11"/><circle cx="188" cy="32" r="8"/></g></svg>
+<small id="deviceLabel">专用局域网</small></div>
+<div class="dlPanel" id="acPanel"></div></article>
+
+<div id="work" hidden><div class="spread"><div><h1>数据库概览</h1><p id="path"></p></div><div class="line" id="status"></div></div>
+<div id="cards"></div><section><nav id="nav"></nav><div id="body"></div></section><div class="muted">当前库收录身份与结构索引，包含未审阅条目。蛋白条目数与基因数不同。仅部分化合物含 CAS 和 CID。可在研究工作台核对 V9 目录支持的条目。</div></div></main>
+<dialog id="detail"><form method="dialog"><button>关闭</button></form><div id="content"></div></dialog>
+<div id="message" role="status"></div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const keys=['compound','human','mouse'],names=['化合物库','人类蛋白质库','小鼠蛋白质库'],notes=['ChEMBL 37 · 名称与编号','UniProt · 物种 9606','UniProt · 物种 10090'],tabs=['检索记录','导入与更新','批次与版本','备份与恢复','数据来源']
+let token=sessionStorage.getItem('dl54')||'',group=keys[0],tab=0,q='',offset=0,view,timer,preview
+const btn=(s,a,v='',cls='')=>'<button type="button" data-a="'+a+'" data-v="'+esc(v)+'" class="'+cls+'">'+esc(s)+'</button>'
+const link=(name,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(name)+' ↗</a>'
+const table=(cols,rows)=>'<div class="wrap"><table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function msg(s){$('message').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('message').textContent='',6500)}
+async function api(op,d={}){
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-DrugLab':token},body:JSON.stringify({op,...d})})
+ const data=await r.json()
+ if(r.status===401){leave();throw Error('会话已结束，请重新登录')}
+ if(!r.ok)throw Error(data.error||'请求失败')
+ return data
+}
+async function guard(f){if(document.body.className)return;document.body.className='busy';try{await f()}catch(e){msg(e.message)}finally{document.body.className=''}}
+const num=n=>n.toLocaleString('en-US'),clip=s=>'<span class="clip" title="'+esc(s)+'">'+esc(s||'—')+'</span>'
+const glyph='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>'
+async function refresh(){
+ view=await api('list',{group,q,offset,openView:!view})
+ $('work').hidden=false;$('login').hidden=true;identity();$('switcher').hidden=false
+ $('path').textContent=(view.local?'本机服务 · ':'局域网 · ')+view.root+'　/　SQLite · '+(view.size/1048576).toFixed(1)+' MiB'
+ $('status').innerHTML='<span class="badge '+(view.left?'warn':'')+'">'+(view.left?'维护开放 · 最长 '+Math.ceil(view.left/60)+' 分钟':'维护保护已开启')+'</span>'+(view.local?btn(view.left?'立即保护':'开放维护','lock'):'')+btn('刷新','refresh')
+ $('cards').innerHTML=keys.map((k,i)=>'<button data-a="group" data-v="'+k+'" class="card '+(group===k?'active':'')+'">'+glyph+names[i]+'<strong>'+num(view.counts[k]||0)+'</strong><small>'+notes[i]+'</small></button>').join('')+'<div class="card">数据库所在盘可用<strong>'+(view.space/1073741824).toFixed(1)+' GiB</strong><small>备份与数据库共用磁盘</small></div>'
+ $('nav').innerHTML=tabs.map((n,i)=>(i===3&&!view.local||i===1&&view.me.role!=='admin')?'':btn(n,'tab',i,tab===i?'active':'')).join('')
+ draw()
+}
+function draw(){
+ preview=null
+ const c=group==='compound',title=names[keys.indexOf(group)]
+ if(tab===0){
+ $('body').innerHTML='<div class="pad spread"><form id="search" class="line"><input id="q" aria-label="检索记录" placeholder="'+(c?'名称、ChEMBL、已收录的 CAS 或 CID':'基因名、UniProt ID、PDB ID 或蛋白名称')+'" value="'+esc(q)+'"><button class="primary">检索</button>'+btn('清空','clear')+(c?btn('结构检索（相似性/子结构/骨架）','rsChemSearch611'):'')+'</form><span>'+title+' · '+num(view.total)+' 条</span></div>'+
+ table(c?['编号','分子名称','CAS','PubChem CID','来源','操作']:['UniProt ID','基因','蛋白名称','PDB ID','来源','操作'],view.rows.map((r,i)=>[esc(r[0]),...(c?[clip(r[1]),esc(r[2]||'—'),esc(r[3]||'—')]:[clip(r[5]),clip(r[1]),clip(r[7])]),clip(r[9]),'<div class="buttons">'+(c?btn('分子档案','rsChemProfile67',r[0],'plain'):'')+btn('查看','row',i,'plain')+(view.me.role==='guest'?'':btn('带入任务','rsBring',i,'plain'))+'</div>']))+
+ '<div class="pad spread"><small>'+(view.total?'第 '+(offset+1)+' – '+(offset+view.rows.length)+' 条':'未找到匹配记录，请核对物种、来源或编号')+'</small><div class="line">'+(offset?btn('上一页','prev'):'')+(view.more?btn('下一页','next'):'')+'</div></div>'
+ }else if(tab===1){
+ $('body').innerHTML='<div class="pad"><div class="spread"><h2>导入至'+title+'</h2><a href="/'+group+'.csv" download>下载 CSV 模板 ↓</a></div><div class="tip">UTF-8 CSV 或 TSV，最多 10 万行、20 MiB。请保留模板表头并替换示例。'+(c?'编号为稳定主键，缺省时优先用 CID、ChEMBL ID 或 CAS。':'物种 tax 须为 '+(group==='human'?'9606':'10090')+'，以 UniProt 编号为主键。')+' 同编号更新会替换整行，包括留空的字段。更新前建议备份。</div><div id="inputs"><label>资料来源<input id="source" maxlength="100" placeholder="例如内部登记表"></label><label>版本或日期<input id="rev" maxlength="80" placeholder="填写批次标识"></label><label>文件<input type="file" id="file" accept=".csv,.tsv,.txt"></label></div>'+btn('预览并检查','preview','','primary')+'<p>保护期间只允许小批次。超过 100 条或 10 万字符须先在台式机开放维护。请勿导入敏感数据。</p><div id="report"></div></div>'
+ }else if(tab===2){
+ $('body').innerHTML='<div class="pad spread"><h2>全部库 · 最近 25 批</h2>'+(view.local&&view.history[0][0]>3?btn('撤回最近一批','rollback'):'')+'</div>'+table(['登记时间','目标库','来源','版本','新增','更新','摘要'],view.history.map(r=>[esc(r[1]),names[keys.indexOf(r[2])],clip(r[3]),clip(r[4]),r[5],r[6],clip(r[7])]))+'<p class="pad">初始库不可撤回。摘要使用 SHA-256，用户批次按解码后的 UTF-8 文本计算。撤回前自动创建备份。</p>'
+ }else if(tab===3){
+ $('body').innerHTML='<div class="pad"><div class="spread"><h2>台式机本地备份</h2>'+btn('创建备份','backup','','primary')+'</div><p>位置：'+esc(view.root)+'\\backups。恢复前自动备份现状。请另存到独立介质，保留配套校验文件。此处仅备份 SQLite 目录库，不包括浏览器演示数据。</p><div class="tip">维护默认关闭。请确认没有正在运行的模拟后再开放。发现已知模拟进程或 WSL 活动时暂缓维护。此检测不能覆盖全部模拟软件。</div></div>'+table(['备份文件','操作'],view.backups.map(n=>[esc(n),btn('恢复此备份','restore',n)]))+(view.backups.length?'':'<p class="pad">还没有备份。</p>')
+ }else{
+ $('body').innerHTML='<div class="pad"><h2>随安装包提供的离线资料</h2><p>'+link('ChEMBL 37','https://www.ebi.ac.uk/chembl/')+' · max_phase=4 的名称与编号子集。按 CC BY-SA 3.0 提供。三条记录补充了来自 PubChem 及旧版示例的名称、CAS 和 CID。该筛选条件不能证明当前上市状态。</p><p>'+link('UniProt','https://www.uniprot.org/')+' · 2026_04，按 UP000005640 和 UP000000589 查询的条目。含未审阅和相关条目，按 CC BY 4.0 提供。仅收录标识和元数据，不含序列、结构坐标或已验证的结合位点。</p><p>数据随包离线提供。更新中心可按公开编号补齐中英文名、CAS、CID 和缺失的主基因名。联网补缺需核对候选、备份后入库。详情见安装目录 Sources.txt。</p></div>'
+ }
+}
+function row(i){
+ const r=view.rows[i],fields=['主键','名称','CAS','PubChem CID','ChEMBL','基因名','UniProt','PDB 编号','别名与条目名','来源','版本']
+ $('content').innerHTML='<h2>'+esc(r[0])+'</h2>'+r.map((v,i)=>v?'<p><b>'+fields[i]+'</b>　'+esc(v)+'</p>':'').join('')+(group==='compound'?'<div class="buttons" style="margin:12px 0">'+btn('打开独立分子档案（2D/3D / 指纹 / 骨架 / 关系）','rsChemProfile67',r[0],'primary')+'</div>':'')+'<div class="tip">'+(r[6]?link('UniProt','https://www.uniprot.org/uniprotkb/'+encodeURIComponent(r[6])):'')+(r[4]?link('ChEMBL','https://www.ebi.ac.uk/chembl/explore/compound/'+encodeURIComponent(r[4])):'')+(r[3]?'　'+link('PubChem','https://pubchem.ncbi.nlm.nih.gov/compound/'+encodeURIComponent(r[3])):'')+'</div>'
+ $('detail').showModal()
+}
+async function action(a,v){
+ if(a.startsWith('ac'))return accountAction(a,v)
+ if(a.startsWith('rs'))return researchAction(a,v)
+ if(a==='row')return row(+v)
+ if(a==='tab'){tab=+v;return refresh()}
+ if(a==='group'||a==='clear'){if(a==='group')group=v;q='';offset=0;if(tab!==1)tab=0}
+ if(a==='next')offset+=25
+ if(a==='prev')offset=Math.max(0,offset-25)
+ if(a==='lock'){
+  if(view.left||confirm('请确认台式机空闲且没有模拟任务。开放维护 15 分钟，允许大批量导入及本机备份和恢复。'))await api('lock',{enable:!view.left})
+ }
+ if(a==='preview'){
+  const file=$('file').files[0]
+  if(!file||file.size>20*1024*1024)throw Error('请选择 20 MiB 以内的文件')
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+  preview=await api('preview',{group,text,source:$('source').value,rev:$('rev').value})
+  let p=preview
+  $('report').innerHTML='<div class="tip">新增 '+p.new+'　更新 '+p.updated+'　重复 '+p.duplicate+'　冲突 '+p.conflict+'　异常 '+p.invalid+'</div>'+(p.issues.length?table(['行号','前 15 项异常'],p.issues.map(x=>[x[0],esc(x[1])])):'')+(p.sample.length?table(['前 5 项','原名称','新名称'],p.sample.map(r=>r.map(esc))):'')+(p.ticket?'<div class="pad">'+btn('确认入库','commit','','primary')+'</div>':'<p>未写入数据。请先处理异常或检查是否全部重复。</p>')
+  return
+ }
+ if(a==='commit'){
+  if(!preview||!confirm('确认写入 '+(preview.new+preview.updated)+' 条？其中 '+preview.updated+' 条将整行替换。'))return
+  msg((await api(a,{ticket:preview.ticket,update:true})).message);tab=2
+ }
+ if(['rollback','restore','backup'].includes(a)){
+  if(a!=='backup'&&!confirm(a==='restore'?'确认用 '+v+' 恢复整个目录库？将自动备份当前状态。':'确认撤回最新用户批次？将自动创建备份。'))return
+  msg((await api(a,{name:v,batch:view.history[0][0]})).message)
+ }
+ await refresh()
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)guard(()=>action(b.dataset.a,b.dataset.v))})
+document.addEventListener('input',e=>{if(e.target.closest('#inputs')){preview=null;$('report').innerHTML=''}})
+document.addEventListener('submit',e=>{
+ if(e.target.id==='auth'){e.preventDefault();guard(()=>enter(e.target.dataset.mode))}
+ if(e.target.id==='search'){e.preventDefault();q=$('q').value.trim();offset=0;guard(refresh)}
+})
+const roles={admin:'管理员',research:'研究人员',guest:'访客'}, states={pending:'待审核',active:'已启用',disabled:'已停用'}
+let initInfo,accountsList,accessInfo,sharedId
+function field(id,title,type='text',limit=50,auto='off',hint=''){
+ return '<label>'+title+'<input id="'+id+'" type="'+type+'" autocomplete="'+auto+'" maxlength="'+limit+'" placeholder="'+esc(hint)+'" required'+(type==='password'?' minlength="15"':'')+'></label>'
+}
+const passFields=()=>field('acPass','新密码','password',128,'new-password','15–128 个字符')+field('acConfirm','再次输入新密码','password',128,'new-password')
+function matchPass(){
+ const password=$('acPass').value
+ if(password!==$('acConfirm').value)throw Error('两次密码不一致')
+ return password
+}
+function welcome(mode,notice=''){
+ $('login').hidden=false
+ $('deviceLabel').textContent=initInfo.local?'本机管理入口':'专用局域网 · HTTPS'
+ const title={login:'账号登录',apply:'申请账号',setup:'创建首位管理员',reset:'重设密码',wait:'等待管理员初始化'}
+ const hint={login:initInfo.local?'使用个人账号进入工作台。':'请先核对台式机窗口中的证书指纹。',apply:'提交后由管理员核实身份、角色和课题组。',setup:'仅本机可操作。历史任务将归此账号管理，请妥善保管密码。',reset:'请联系管理员核实身份后领取一次性重置凭据，15 分钟内有效。',wait:'请管理员先在台式机打开本机管理页，完成后刷新此页。'}
+ const first=mode==='setup',app=mode==='apply',inbox=mode==='login',reset=mode==='reset'
+ $('acPanel').innerHTML='<h2>'+title[mode]+'</h2><p>'+hint[mode]+'</p>'+(mode==='wait'?btn('刷新','acRetry'):
+ '<form id="auth" data-mode="'+mode+'">'+field('acName','用户名','text',32,'username','字母开头，3–32 位')+
+ (app||first?field('acReal','姓名'):'')+(app?field('acTeam','申请加入的课题组','text',40)+field('acWhy','申请用途','text',180):'')+
+ (reset?field('acTicket','一次性重置凭据','text',90):'')+(inbox?field('acPass','密码','password',128,'current-password'):passFields())+
+ '<button class="primary">'+({login:'登录',apply:'提交申请',setup:'创建管理员',reset:'保存新密码'})[mode]+'</button></form>'+
+ '<div class="spread">'+(inbox?btn('申请账号','acPage','apply','plain')+btn('忘记密码','acPage','reset','plain'):first?'':btn('返回登录','acPage','login','plain'))+'</div>')+'<p role="status" id="accountHint"></p>'
+ $('accountHint').textContent=notice
+}
+async function enter(mode){
+ try{
+  const d={login:$('acName').value.trim(),password:mode==='login'?$('acPass').value:matchPass()}
+  if($('acReal'))d.name=$('acReal').value
+  if(mode==='apply'){d.team=$('acTeam').value;d.purpose=$('acWhy').value}
+  if(mode==='reset')d.ticket=$('acTicket').value.trim()
+  const out=await api('auth.'+mode,d)
+  if(mode==='login'){
+   token=out.token;sessionStorage.setItem('dl54',token)
+   $('acPanel').innerHTML=''
+   await refresh();await researchAction('rsList','')
+  }else welcome('login',out.message)
+ }catch(e){if($('accountHint'))$('accountHint').textContent=e.message;else msg(e.message)}
+}
+function identity(){
+ const u=view.me
+ $('identity').hidden=false
+
+ $('identity').innerHTML=(u.role==='admin'?btn('账号管理','acUsers'):'')+btn(u.name+' · '+roles[u.role],'acProfile')+btn('退出','acExit')
+ document.querySelector('[data-a="rsQueue"]').hidden=u.role==='guest'
+ document.querySelector('[data-a="rsDesk"]').hidden=u.role==='guest'
+}
+function acModal(title,html,wide=false){
+ $('detail').classList.toggle('acWide',wide)
+ $('content').innerHTML='<h2>'+esc(title)+'</h2>'+html+'<p id="acMsg" role="status"></p>'
+ if(!$('detail').open)$('detail').showModal()
+}
+$('detail').addEventListener('close',()=>{$('detail').classList.remove('acWide');if($('acMsg'))$('content').innerHTML=''})
+function opts(a,b){return Object.entries(a).map(([k,v])=>'<option value="'+esc(k)+'" '+(k===b?'selected':'')+'>'+esc(v)+'</option>').join('')}
+async function users(log=false){
+ accountsList=await api('auth.users')
+ const pending=accountsList.users.filter(x=>x.state==='pending').length
+ const heads='<div class="buttons" style="margin:14px 0">'+btn('账号与审批 · '+pending+' 待审核','acUsers','',log?'':'primary')+btn('操作日志','acLogs','',log?'primary':'')+'</div>'
+ const actions={'queue.start':'开始预测','queue.cancel':'取消排队','queue.pause':'暂停调度','queue.resume':'恢复调度','run.measure':'录入实测','run.retract':'撤回实测','run.export':'导出预测','auth.setup':'创建管理员','auth.apply':'申请账号','auth.manage':'更新权限','auth.login':'登录','auth.logout':'退出','auth.ticket':'签发重置凭据','auth.password':'修改密码','research.save':'保存任务','share.add':'新增共享','share.remove':'取消共享','run.link':'关联摘要','run.unlink':'取消关联','run.predict':'提交预测','run.refresh':'同步记录',commit:'导入目录',rollback:'撤回批次',lock:'调整维护状态',restore:'恢复目录',backup:'备份目录'}
+ acModal('账号管理',heads+(log?'<p>最近 80 条管理和任务操作</p>'+table(['时间','账号','操作','对象'],accountsList.logs.map(([at,who,event,target])=>[esc(at),esc(who),esc(actions[event]||event),esc(target)])):
+ table(['姓名 / 用户名','课题组','角色','状态','操作'],accountsList.users.map((u,i)=>[esc(u.name)+'<br><small>'+esc(u.login)+'</small>',esc(u.state==='pending'?u.requested:u.team||'—'),u.state==='pending'?'—':roles[u.role],states[u.state],u.role==='admin'?'主管理员':btn(u.state==='pending'?'审核':'管理','acEdit',i)]))),true)
+}
+function editUser(i){
+ const u=accountsList.users[i]
+ acModal('账号审核与权限','<div class="acFields"><p>'+esc(u.name)+' · '+esc(u.login)+' · '+states[u.state]+'</p><p>申请课题组　'+esc(u.requested)+'<br>申请用途　'+esc(u.purpose)+'</p>'+
+ '<label>角色<select id="acRole">'+opts({guest:'访客',research:'研究人员'},u.role)+'</select></label><label>核准课题组（选填）<input maxlength="40" id="acGroup" value="'+esc(u.team)+'" placeholder="请核实后填写完整组名"></label><small>组名完全一致的成员可浏览该组的共享任务。保存权限会让原会话失效。</small>'+
+ '<div class="buttons">'+btn('返回','acUsers')+btn(u.state==='pending'?'拒绝申请':'停用','acDisable',i)+(view.local&&u.state==='active'?btn('签发密码重置凭据','acTicket',i):'')+btn(u.state==='active'?'保存权限':'批准并启用','acAllow',i,'primary')+'</div></div>')
+}
+async function access(id,change){
+ sharedId=id
+ accessInfo=await api(change?'share.set':'share.list',{id,...change})
+ const teams=accessInfo.teams
+ acModal('任务共享 · '+id,'<div class="acFields"><p>共享对象可以查看、导出该任务的全部历史及后续版本、备注和已关联结果。取消共享后，已导出的文件仍由接收者持有。</p>'+
+ '<label>按用户名共享<input id="acWho" maxlength="32" placeholder="已获批的个人账号"></label>'+btn('添加只读账号','acAdd','user')+
+ (teams.length?'<label>按课题组共享<select id="acWhich">'+opts(Object.fromEntries(teams.map(t=>[t,t])))+'</select></label>'+btn('共享给全组成员','acAdd','team'):'')+
+ (accessInfo.grants.length?table(['方式','共享对象','操作'],accessInfo.grants.map((x,i)=>[x.kind==='user'?'个人':'课题组',esc(x.target),btn('取消共享','acRemove',i)])):'<p>当前未共享，仅所有者和管理员可见。</p>')+'</div>')
+}
+async function accountAction(a,v){
+ try{
+  if(a==='acPage')return welcome(v)
+  if(a==='acRetry')return location.reload()
+  if(a==='acExit'){
+   if(!confirm('退出账号？请先保存工作，台式机后台作业将继续。'))return
+   await api('auth.logout');return leave()
+  }
+  if(a==='acProfile')return acModal('个人账号','<div class="acFields"><p>'+esc(view.me.login)+' · '+roles[view.me.role]+' · '+esc(view.me.team||'未加入课题组')+'</p>'+field('acOld','原密码','password',128,'current-password')+passFields()+btn('修改密码并退出','acPassword','','primary')+'</div>')
+  if(a==='acPassword'){await api('auth.password',{old:$('acOld').value,password:matchPass()});return leave()}
+  if(a==='acUsers'||a==='acLogs')return await users(a==='acLogs')
+  if(a==='acEdit')return editUser(+v)
+  if(a==='acAllow'||a==='acDisable'){
+   const login=accountsList.users[+v].login
+   if(!confirm('确认'+(a==='acAllow'?'保存并启用':'停用')+'账号 '+login+'？'))return
+   await api('auth.manage',{login,role:$('acRole').value,team:$('acGroup').value.trim(),state:a==='acAllow'?'active':'disabled'})
+   return await users()
+  }
+  if(a==='acTicket'){
+   const login=accountsList.users[+v].login
+   if(!confirm('已核对 '+login+' 的身份，确认签发一次性重置凭据并注销其会话？'))return
+   const out=await api('auth.ticket',{login})
+   return acModal('密码重置 · '+login,'<div class="acFields">请仅当面交付本人。15 分钟内有效，关闭后无法再次查看。<code>'+esc(out.ticket)+'</code>'+btn('返回账号管理','acUsers')+'</div>')
+  }
+  if(a==='acShare')return await access(v)
+  if(a==='acAdd'){
+   const target=v==='team'?$('acWhich').value:$('acWho').value.trim()
+   if(target&&confirm('确认向'+(v==='team'?'整个课题组 ':'账号 ')+target+' 只读共享所有版本和结果？'))return await access(sharedId,{kind:v,target,enable:true})
+  }
+  if(a==='acRemove')return await access(sharedId,{...accessInfo.grants[+v],enable:false})
+ }catch(e){if($('detail').open&&$('acMsg'))$('acMsg').textContent=e.message;else msg(e.message)}
+}
+function leave(){sessionStorage.removeItem('dl54');token='';window.signedOut=true;location.replace('/')}
+async function boot(){
+ if(token){await refresh();return researchAction('rsList','')}
+ initInfo=await api('auth.status')
+ welcome(initInfo.setup?(initInfo.local?'setup':'wait'):'login')
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>guard(boot),{once:true});else guard(boot)
+
+</script><!--RESEARCH--></body></html>

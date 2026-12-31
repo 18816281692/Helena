@@ -1,0 +1,44 @@
+DrugLab V0.6.5 开发验收记录
+2026-12-29
+包名 DrugLab_065_Update.zip
+SHA-256 5aac49d5d1d0e26014faa25170596e4e65498a7a8ecc3617865e2b5621356bd7
+
+已通过
+• 在 0.6.3 和 0.6.4 安装副本运行实际更新与回退命令，核对应用文件、数据库、历史目录配置，重复运行安装程序。
+• 分别用开发目录与归档交付版的 V9 接口代码验证。读取本机开发副本的请求处理函数，合成参考目录与环境应答，使用隔离队列。对接和动力学请求进入队列后不启动引擎。
+• 真实 DrugLab HTTPS 测试账号与调度线程验证权限、版本隔离、提交回执、重复拦截、断线后人工恢复、终态结果写入。停用账号、未授权访问、外部模拟忙碌、同版本重复提交和来源变化均有测试。
+• 浏览器载入由升级后 HTML 生成的离线测试页面，检查方向切换保留清单、参考条目选择、参数恢复、计算量、公共工作区授权、进度自动切换、结果与动力学预检界面。
+• 原有数据库更新、历史查询与 ADMET 排队等功能完成回归测试。
+
+验收边界
+本次没有访问目标电脑。测试使用隔离目录和模拟数据，没有在原工作台启动真实计算。环境启动、原始结构可用性、实际动力学预检、现场性能和计算准确性需要在台式机验收。回执与进度样本只用于验证数据传递。
+
+构建与测试记录
+PASS trial install, rollback, reinstall, repeat, database/config hashes and script parsing
+PASS trial63 install, rollback, reinstall, repeat, database/config hashes and script parsing
+PASS UI forms, moderation, sharing, run modal and guest view
+PASS native V9 local route, /api/status, approved root, capabilities and admin opt-in
+PASS directional equivalence, retired module rejection, duplicate, ACL, busy, WSL and resource checks
+PASS original V9 submit_dock → inert queue, progress, restart, result receipt, no private logs
+PASS original MD submit envelope after fixture preflight, actor binding, single use, independent report and progress
+PASS dropped acknowledgement, explicit recovery, restart, disable, no double POST or source-catalog modification
+PASS legacy/current preflight flags, dual-engine envelope, offline final file fallback, changed installation lockout
+PASS read-only retired tasks and account recheck before handoff
+PASS live DrugLab background thread, real HTTPS user request and unassisted completion with inert V9 queue
+PASS native V9 local route, /api/status, approved root, capabilities and admin opt-in
+PASS directional equivalence, retired module rejection, duplicate, ACL, busy, WSL and resource checks
+PASS original V9 submit_dock → inert queue, progress, restart, result receipt, no private logs
+PASS original MD submit envelope after fixture preflight, actor binding, single use, independent report and progress
+PASS dropped acknowledgement, explicit recovery, restart, disable, no double POST or source-catalog modification
+PASS legacy/current preflight flags, dual-engine envelope, offline final file fallback, changed installation lockout
+PASS read-only retired tasks and account recheck before handoff
+PASS live DrugLab background thread, real HTTPS user request and unassisted completion with inert V9 queue
+PASS 061a field separation, absent evidence, version redaction and legacy snapshots
+PASS 061 history, protected report matching, metadata, source and duplicate guards, account revocation
+PASS screenshot case, invalid JSON, missing files, unknown status, pagination, configuration mismatch
+PASS review transitions/version, native discovery, scope, linkage & revocation
+PASS legacy reuse, raw recapture, blocked WSL, scheduler dispatch and shutdown
+PASS queue, resource gates, dedup, model validation, evidence, HTML, Excel, HTTP/TLS, bootstrap, old tasks and results, role isolation, private and group sharing, versions, revocation, reset, logout, persistent database hashes
+PASS package DrugLab_065_Update.zip 141283 5aac49d5d1d0e26014faa25170596e4e65498a7a8ecc3617865e2b5621356bd7 14 payload files
+Previous 063 160e2ffd7eef4b5c19dadafb6ae9c5f6867fb7658ba59806e225670dfe0a82df
+Previous 064 1b6c7151d85b6950b169011ffc1fd110489e4873e622b3e704f8dad34969e18f

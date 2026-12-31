@@ -1,0 +1,24 @@
+DrugLab 0.6.18　按所选计算类型拆分 PoseBusters / PoseGate 质检显示与判定
+
+适用版本：仅适用于原版 DrugLab 0.6.17 升级（基于 E:\DrugLab_051）。
+
+一、本次更新内容
+1. 仅运行分子对接（未选分子动力学且无关联动力学记录）：
+   • 仅运行并显示 PoseBusters 构象质检（隐藏 PoseGate 列与「部分通过」计数）。
+   • 结论直接由 PoseBusters 判定（通过 / 未通过 / 待核验），不再因未运行动力学 PoseGate 而停留在「部分通过」。
+2. 仅运行分子动力学：
+   • 动力学记录详情中仅显示对应的「PoseGate 构象审核（仅动力学）」卡片（不显示 PoseBusters）。
+3. 分子对接与分子动力学都运行（同时选中两者，或对接记录已关联同版本动力学记录）：
+   • 对接记录的质检表自动升级为「PoseGate + PoseBusters 统一构象质检」，同时显示两列。
+   • 若存在同构象的动力学记录，会自动把其预检返回（review65.poseGate）合并到对应行。
+   • 两者均通过时综合结论为「通过」，任一未通过为「未通过」，仅一项完成为「部分通过」。
+4. 队列环境卡片明确标注所属阶段：PoseBusters (对接) · PoseGate (动力学)。
+5. 压缩包内 v9_patch\ 同步收录加固版 apply_v9_poseqc_patch.py 与 pose_qc_runner.py（修复空路径判断、补全异常日志与受体查找）。
+
+二、安装方式
+1. 关闭正在运行的 DrugLab。
+2. 解压 DrugLab_0618_Update.zip 至 E:\DrugLab_051\（或任意临时目录）。
+3. 双击 Update_0618.cmd 执行升级，完成后重新启动 DrugLab。
+4. 如需回退，双击解压目录中的 Rollback.cmd。
+
+注：本更新不修改 WSL2 DockingMD GROMACS 环境，也不改动已有数据库记录。

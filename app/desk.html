@@ -1,0 +1,1984 @@
+<style>
+#switcher:not([hidden]){display:flex;gap:6px;margin-left:18px}
+#switcher button{color:#cddefa;background:transparent;border:1px solid transparent;padding:7px 14px}
+#switcher button:hover,#switcher button.active{color:white;background:#2a4669;border-color:#41628a}
+#demo:not([hidden]){font-size:13px;background:transparent;border-color:#50709a}
+body:has(#desk:not([hidden]))>main:not(#desk){display:none}#desk{padding-top:24px}
+.rModes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 12px}
+.rModes button{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:600;padding:15px 4px}
+.rModes button.active{background:#e8efff;border-color:#3f6aee;color:#214aca}
+.rModes svg{flex:none;stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+.rLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(328px,31%);gap:18px;align-items:start}
+#desk section{overflow:hidden;min-width:0}
+#desk td,#desk th{padding:11px 14px}
+#desk td{word-break:break-word}
+#desk td:first-child{white-space:normal}
+#desk td .clip{max-width:250px}
+#desk .pad{padding:16px 19px}
+#desk .wrap{max-height:54vh}
+#desk .muted{margin:0}
+#desk textarea{font:inherit;resize:vertical;min-height:70px;border:1px solid #d8e0ec;border-radius:8px;line-height:1.6;padding:8px 12px}
+#desk label{font-weight:600;margin-bottom:12px}
+#desk label input,#desk label textarea{font-weight:400;width:100%}
+#desk label textarea:focus{outline:2px solid #aac3ff}
+.rPicked{max-height:260px;overflow:auto;display:grid;gap:6px;margin:14px 0}
+.rPick{display:flex;align-items:center;gap:9px;background:#f4f7fc;border-left:3px solid #5479ed;border-radius:6px;padding:7px 9px;min-width:0}
+.rPick.human{border-left-color:#14927f}.rPick.mouse{border-left-color:#9057ce}
+.rPick>div{min-width:0;flex:1}.rPick button{padding:4px 5px;font-size:12px}
+.rPick .plain{display:block;text-align:left;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rPick small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rPick.changed{background:#fff3dc;border-left-color:#c87a0d}
+.rRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rRow input{flex:1;min-width:130px}
+.rGuide{border-radius:8px;color:#385885;background:#f0f5fc;padding:10px 13px;margin:12px 0;font-size:13px}
+.rEmpty{padding:31px 15px;color:#627591;text-align:center}
+.rS{color:#15765d;background:#e2f5eb;white-space:nowrap;font-size:12px;border-radius:6px;padding:4px 8px}
+.rSelected{background:#edf4ff}
+.rNotes{font-size:13px;line-height:1.75;color:#627591;margin-top:16px}
+.rSummary{background:#f9fbff;border-block:1px solid #e2e9f5}
+#rResults table{min-width:535px}
+#rList table{min-width:750px}
+#desk input[type=checkbox]{width:17px;height:17px;accent-color:#315fe0;cursor:pointer}
+#rFooter button.primary{flex:1}
+@media(max-width:1070px){.rModes{grid-template-columns:repeat(3,1fr)}#desk td .clip{max-width:180px}.rLayout{grid-template-columns:minmax(0,1fr) minmax(296px,33%)}}
+@media(max-width:840px){.rLayout{grid-template-columns:1fr}#switcher:not([hidden]){order:4;width:100%;margin:0;justify-content:space-between}#switcher button{flex:1;padding-inline:3px}header>div{height:auto;padding-block:12px}.rModes button{font-size:13px;gap:4px}.rModes svg{width:16px;height:16px}#desk .pad{padding:13px}}
+@media(max-width:480px){.rModes{grid-template-columns:repeat(2,1fr)}}
+dialog.runWide{width:min(910px,95vw);max-height:90vh;padding:23px}
+.runBlock{border:1px solid #dbe4f1;padding:15px 18px;border-radius:12px;margin:17px 0}
+.runBlock .rRow{margin-top:12px}.runRecord{margin:12px 0;background:#f7f9fe;padding:14px;border-radius:10px}
+.runRecord summary{font-weight:600;cursor:pointer}.runRecord .buttons{margin-top:12px}
+#runFeedback{color:#9b390e}#content>p{overflow-wrap:anywhere}#runPreview td:first-child,.runRecord td:first-child{white-space:normal}
+#runPreview .wrap,.runRecord .wrap{max-height:300px;background:white}
+.qBox{margin-top:18px;overflow:hidden}.qBox h2{padding:16px 22px 2px}.qBox .wrap{max-height:44vh}
+.qHead{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#142f51;color:#d9eafb;padding:19px 24px}.qHead strong{color:white;font-size:20px}.qHead b{font-size:22px;color:#a6f3e1}.qHead p{color:#d1e3fa;margin:5px 0 0}.qGrid{display:grid;grid-template-columns:repeat(5,1fr);padding:21px 0}.qMeter{padding:0 23px;border-right:1px solid #e3eaf5}.qMeter strong{display:block;font-size:24px;margin:5px 0;font-variant-numeric:tabular-nums}.qMeter small,.qFoot,.qEmpty,.qNote{font-size:13px;color:#576d88}.qBar{height:6px;border-radius:5px;overflow:hidden;background:#ebeff7;margin:9px 0}.qBar i{height:100%;display:block}.qFoot,.qEmpty{padding:14px 22px;border-top:1px solid #edf1f6}.qPolicy{margin:14px 0;font-size:13px}.qState{display:inline-block;font-size:13px;padding:4px 9px;border-radius:6px;color:#754208;background:#fff3da}.qState.live{color:#1755c0;background:#ebf2ff}.qState.done,.qPass{color:#08644f;background:#def7ee}.qState.bad,.qWarn{background:#fff0e7;color:#993908}.qNote{margin:10px 0;line-height:1.65}.qScope{border-left:3px solid #df943c;background:#fff8ec;padding:12px 16px;margin:14px 0}.qScope p{margin-bottom:0;color:#644816}.qPaper{border-left:4px solid #228873}.qBox summary,.qPolicy summary,.runRecord summary,.qPaper summary{cursor:pointer}.runRecord table{font-variant-numeric:tabular-nums}.runRecord td,.runRecord th{padding:11px 10px}.runRecord code{white-space:normal;font-size:12px;overflow-wrap:anywhere}.runRecord td details{max-width:210px;min-width:115px}.runRecord details small{white-space:normal;overflow-wrap:anywhere;line-height:1.65}.runRecord td:last-child{white-space:normal;min-width:104px}.predTitle{margin-top:18px}.qForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.qForm label{display:grid;gap:6px;min-width:0}.qForm input,.qForm select{width:100%;min-width:0}.qPaper .wrap{margin-bottom:15px}.qPaper td{white-space:normal;overflow-wrap:anywhere;max-width:190px}
+@media(max-width:960px){.qGrid{grid-template-columns:repeat(2,1fr);row-gap:20px}.qMeter{padding:0 16px}.qMeter strong{font-size:19px}.qForm{grid-template-columns:1fr}#switcher:not([hidden]){flex-wrap:wrap}}
+
+.plan60,.reviewBox60,.diagnose60,.history60{padding:16px 18px;border-radius:12px;border:1px solid #d4e2f2;background:#f5f9ff;margin:14px 0}
+.plan60{margin:0 18px}.plan60 h3,.reviewBox60 h3{margin:0;font-size:16px}.tools60{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.tools60 label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 10px;border:1px solid #dce2ec;border-radius:8px;background:white;color:#445773}
+.tools60 label:has(input:checked){background:#e6efff;color:#144cb7;border-color:#8eacf2}.tools60 input{width:16px;height:16px;margin:0;accent-color:#265be7}
+.reviewBox60{border-left:4px solid #255bc4}.reviewBox60 b,.review60{color:#1951b2}.review60{display:block;margin-bottom:6px}
+.reviewBox60 p,.plan60 p,.diagnose60 p{font-size:13px;line-height:1.65;margin:9px 0 0}.reviewBox60 label{display:grid;gap:6px;margin:14px 0;font-size:13px}.reviewBox60 input{width:100%;min-width:0}
+.reviewBox60 details,.history60 .wrap,.diagnose60 .wrap{margin:12px 0}.reviewBox60 td:last-child{white-space:normal;overflow-wrap:anywhere;max-width:380px}
+.history60 .wrap{max-height:290px}.history60 td,.diagnose60 td{padding:8px 10px}.reviewBox60 summary{cursor:pointer}.warn60{color:#94400f!important}
+#rList td:last-child{min-width:190px}#rList td{padding-inline:11px}#rList td small{line-height:1.8}#status60{width:auto}.reviewBox60 .buttons{flex-wrap:wrap}
+@media(max-width:720px){.plan60{padding:14px}.reviewBox60 input{font-size:13px}#status60{width:100%}}
+
+.audit60{margin:14px 0;padding:15px;background:#fff;border:1px solid #d5e2f2;border-radius:10px}
+.audit60 p{margin-top:7px;color:#324c72}.audit60 small{display:block;line-height:1.65;color:#516987}
+.count60{display:flex;flex-wrap:wrap;gap:10px 20px;margin:14px 0;border-block:1px solid #e5edf9;padding:11px 0}
+.py60{margin-top:12px;padding-top:12px;border-top:1px solid #d5e2f2}.py60 table{margin:8px 0;min-width:0;width:100%}.py60 td,.py60 th{padding:6px;font-size:12px;white-space:normal}.count60 b{font-size:19px;color:#1653bd;margin-left:5px}.audit60 .spread span{font-size:13px}
+.cards61{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.cards61 button{text-align:left;border-radius:12px;display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:white;box-shadow:0 3px 8px #31466a05}
+.cards61 button[aria-pressed=true],.cards61 button:hover{border-color:#3164eb;background:#f7faff}
+.cards61 small{font-size:14px;color:#3f557a}.cards61 strong{font-size:28px;font-variant-numeric:tabular-nums;color:#132948}
+.ledger61 .wrap{max-height:58vh}.ledger61 td{white-space:normal;overflow-wrap:anywhere}.ledger61 td:nth-child(2){min-width:180px}.ledger61 td:last-child{min-width:150px}.ledger61 td:first-child{max-width:250px}.ledger61 td small{font-variant-numeric:tabular-nums;color:#607595}
+#search61,#target61{flex:1;min-width:160px}.dup61{color:#5b439c}.fields61{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;padding:10px 2px}.fields61 b{display:block;margin-top:4px;overflow-wrap:anywhere}
+#content .note61{background:#fff6e6;color:#914714;padding:8px 10px;border-radius:6px}
+@media(max-width:1100px){#switcher:not([hidden]){order:4;width:100%;margin:0;overflow:auto}header>div{flex-wrap:wrap;height:auto;padding-block:10px}#switcher button{white-space:nowrap}}
+@media(max-width:660px){.cards61{grid-template-columns:1fr 1fr;gap:8px}.cards61 button{padding:12px}.cards61 strong{font-size:22px}}
+
+#upd62 section{margin:16px 0;background:#fff;border-radius:12px;border:1px solid #dfe7f2}#upd62 .pad{padding:20px}#upd62 fieldset{border:0;padding:0;margin:0}#upd62 h3{margin:0;font-size:16px}
+.u62grid,.u62cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.u62cols{grid-template-columns:1fr 1fr;margin:0}.u62grid>div{padding:16px;background:#f4f8ff;border-radius:10px}.u62grid strong{display:block;font-size:24px;margin:6px 0;font-variant-numeric:tabular-nums}.u62grid p,#upd62 p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.u62nav{margin:18px 0;padding-bottom:12px;border-bottom:1px solid #dae3f1}.u62tag,.g62A{color:#007968}.g62B{color:#2057a0}.g62C{color:#b15400}.g62D{color:#bd2831}
+#upd62 .u62opt,#upd62 .u62day{display:flex;align-items:center;gap:9px;margin:13px 0;min-height:34px}#upd62 .u62day{justify-content:space-between}.u62day input{width:76px}#upd62 td{white-space:normal;overflow-wrap:anywhere;max-width:380px}#upd62 summary{color:#2351ab;cursor:pointer}
+@media(max-width:1210px){#switcher:not([hidden]){order:4;width:100%;margin:0;overflow:auto}header>div{flex-wrap:wrap;height:auto;padding-block:10px}#switcher button{white-space:nowrap}}
+@media(max-width:750px){.u62grid,.u62cols{grid-template-columns:1fr}#upd62 .pad{padding:12px}#upd62 table{min-width:580px}}
+
+#upd62 .features63,#content .features63{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:10px;background:#f3f7fe;border-radius:10px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+#upd62 .entry63{margin-top:8px}#upd62 .entry63 label{display:grid;gap:6px;margin:8px 0}#upd62 .entry63 input,#upd62 .entry63 select{min-width:0;width:100%}
+.entry63 code,#content code{white-space:normal;overflow-wrap:anywhere}
+.chem63 .rRow{margin:14px 0}.chem63 .done63{padding:12px;color:#225ec1;background:#f1f6ff;border-radius:8px}
+.done63 strong{font-size:23px;margin-right:6px}#query63{flex:1;min-width:180px}
+#upd62 .chem63 input[hidden]{display:none}#upd62 .chem63 .wrap{max-height:52vh}#upd62 .chem63 td{word-break:normal}
+
+#upd62 .gaps64{border-top:3px solid #295cd8;margin:0 0 14px}
+#upd62 .gapline64{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 10px;border-top:1px solid #e1e8f4;border-bottom:1px solid #e1e8f4}
+#upd62 .gapline64>div{padding:13px 18px;border-left:1px solid #e1e8f4;display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center}
+#upd62 .gapline64>div:first-child{border:0;padding-left:0}
+#upd62 .gapline64 small{grid-column:1/-1;color:#506884;font-size:12px}
+#upd62 .gapline64 span{font-weight:650;color:#1d3350;font-size:14px}
+#upd62 .gapline64 b{font-size:21px;color:#174bb6;font-variant-numeric:tabular-nums}
+#upd62 .gaps64 p,#upd62 .legacy64 p{margin:4px 0}
+#upd62 .legacy64{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0;padding:14px 16px;background:#f1f6ff;border-left:3px solid #275de0;border-radius:4px}
+#upd62 .zh64,#content .zh64{padding:10px 12px;background:#edf8f6;color:#174d48;overflow-wrap:anywhere}
+#upd62 .gaps64 select{max-width:100%}
+@media(max-width:760px){#upd62 .gapline64{grid-template-columns:1fr}#upd62 .gapline64>div,#upd62 .gapline64>div:first-child{padding:10px 0;border:0;border-bottom:1px solid #e1e8f4}#upd62 .gapline64>div:last-child{border:0}}
+#upd62 .search64{margin:14px 0}
+#upd62 .search64 input{flex:1;min-width:160px}
+#upd62 .reasons64{border-top:1px solid #e3e9f6;padding-top:13px;margin-top:14px}
+#upd62 .reasons64 summary{font-weight:600}
+#upd62 .u62grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr))}
+#upd62 .entry63 .buttons button{white-space:normal}
+#upd62 .entry63{min-width:140px}
+
+.vBlock65{border-color:#c1d5f8;box-shadow:0 3px 10px #19398308}
+.vBlock65 h3,.bridge65 h2{margin:0}
+.bridge65{padding:19px 20px;margin-top:16px}
+.bridge65 .wrap{max-height:385px;border-top:1px solid #e5eaf4;margin-top:8px}
+.bridge65 td:first-child{white-space:normal}
+.dot65{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:#f0f3f8;color:#53657e;border-radius:18px;padding:5px 10px;white-space:nowrap}
+.dot65:before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor}
+.ready65{background:#e1f6f0;color:#00715e}
+.vBlock65>.spread{margin-bottom:16px}
+#dock65{margin:13px 0 0}
+.vPair65,.vGrid65{display:grid;gap:11px;align-items:start}
+.vPair65{grid-template-columns:1fr 1fr;margin-top:13px}
+.vPair65>div{border:1px solid #e0e8f4;border-radius:10px;padding:8px 12px;min-width:0}
+.vPair65 .spread{margin-bottom:5px}
+.vChoices65{max-height:177px;overflow:auto;padding-right:3px}
+#content .vChip65,#content .tick65{display:flex;align-items:center;gap:10px;color:#233857;font-size:13px;margin:5px 0;cursor:pointer;padding:8px;border-radius:7px;border:1px solid #e7ecf3;overflow-wrap:anywhere}
+#content .vChip65:hover,#content .vChip65:has(input:checked){background:#f0f5ff;border-color:#c6d6fa}
+.vChip65 small{display:block;font-weight:400;color:#5c7190;margin-top:2px}
+#content .vChip65 input,#content .tick65 input{width:16px;height:16px;flex:0 0 auto;margin:0;accent-color:#315dd9;padding:0}
+.vGrid65{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#content .vGrid65 label,#content .vMd65>label,#content .cfg65 label{display:block;margin:0;color:#435775;font-size:13px;min-width:0}
+#content .vGrid65 input,#content .vGrid65 select,#content .cfg65 input:not([type=checkbox]),#content .cfg65 select,#content .vMd65>label select{display:block;width:100%;font-size:13px;margin:5px 0 0;min-height:36px}
+#content .vGrid65 input[readonly]{background:#f1f4f8;color:#52627c}
+.vSubmit65,.vHeader65,.last65{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vSubmit65,.last65{padding:11px 13px;background:#f0f5ff;border-radius:8px;color:#24488e;margin:14px 0 8px;overflow-wrap:anywhere}
+.vHeader65{border-top:1px solid #e5eaf3;margin:13px 0 6px;padding-top:6px}
+.vMd65,.vRe65{border:1px solid #d6e2f1;padding:12px;margin:13px 0 0;border-radius:9px}
+.vMd65 summary,.vRe65 summary{font-weight:600;cursor:pointer;color:#254d9b}
+#content .vMd65>label,#content .cfg65 label,#content .tick65{margin:12px 0}
+.vProg65{padding:13px;border-radius:9px;background:#f1f6ff;margin-bottom:10px}
+.vProg65 progress{width:100%;height:10px;margin-top:10px;accent-color:#2756d3}
+#v9feedback65,.cfg65 [role=status]{color:#a7361d;white-space:pre-wrap}
+#v9feedback65:empty{display:none}
+.vApprove65{margin:14px 0}.vApprove65 .wrap{max-height:250px}
+.vBlock65 .buttons,.bridge65 .buttons{flex-wrap:wrap}
+.vBlock65 .sub65,.bridge65 .sub65,.cfg65 .sub65{color:#59708e;font-size:12.5px;line-height:1.7}
+#pick65{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+#pick65 .vChip65{margin:2px 0}
+.envGrid66{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.envItem66{border:1px solid #e2e9f5;border-radius:9px;padding:10px 12px;background:#f7faff;min-width:0;overflow-wrap:anywhere}
+.envItem66 small{display:block;font-size:12px;color:#5c7190;margin-bottom:4px}
+.envItem66 strong{display:block;font-size:13.5px;color:#17325c;line-height:1.45}
+.envItem66 span{display:block;font-size:12px;color:#526885;margin-top:3px;line-height:1.45}
+@media(max-width:750px){.vGrid65,.envGrid66{grid-template-columns:repeat(2,minmax(0,1fr))}.vPair65{grid-template-columns:1fr}dialog.runWide{padding:14px}.vChoices65{max-height:141px}.bridge65{padding:11px}.vSubmit65 strong{font-size:13px}}
+@media(max-width:490px){.rModes{grid-template-columns:repeat(3,minmax(0,1fr))}.rModes svg{display:none}.rModes button{font-size:13px}.vGrid65,#pick65,.envGrid66{grid-template-columns:1fr}.vPair65>div{padding:7px}.vSubmit65 button{width:100%}}
+
+/* DrugLab 0.6.7: 1A molecule profile & 6-tab ADMET/druggability evaluation */
+.evalGate67{margin:10px 0;padding:12px 14px;border:1px solid #d5e2f2;border-radius:10px;background:#f8fbff}
+.evalGate67 summary{cursor:pointer;font-weight:600;color:#1d4a8a}
+.evalLists67{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.evalLists67>div{background:#fff;border:1px solid #e2eaf5;border-radius:8px;padding:10px;font-size:13px}
+.evalLists67 ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+.evalOk67{color:#0e6f56}.evalEx67{color:#9a3e0d}
+.evalBar67{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.evalTabs67{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;border-bottom:1px solid #d9e3f0;padding-bottom:8px}
+.evalTabs67 button{padding:6px 12px;border-radius:7px;background:#f2f6fc;border:1px solid #d5e0f0;color:#27446d;font-weight:600;font-size:13px}
+.evalTabs67 button.active{background:#2152be;border-color:#2152be;color:#fff}
+.evalMolRow67{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f6f9fe;border:1px solid #dce6f5;border-radius:10px;padding:10px 12px;margin:10px 0}
+.evalThumb67{width:118px;height:82px;background:#fff;border:1px solid #dbe4f1;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.evalThumb67 svg{max-width:100%;max-height:100%}
+.evalMeta67{min-width:0;flex:1;font-size:13px;line-height:1.6}
+.evalMeta67 b{font-size:15px;color:#122d52}
+.evalTag67{display:inline-block;padding:2px 7px;border-radius:5px;font-size:12px;background:#e8f1ff;color:#1c4ea6;margin-right:6px}
+.evalTag67.warn{background:#fff1df;color:#9b450b}
+.evalTag67.ok{background:#e1f7ef;color:#0b6b52}
+.evalMeas67{font-size:12px;color:#225347;background:#edf8f4;border-radius:6px;padding:4px 7px;margin:2px 0}
+.evalDescGrid67{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:9px;margin:12px 0}
+.evalDescGrid67>div{background:#fff;border:1px solid #dfe8f5;border-radius:8px;padding:9px 11px}
+.evalDescGrid67 small{display:block;color:#5a708c;font-size:12px}
+.evalDescGrid67 strong{font-size:16px;color:#133057;font-variant-numeric:tabular-nums}
+.chemHero67{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start;margin:12px 0}
+.chemSvg67{background:#fff;border:1px solid #d7e2f1;border-radius:10px;min-height:190px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.chemSvg67 svg{max-width:100%;height:auto}
+.chemWarn67{border-left:4px solid #d88322;background:#fff7ea;padding:9px 12px;border-radius:6px;margin:10px 0;color:#7a4208;font-size:13px}
+.chemErr67{border-left:4px solid #c93b3b;background:#fff0f0;padding:9px 12px;border-radius:6px;margin:10px 0;color:#8c1d1d;font-size:13px}
+/* DrugLab 0.6.11: 1B rotatable 3D canvas, chemical structure search & evolution relations */
+.chemDual611{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.chemPane611{background:#fff;border:1px solid #d7e2f1;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chemPaneHead611{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#27446d;font-weight:600}
+.chemCanvasWrap611{background:#f7faff;border:1px solid #e2eaf5;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:220px;position:relative;overflow:hidden;touch-action:none}
+.chemCanvasWrap611 canvas{width:100%;height:230px;display:block;cursor:grab}
+.chemCanvasWrap611 canvas:active{cursor:grabbing}
+.chem3dCtrl611{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.chem3dCtrl611 button{padding:4px 8px;font-size:12px}
+.chemInfoRow611{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.chemBox611{background:#f5f9ff;border:1px solid #dce6f5;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.6}
+.chemRelGrid611{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.chemRelCard611{background:#f8fbff;border:1px solid #dce6f5;border-radius:9px;padding:10px 12px;font-size:13px}
+.chemRelItem611{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e4ecf6;border-radius:7px;padding:7px 9px;margin-top:7px}
+.chemRelForm611{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.chemRelForm611 label{display:grid;gap:4px;font-size:12px;margin:0}
+.chemRelForm611 input,.chemRelForm611 select{width:100%;min-width:0}
+.chemSearchTabs611{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;border-bottom:1px solid #d9e3f0;padding-bottom:8px}
+.chemSearchTabs611 button{padding:6px 12px;border-radius:7px;background:#f2f6fc;border:1px solid #d5e0f0;color:#27446d;font-weight:600;font-size:13px}
+.chemSearchTabs611 button.active{background:#2152be;border-color:#2152be;color:#fff}
+.chemChips611{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chemChips611 button{padding:4px 9px;font-size:12px;background:#edf3ff;border-color:#c6d8fb;color:#1b4aa5}
+.chemHitGrid611{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px;margin:12px 0}
+.chemHit611{background:#fff;border:1px solid #dbe4f1;border-radius:10px;padding:10px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.chemHitSvg611{height:96px;display:flex;align-items:center;justify-content:center;background:#f9fbff;border-radius:6px;overflow:hidden}
+.chemHitSvg611 svg{max-width:100%;max-height:100%}
+.chemScafGroup611{background:#f8fbff;border:1px solid #dbe5f3;border-radius:10px;padding:12px;margin:10px 0}
+.chemScafMembers611{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+/* DrugLab 0.6.12: Open Targets disease-target evidence page & ADMET batch compare */
+.otBox612{background:#fff;border:1px solid #d7e2f1;border-radius:12px;padding:18px 20px;margin:16px 0}
+.otBox612 h2,.otBox612 h3{margin:0 0 8px}
+.otChips612{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.otChips612 button{padding:6px 11px;font-size:13px;background:#f2f6ff;border-color:#cbd9f6;color:#1d4a9d}
+.otScore612{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;min-width:96px}
+.otBar612{width:54px;height:7px;background:#e6edf7;border-radius:4px;overflow:hidden;flex:none}
+.otBar612 i{display:block;height:100%;background:#1e56cc}
+.otDt612{display:inline-block;padding:2px 6px;border-radius:5px;font-size:11.5px;background:#eef4fc;color:#2c4d7a;margin:1px 3px 1px 0;white-space:nowrap}
+.otHit612{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e1e9f4;border-radius:9px;margin-top:8px;background:#f9fbff}
+.otHit612 small{display:block;color:#5a6f8c;margin-top:3px;line-height:1.5}
+.otToolbar612{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.evalCmp612{overflow:auto;margin-top:10px}
+.evalCmp612 table{min-width:760px;font-variant-numeric:tabular-nums}
+.evalCmp612 td,.evalCmp612 th{padding:7px 9px;font-size:12.5px}
+/* DrugLab 0.6.14: DiffDock + PoseGate + PoseBusters unified QC */
+.qcBox614{margin:10px 0;padding:12px 14px;border:1px solid #d5e2f2;border-radius:10px;background:#f8fbff}
+.qcSummary614{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;font-size:13px}
+.qcTag614{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600;background:#e8eff9;color:#334e73}
+.qcTag614.pass{background:#def7ee;color:#0b6b52}
+.qcTag614.partial{background:#e7f0ff;color:#1d4ea8}
+.qcTag614.fail{background:#ffe9e9;color:#a01f1f}
+.qcTag614.unverified{background:#eef3f9;color:#4a6384}
+.qcTag614.ai{background:#f0eaff;color:#5c2da8}
+
+
+@media(max-width:780px){.chemDual611,.chemRelGrid611,.chemRelForm611{grid-template-columns:1fr}}
+
+@media(max-width:740px){.evalLists67,.chemHero67{grid-template-columns:1fr}}
+
+</style>
+<main id="desk" hidden></main>
+<script>
+const researchAction=(()=>{
+ const modes=['双向筛选 · 靶点预测','双向筛选 · 化合物筛选','老药新用（历史）','成药性评价','结构优化','新复方（历史）']
+ const retired65=mode=>mode===2||mode===5
+ function switch65(){
+  if(retired65(r.mode))return '<p class="notice65">'+esc(modes[r.mode])+'，本模块已停用。保留原始输入、版本和结果供查阅。</p>'
+  const tabs=[[0,'双向筛选'],[3,'成药性评价'],[4,'结构优化']]
+  const frozen=oldView?' disabled':''
+  return '<div class="rModes">'+tabs.map(([i,t])=>'<button data-a="rsMode" data-v="'+i+'" aria-pressed="'+(i===(r.mode===1?0:r.mode))+'" class="'+(i===(r.mode===1?0:r.mode)?'active':'')+'"'+frozen+'><svg viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'+t+'</button>').join('')+'</div>'+
+   (r.mode<2?'<div class="direction65"><strong>筛选方向</strong>'+['靶点预测　化合物 → 蛋白','化合物筛选　蛋白 → 化合物'].map((label,i)=>'<button data-a="rsDirection" data-v="'+i+'" aria-pressed="'+(r.mode===i)+'" class="'+(r.mode===i?'on65':'')+'"'+frozen+'>'+label+'</button>').join('')+'<small>切换方向保留已选条目</small></div>':'')
+ }
+ const guidance=['先选研究化合物，可补充人类或小鼠蛋白作为研究范围。','先选研究蛋白，可再添加需要核对的化合物。','已停用，保留历史资料。','选择待评价的化合物，在备注中记录需要补充的资料。','首个化合物作为母体，其余条目标为对照。','已停用，保留历史资料。']
+ const paths=['M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12 21 3 M16 3h5v5','M3 4h18l-7 9v6l-4 2v-8z','M5 20a5 5 0 0 1-1-8l8-8a5.66 5.66 0 1 1 8 8l-8 8a5 5 0 0 1-7 0 M8 8l8 8','M3 3v18h18M7 16v-5m5 5V5m5 11V9','M12 2l8.7 5v10L12 22l-8.7-5V7z M7 9l5-3m4 3v6m-9 0 5 3','M12 2l5 3v6l-5 3-5-3V5z M7 11l-5 3v5l5 3 5-3v-5m5-3 5 3v5l-5 3-5-3']
+ const types={compound:'化合物',human:'人类',mouse:'小鼠'}
+ let r,src='compound',term='',start=0,res=null,dataList,filter='',skip=0,dirty=false,oldView=false
+ const key=x=>x.group+'|'+x.key
+ const find=x=>r.items.findIndex(t=>key(t)===key(x))
+const names60={dock:'分子对接',md:'分子动力学',admet:'药代与毒性预测'}
+const defaults60=[['dock'],['dock'],[],['admet'],['dock','md'],[]]
+let status60=''
+function plan60(){
+ const tools=r.tools||[]
+ return '<div class="plan60"><div class="spread"><h3>任务工具</h3>'+(oldView?'':btn('按类型恢复','rsRecommend','','plain'))+'</div><div class="tools60">'+Object.entries(names60).map(([k,n])=>'<label><input type="checkbox" data-tool60="'+k+'" '+(tools.includes(k)?'checked ':'')+(oldView?'disabled':'')+'>'+n+'</label>').join('')+'</div><p>按任务类型预选，可调整。保存后在任务中心核对资料。只保存不会启动计算。配置作业后可直接提交，动力学需先复核来源构象和预检。</p></div>'
+}
+function meta60(x){
+ const rows=Object.entries(x.records||{}).map(([k,v])=>esc(names60[k]||k)+' · '+esc(v))
+ return '<strong class="review60">'+esc(x.review||'已保存')+'</strong><small>'+ (rows.length?rows.join('<br>'):'暂无计算记录')+'</small>'
+}
+function review60(info){
+ const h=info.hub
+ if(!h)return ''
+ const select=h.tools.map(k=>esc(names60[k])).join('、')||(h.legacy?'历史版本未登记工具':'未指定工具')
+ const controls=Object.entries(h.choices||{}).map(([k,v])=>btn(v,'rsRunReview',k,k==='request'||k==='check'?'primary':'')).join('')
+ return '<div class="reviewBox60"><div class="spread"><h3>任务资料</h3><b>'+esc(h.state)+'</b></div><p>已选工具　'+select+'</p>'+
+ (h.changed?'<p class="warn60">有 '+h.changed+' 条目录快照发生变化，请核对后再保存。</p>':'')+
+ (controls?'<label>核对备注<input id="reviewMemo" type="text" maxlength="300" placeholder="填写说明，退回时必填。备注对该任务的共享成员可见。"></label><div class="buttons">'+controls+'</div>':'')+
+ '<p>资料核对只记录协作进度。归档保留历史记录，不会暂停或取消后台计算。</p>'+
+ (h.log.length?'<details><summary>核对历史 · 最近 '+h.log.length+' 条</summary>'+table(['时间','操作','备注'],h.log.map(x=>x.map(s=>esc(s))))+'</details>':'')+'</div>'
+}
+function native60(info){
+ const stored=info.runs.filter(x=>!x.via65&&(x.kind==='dock'||x.kind==='md'))
+ return '<div class="runBlock"><div class="spread"><h3>历史结果关联</h3><span class="badge">V9 / Python</span></div>'+
+ '<p>本版本已关联 '+stored.length+' 条摘要。此处仅关联已有记录。'+(info.local?'可从台式机本机历史中选择记录。':'由本机管理员核对并关联记录。')+'</p>'+
+ (info.local&&info.editable?'<div class="buttons">'+btn('选择历史记录','rsRunBrowse')+btn('检查历史目录','rsRunCheck')+'</div><div id="nativeReport"></div><div id="nativePicker"></div><div id="runPreview"></div>':'')+'</div>'
+}
+function health60(data){
+ return '<div class="diagnose60"><b>本机文件检查 · '+esc(data.stamp)+'</b>'+table(['检查项','结果'],[['V9 安装标记',data.mark?'已找到':'未确认'],['V9.3 启动脚本',data.launcher?'已找到':'未确认'],['工作台服务脚本',data.engine?'已找到':'未确认'],['个人账号模块',data.accounts?'已找到':'未确认'],['本机历史目录',data.jobs?'可读取':'未找到或不适用'],['标记中可核对的脚本',data.matches&&data.matches[1]?data.matches[0]+' / '+data.matches[1]+' 个摘要一致':'无可核对项']])+
+ '<p>仅检查安装线索。未登录 V9、未读取其个人账号目录，也未检测执行接口。脚本变化可能源于后续更新。</p></div>'
+}
+
+ const blank=mode=>({mode,tools:[...defaults60[mode]],title:'',note:'',version:0,items:[],changes:[]})
+ const change=x=>r.changes.find(t=>key(t)===key(x))
+ const call=(op,d={})=>api('research.'+op,d)
+ const latest=()=>!retired65(r.mode)&&!r.readOnly&&(r.version===0||!r.latest||r.latest===r.version)
+ const exportJSON=x=>{
+  let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}))
+  a.href=url;a.download=(x.id||'DrugLab')+'_v'+x.version+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }
+ const tally=x=>Object.entries(types).map(([k,t])=>t+' '+(x[k]||0)).join(' · ')
+ const counts=()=>Object.fromEntries(keys.map(k=>[k,r.items.filter(x=>x.group===k).length]))
+const groups62={compound:'化合物库',human:'人类蛋白质库',mouse:'小鼠蛋白质库'}
+const modes62={check:'检查官方版本',audit:'一键质检三库',fill:'补充缺失资料',sync:'同步新增与变更'}
+const fields62={key:'主键',name:'名称',cas:'CAS',cid:'CID',chembl:'ChEMBL',gene:'基因名',uniprot:'UniProt',pdb:'PDB',aliases:'别名'}
+let group64='',query64=''
+let timer62,tab62='main',id62=0,level62='',offset62=0,cache62
+const request62=(op,d={})=>api('update.'+op,d)
+const classes63=['最高阶段 4','上市药物（需核实地区）','临床研究化合物','天然产物','其他公开化合物','自建化合物']
+const cOpts63=Object.fromEntries(classes63.map(x=>[x,x]))
+let filter63={q:'',offset:0,category:''}
+const extended64=j=>!!(j.gap64||j.chem63)
+function source64(m){
+ if(!m)return ''
+ const linkID=encodeURIComponent(m.registryId||'')
+ const adm=m.registryId?link(m.registryId,m.registry==='HGNC'?'https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/'+linkID:'https://www.informatics.jax.org/marker/'+linkID):''
+ return '<details class="entry63"><summary>核对基因来源</summary><p>'+link('UniProt '+m.key,'https://www.uniprot.org/uniprotkb/'+encodeURIComponent(m.key)+'/entry')+'　'+esc(m.release)+'　物种 '+esc(m.tax)+'</p>'+
+ '<p>'+esc(m.registry)+'　'+(adm||'未取得唯一登记号')+'　'+esc(m.official||'')+'</p><p>对应编号　'+esc((m.paths||[]).join(' · ')||'无')+'</p><p>参考表更新　'+esc(m.file?.date||'未标注')+'<br>获取时间　'+esc(m.when)+'</p></details>'
+}
+function labels64(m){
+ if(!m)return ''
+ return '<p class="zh64">中文名来源　'+esc(m.zhSource||'尚未补入')+(m.zhId?'　'+link(m.zhId,'https://www.wikidata.org/wiki/'+encodeURIComponent(m.zhId)):'')+
+ (m.zhRevision?'　版本 '+esc(m.zhRevision):'')+(m.zhAt?'<br>获取时间　'+esc(m.zhAt):'')+(m.zhNote?'<br>'+esc(m.zhNote):'')+'</p>'
+}
+function pair64(r){
+ const words=(r.aliases||'').split('|')
+ const alt=[r.meta.zh||words.find(x=>/[\u3400-\u9fff]/.test(x)),r.meta.english||words.find(x=>/[A-Za-z]/.test(x)&&!/[\u3400-\u9fff]/.test(x))].filter(x=>x&&x.toLowerCase()!==r.name.toLowerCase())
+ return '<b>'+esc(r.name)+'</b>'+(alt.length?'<br>'+esc(alt.join(' · ')):'')+'<br><small>'+esc(r.key)+'</small>'
+}
+async function gaps64(x){
+ const counts=await request62('gaps')
+ const groups=x.config.groups||Object.keys(groups62),valid=groups.filter(g=>counts[g]>0)
+ const opts64={all:'全部已启用库'}
+ if(valid.includes('human')&&valid.includes('mouse'))opts64.protein='仅人和小鼠蛋白'
+ for(const g of valid)opts64[g]=groups62[g]
+ const controls=valid.length&&x.admin?'<div class="buttons"><select aria-label="联网补缺范围" id="select64">'+opts(opts64,'all')+'</select>'+btn('一键联网补全','rsUpdateGap64','','primary')+'</div>':''
+ return '<section class="pad gaps64"><div class="spread"><h3>待补充的公开记录</h3>'+controls+'</div>'+
+ '<div class="gapline64">'+Object.entries(groups62).map(([g,t])=>'<div><span>'+t+'</span><b>'+num(counts[g])+'</b><small>'+(!groups.includes(g)?'来源已关闭':g==='compound'?'缺 CAS、CID 或中英文名称':'缺主基因名')+'</small></div>').join('')+'</div>'+
+ '<p>'+(valid.length?(x.admin?'按编号自动查询，中文名作为别名保存。大批量可暂停，确认后备份入库。':'本机管理员可以发起联网补缺，完成后在此查看审核结果。'):'已启用的公开库没有符合条件的缺项。')+' 每条只计一次。'+(x.config.web64&&x.config.auto?'已启用定期联网补缺。':'')+'</p></section>'
+}
+function status64(j,admin){
+ const s=Object.values(j.stats||{}),merged=s.reduce((n,v)=>n+(v.merged||0),0)
+ return (admin&&j.legacy64?'<div class="legacy64"><div><b>旧版名称差异可复核</b><p>只处理未决定的名称与别名。已有译名保留，新增别名会进入预览。</p></div>'+btn('复核旧版名称','rsUpdateRecheck64','','primary')+'</div>':'')+
+ (merged?'<p class="g62A">已识别 '+num(merged)+' 条同一编号的名称或别名。已收录的别名不重复写入。</p>':'')+
+ (j.stats?.compound?.fallback611?'<p class="note61">已自动切换至 <b>PubChem 双向交叉 + Wikidata</b> 备用高速通道（ChEMBL 探测超时，冷却 5 分钟后自动重探）。</p>':'')+
+ (j.gap64?'<p>最近检查 '+esc(j.lastKey||'—')+'　仅补缺失字段。基因名无法唯一对应时保留为空，化合物的中文标签会注明来源。</p>':'')+
+ (j.partial64?'<p class="note61">部分批次，仅包含收批时已完成的查询。</p>':'')+
+ (j.state==='待审核'&&!j.legacy64&&j.pending64!=null?'<p>本批可写入 <b>'+num(j.pending64)+'</b> 条。'+(j.pending64?'确认后统一备份，再写入候选。':'没有待写入记录。核对后可结束本批。')+'</p>':'')
+}
+const title63=j=>j.gap64?'一键联网补全':j.chem63?'化合物跨库补全':modes62[j.mode]
+function bio63(m){
+ const names=[['中文名',m.zh],['英文首选名',m.english],['PubChem 标题',m.title],['分子式',m.formula],['分子量 (g/mol)',m.mw],['类别',m.category],['ChEMBL 类型',m.kind],['天然产物标记',m.natural?'有':'未标记'],['来源版本','ChEMBL '+m.revision],['核对通道',m.via||'ChEMBL + PubChem + Wikidata'],['读取时间',m.at]]
+ const refs=Object.entries(m.evidence||{})
+ return '<div class="features63">'+names.map(([k,v])=>'<div><small>'+k+'</small><br><b>'+esc(v??'—')+'</b></div>').join('')+'</div>'+labels64(m)+
+ '<p>ChEMBL 标准 InChIKey　'+esc(m.ik||'缺失')+'<br>PubChem InChIKey　'+esc(m.pcKey||'缺失')+'<br>PubChem CID　'+esc(m.cid||'—')+'　分子式　'+esc(m.pcFormula||'—')+'　分子量　'+esc(m.pcMW||'—')+'</p>'+
+ (m.smiles?'<details><summary>ChEMBL SMILES</summary><code>'+esc(m.smiles)+'</code></details>':'')+
+ '<p>官方名称与别名　'+esc((m.synonyms||[]).join(' · ')||'未记录')+'</p>'+
+ (refs.length?refs.map(([n,list])=>'<p>CAS 候选　<b>'+esc(n)+'</b>　'+esc(list.join(' · '))+'</p>').join(''):'<p>未获得可用的 CAS 专项记录。</p>')+
+ (m.manual?'<p>人工标注　'+esc(m.manual)+'</p>':'')+
+ '<div class="buttons">'+link('ChEMBL','https://www.ebi.ac.uk/chembl/explore/compound/'+encodeURIComponent(m.chembl))+(m.cid?link('PubChem','https://pubchem.ncbi.nlm.nih.gov/compound/'+encodeURIComponent(m.cid)):'')+'</div>'
+}
+function choices63(r,ok){
+ const m=r.meta
+ if(!m)return source64(r.protein)
+ const can=ok&&['A','B'].includes(r.level)&&['','保留'].includes(r.decision)
+ return '<details class="entry63"><summary>核对来源'+(can?' / 编辑':'')+'</summary>'+bio63(m)+(ok&&r.level==='C'&&r.decision==='仅检查'?btn('已核对，保留原值','rsUpdateHold63',r.id):'')+(can?'<label>中文名（可留空）<input id="z63'+r.id+'" maxlength="100" value="'+esc(m.zh||'')+'"></label><label>补充别名（分号分隔）<input id="a63'+r.id+'" maxlength="400" value="'+esc(m.custom||'')+'"></label><label>分类<select id="c63'+r.id+'">'+opts(cOpts63,m.category)+'</select></label><div class="buttons">'+btn(r.decision==='保留'?'恢复候选':'保存标注','rsUpdateEdit63',r.id,'primary')+btn('跳过本条','rsUpdateSkip63',r.id)+'</div>':'')+'</details>'
+}
+async function chemicals63(x,active){
+ const data=await request62('cards',filter63)
+ return '<section class="pad chem63"><div class="spread"><div><h3>化合物跨库补全</h3><p>以 ChEMBL 编号和完整结构标识核对 PubChem，保留原名称和已有编号。缺少中文名时核对 Wikidata 交叉引用。</p></div><div class="done63"><strong>'+num(data.ready)+'</strong> 已保存资料卡</div></div>'+
+ (x.admin&&!active?'<div class="rRow"><select aria-label="补全范围" id="scope63">'+opts({sample:'试查 3 条参考记录',one:'指定一个 ChEMBL 编号',next:'下一批 20 条未建卡记录',all:'全部原库公开记录'},'sample')+'</select><input id="key63" hidden placeholder="例如 CHEMBL1000" maxlength="24">'+btn('开始补全','rsUpdateStart63','','primary')+'</div>':active?'<p class="note61">当前有未结束的任务。查询只看正式库，未入库的候选请到审核页查看。</p>'+btn('转到进度与审核','rsUpdateTab','main'):'<p>本机管理员可发起补全，其他账号可查询已入库资料。</p>')+
+ '<p>仅发送公开编号和从官方获得的结构标识。逐条联网，可暂停。此类任务始终先预览，需确认后才入库。最高阶段 4 不代表当前在售。</p></section>'+
+ '<section class="pad chem63"><div class="rRow"><input aria-label="查化合物" id="query63" maxlength="120" placeholder="中英文名、CAS、CID、分子式、InChIKey" value="'+esc(filter63.q)+'"><select id="cat63" aria-label="化合物分类">'+opts({'':'全部分类',...cOpts63,'未补全':'未补全'},filter63.category)+'</select>'+btn('查询','rsUpdateFind63','','primary')+btn('清空','rsUpdateClear63')+'</div>'+
+ (data.rows.length?table(['名称 / 编号','CAS','PubChem CID','分子式 / 分子量','分类','资料'],data.rows.map((r,i)=>[pair64(r),esc(r.cas||'—'),esc(r.cid||'—'),esc(r.meta.formula||'—')+'<br>'+esc(r.meta.mw||''),esc(r.category),btn('查看','rsUpdateShow63',i,'plain')])):'<p>没有匹配的条目。</p>')+
+ pageControls(filter63.offset,data.rows.length,data.total,'rsUpdateCards')+'</section>'
+}
+async function actions63(a,v){
+ if(a==='rsUpdateFind63')filter63={q:$('query63').value.trim(),category:$('cat63').value,offset:0}
+ if(a==='rsUpdateClear63'||(a==='rsUpdateTab'&&v==='chem'))filter63={q:'',category:'',offset:0}
+ if(a==='rsUpdateCardsNext'||a==='rsUpdateCardsPrev')filter63.offset=Math.max(0,filter63.offset+(a.endsWith('Next')?20:-20))
+ if(a==='rsUpdateShow63'){
+  const row=(await request62('cards',filter63)).rows[+v]
+  if(!row?.key)throw Error('记录已更新，请刷新')
+  $('content').innerHTML='<h2>'+esc(row.name)+'</h2><p>'+esc(row.key)+'　CAS '+esc(row.cas||'—')+'</p>'+(row.meta.ik?bio63(row.meta):'<p>正式目录中的已有记录，尚未保存跨库资料卡。</p>')+'<p>本地别名　'+esc(row.aliases||'—')+'</p><div class="buttons">'+btn('打开独立分子档案（2D / 成药性 / 关联记录）','rsChemProfile67',row.key,'primary')+'</div>'
+  $('detail').showModal()
+ }
+ if(a==='rsUpdateStart63'){
+  const scope=$('scope63').value,key=$('key63').value.trim()
+  if(!confirm('从 ChEMBL、PubChem 和 Wikidata 读取公开信息并补充中英文名？'+(scope==='all'?'全库可能耗时较长。':'')+'只生成候选，确认前不写入。'))return
+  await request62('enrich',{scope,key,after:scope==='next'?key:'',confirm:true})
+  tab62='main';level62='';offset62=id62=0
+ }
+ if(a==='rsUpdateHold63'){await request62('retain',{id:cache62.current.id,row:Number(v)})}
+ if(a==='rsUpdateSkip63'||a==='rsUpdateEdit63'){
+  await request62('annotate',{id:cache62.current.id,row:+v,skip:a==='rsUpdateSkip63',zh:$('z63'+v).value.trim(),custom:$('a63'+v).value.trim(),category:$('c63'+v).value})
+  msg('已更新候选。正式入库前仍须确认。')
+ }
+}
+function settings62(cfg,admin){
+ return '<div class="u62cols"><section class="pad"><h3>官方数据源</h3><p>固定 HTTPS 数据源仅接收公开编号与官方结构标识，不上传本地名称、研究任务或账号。</p>'+
+ Object.entries(groups62).map(([g,name])=>'<label class="u62opt"><input type="checkbox" id="src62'+g+'" '+(cfg.groups.includes(g)?'checked':'')+'>'+name+'　'+(g==='compound'?'ChEMBL · max_phase=4':g==='human'?'UniProt · UP000005640':'UniProt · UP000000589')+'</label>').join('')+
+ '<p>常规同步保留同一编号已收录的双语名称与别名。联网补缺另查 PubChem、Wikidata 和 HGNC / MGI。中文标签仅作别名，找不到对应关系时留空。</p></section>'+
+ '<section class="pad"><h3>台式机计划</h3><label class="u62opt"><input type="checkbox" id="auto62" '+(cfg.auto?'checked':'')+'>服务运行时自动更新</label>'+
+ Object.entries(modes62).map(([m,l])=>'<label class="u62day">'+l+'<span>每 <input type="number" min="1" max="365" id="days62'+m+'" value="'+cfg.every[m]+'"> 天</span></label>').join('')+
+ '<label class="u62opt"><input type="checkbox" id="commit62" '+(cfg.commit?'checked':'')+'>授权自动备份并写入 A / B 级变更</label><p>自动入库也适用于手动启动的同步。遇到冲突保留原值，等待复核。保存后重新计算周期，授权不覆盖跨库补全和联网补缺。</p>'+
+ '<label class="u62opt"><input type="checkbox" id="web64" '+(cfg.web64?'checked':'')+'>定期补缺时查询扩展数据源</label><p>需同时开启自动更新。按上方“补充缺失资料”的周期抓取。</p><label class="u62opt"><input type="checkbox" id="autoFillCommit613" '+(cfg.autoFillCommit!==false?'checked':'')+'>自动补齐并入库待补充数据（仅 A/B）</label><p>自动检索到 A/B 级可靠补缺项时自动备份并入库；C/D 待复核、有争议及超时待补查项始终保留待人工处理。</p>'+
+ (admin?btn('保存设置','rsUpdateConfig','','primary'):'请在台式机使用管理员账号修改设置。')+
+ (admin?'<hr style="border:0;border-top:1px solid #e2eaf5;margin:16px 0"><h3>人工手动添加一条记录</h3><p>不走联网批次，经格式与冲突校验后自动备份入库（不会覆盖冲突的外部编号）。</p><div class="qForm" style="grid-template-columns:1fr 1fr"><label>目标库<select id="m613grp"><option value="compound">化合物库</option><option value="human">人类蛋白库</option><option value="mouse">小鼠蛋白库</option></select></label><label>主编号 / UniProt（化合物可留空自动生成）<input id="m613key" maxlength="64" placeholder="如 CHEMBL999 或 P06401"></label><label>名称（必填）<input id="m613name" maxlength="180" placeholder="中英文名称"></label><label>CAS 号（化合物选填）<input id="m613cas" maxlength="20" placeholder="如 50-78-2"></label><label>PubChem CID（化合物选填）<input id="m613cid" maxlength="20" placeholder="如 2244"></label><label>ChEMBL ID（化合物选填）<input id="m613chembl" maxlength="24" placeholder="如 CHEMBL25"></label><label>基因名（蛋白选填）<input id="m613gene" maxlength="40" placeholder="如 PGR"></label><label>PDB ID（蛋白选填，分号分隔）<input id="m613pdb" maxlength="200" placeholder="如 1A28;3D90"></label><label>别名（分号分隔）<input id="m613alias" maxlength="400" placeholder="可选"></label><label>来源说明<input id="m613src" maxlength="100" value="人工手动添加"></label></div>'+btn('校验并备份添加','rsUpdateManual613','','primary'):'')+'</section></div>'
+}
+function panel62(x){
+ const j=x.report,s=j.stats||{},curr=x.current.id===j.id&&x.admin
+ const all=Object.values(s),sum=k=>all.reduce((n,r)=>n+(r[k]||0),0),done=sum('done'),total=sum('total')
+ const pct=total?Math.floor(100*done/total):0
+ const live=['排队中','等待重试','进行中','等待资源','等待入库'].includes(j.state)
+ let actions=''
+ if(curr&&live)actions+=btn('暂停','rsUpdateOp','pause')
+ if(curr&&['已暂停','失败'].includes(j.state))actions+=btn(j.state==='失败'?'重试':'继续','rsUpdateOp','resume','primary')
+ if(curr&&extended64(j)&&['已暂停','失败'].includes(j.state)&&done>0&&done<total)actions+=btn('先审核已查项','rsUpdateOp','partial')
+ if(curr&&j.state==='待审核'&&!j.legacy64&&(j.pending64??1)>0)actions+=btn('备份并入库','rsUpdateOp','apply','primary')
+ if(curr&&(live||['已暂停','失败','待审核'].includes(j.state)))actions+=btn('结束本批','rsUpdateOp','end')
+ if(j.id)actions+=btn('导出报告','rsUpdateExport')
+ if(!j.id)return '<section class="pad"><h3>等待首次检查</h3><p>建议先运行三库质检，再检查官方版本。以上两项均不会改写正式目录。</p></section>'
+ const rate68=j.rate68||(done&&j.elapsed>0?done/j.elapsed:0),rem68=rate68&&total>done?Math.ceil((total-done)/rate68):0,eta=done&&total&&all.every(r=>r.total)&&j.mode!=='check'&&j.state==='进行中'?(rem68>=60?'约 '+Math.floor(rem68/60)+' 分 '+(rem68%60)+' 秒':'约 '+rem68+' 秒'):'—',spd=done&&j.mode!=='check'&&rate68?rate68.toFixed(1)+' 条/秒':'—'
+ return '<section class="pad"><div class="spread"><h3>#'+j.id+'　'+title63(j)+'　<span class="u62tag">'+esc(j.state)+'</span></h3><div class="buttons">'+actions+'</div></div>'+
+ '<p>'+esc(j.started)+'　'+esc(j.actor)+'　接收 '+(j.bytes/1048576).toFixed(2)+' MiB　速度 '+spd+'　预计剩余 '+eta+'　写入 '+num(j.applied)+' 条</p>'+
+ status64(j,curr)+(j.chem63?'<p>最近检查 '+esc(j.lastKey||'—')+'　A/B 级按本批确认入库，C/D 级保留在报告中。请展开“核对来源”查看结构、CAS 证据与分类。</p>':'')+
+ (live?'<p>当前步骤　'+esc(j.state==='等待重试'?'网络重试 '+j.retry+' / 3':j.state==='排队中'?'等待后台接收任务':j.state==='等待资源'?'等待台式机空闲':j.state==='等待入库'?'等待入库条件':j.gap64?(j.groups[j.index]==='compound'?(j.stats?.compound?.deferred69?'ChEMBL/PubChem 批量补全（含 '+j.stats.compound.deferred69+' 条待自动续查）':'ChEMBL、PubChem 与中文名称'):'UniProt 与 '+(j.groups[j.index]==='human'?'HGNC':'MGI')):j.chem63?'ChEMBL / PubChem 身份核对':j.mode==='audit'?'本机质检':j.groups[j.index]==='compound'?'ChEMBL 官方接口':'UniProt 官方接口')+'</p>':'')+
+ (j.message?'<p class="note61">'+esc(j.message)+'</p>':'')+(j.backup?'<p>最近备份　'+esc(j.backup)+'　可在数据库管理 → 备份与恢复中查看。</p>':'')+
+ '<div class="u62grid">'+Object.entries(s).map(([g,r])=>{
+ let checked=j.mode==='check',p=checked?(r.rev?100:0):r.total?Math.min(100,Math.floor(r.done*100/r.total)):0
+ return '<div><b>'+groups62[g]+'</b><strong>'+(checked?esc(r.rev||'待检查'):num(r.done))+'</strong><div class="qBar"><i style="width:'+p+'%;background:#2870de"></i></div>'+
+ (checked?'<p>本地最高版本 '+esc(r.local||'—')+' · '+(r.older?'禁止降级':!r.rev?'等待中':!r.local?'无可比版本':r.local===r.rev?'版本相同':'版本不同')+'</p>':'<p>共 '+(r.total?num(r.total):'—')+' 条 · '+p+'%　'+esc(r.rev||'')+'</p>')+
+ (checked?'':g==='compound'?'<p>有 CAS '+num(r.cas)+' · 有 CID '+num(r.cid)+(r.webzh?' · 新查中文 '+num(r.webzh):'')+(r.deferred69?' · 待续查 '+num(r.deferred69):'')+(r.skipped69?' · 超时待补 '+num(r.skipped69):'')+(r.sameName!=null?' · 同名组 '+num(r.sameName):'')+'</p>':'<p>有基因名 '+num(r.gene)+' · 有 PDB '+num(r.pdb)+'</p><p>'+(j.mode==='audit'?'非空基因名去重 '+(r.unique==null?'待统计':num(r.unique))+(r.multi!=null?' · 多条目基因名 '+num(r.multi):''):'已审阅 '+num(r.reviewed)+' · 未审阅 '+num(r.unreviewed))+'</p>')+'</div>'}).join('')+'</div>'+
+ (j.mode==='check'?'':table(['数据库','A 基础通过','B 待补充','C 复核','D 拒绝','可新增','可补缺'],Object.entries(s).map(([g,r])=>[groups62[g],...['A','B','C','D','new','changed'].map(k=>num(r[k]))])))+
+ '<p>质检统计本地条目，联网任务统计本批处理的候选。非空基因名去重数不代表全基因组覆盖率。无 PDB 不判无效。</p></section>'
+}
+function reasons64(j){
+ const rows=j.reasons64||[]
+ if(!rows.length)return ''
+ return '<details class="reasons64"><summary>待补充与异常原因汇总</summary><p>按全批记录统计，显示最常见的 20 类原因。</p>'+table(['数据库','等级','原因','记录数'],rows.map(([g,rank,reason,n])=>[groups62[g],esc(rank),esc(reason),num(n)]))+'</details>'
+}
+function review62(x){
+ let item=x.report,ok=x.admin&&item.id===x.current.id&&item.state==='待审核'
+ return '<section class="pad"><div class="spread"><h3>变更与异常记录 '+(x.matches64!=null?' · '+num(x.matches64):'')+'</h3><div class="buttons"><select id="grade62" aria-label="审核等级">'+opts({'':'全部等级',...(item.state==='待审核'?{ready:'可入库候选'}:{}),A:'A · 基础通过',B:'B · 待补充',C:'C · 复核',D:'D · 拒绝'},level62)+'</select>'+
+ (offset62?btn('上一页','rsUpdatePage','-20'):'')+(x.more?btn('下一页','rsUpdatePage','20'):'')+'</div></div>'+reasons64(item)+
+ (extended64(item)||group64||query64||x.matches64>20?'<div class="rRow search64"><select aria-label="筛选候选库" id="reportGroup64">'+opts({'':'全部库',...Object.fromEntries(Object.entries(groups62).filter(([g])=>item.groups.includes(g)))},group64)+'</select><input id="reportQuery64" aria-label="筛选候选编号" maxlength="64" value="'+esc(query64)+'" placeholder="ChEMBL 或 UniProt 编号">'+btn('筛选','rsUpdateFind64')+btn('清空筛选','rsUpdateClear64')+'</div>':'')+
+ '<p>'+(item.gap64?'可按等级筛选来源与结果。未取得可靠对应关系的记录会保留待补充。':'仅列变化和异常。已有别名无需重复入库，其他候选请先核对来源。')+'</p>'+
+ (x.rows.length?table(['库 / 编号','等级','审核说明','变更详情','处理'],x.rows.map(r=>[groups62[r.group]+'<br>'+esc(r.key),'<b class="g62'+r.level+'">'+r.level+'</b>',esc(r.reason),(r.diff.length?'<details><summary>'+r.diff.length+' 个字段</summary>'+r.diff.map(([f,a,b])=>'<p>'+esc(fields62[f])+'　'+esc(a||'空')+' → '+esc(b||'空')+'</p>').join('')+'</details>':'—')+choices63(r,ok),esc(r.decision||(ok&&r.merge64?'请复核旧版名称':'待处理'))+' '+esc(r.actor)+(ok&&!r.merge64&&!extended64(item)&&r.level==='C'&&r.decision!=='仅检查'?'<div class="buttons">'+btn('保留原值','rsUpdateKeep',r.id)+btn('采用来源值','rsUpdateUse',r.id)+'</div>':'')])):'<p>本批未发现符合筛选条件的变更或异常。</p>')+'</section>'
+}
+async function update62(a,v){
+ clearTimeout(timer62)
+ if(['rsUpdates','rsUpdateTab','rsUpdateClear64','rsUpdateStart63','rsUpdateRecheck64','rsUpdateStart','rsUpdateGap64','rsUpdateOp'].includes(a)){
+   group64=query64=level62='';offset62=0
+ }
+ if(a==='rsUpdateFind64'){
+   group64=$('reportGroup64').value;query64=$('reportQuery64').value.trim();offset62=0
+ }
+ await actions63(a,v)
+ if(a==='rsUpdates'){tab62='main';id62=offset62=0;level62=''}
+ if(a==='rsUpdateTab'){tab62=v;offset62=id62=0;level62=''}
+ if(a==='rsUpdatePage')offset62=Math.max(0,offset62+Number(v))
+ if(a==='rsUpdateExport')return exportJSON({...cache62.report,id:'catalog-'+cache62.report.id,version:'064'})
+ if(a==='rsUpdateTrace'){
+   const r=await request62('trace',{group:$('traceG62').value,key:$('traceK62').value})
+   $('out62').innerHTML='<h3>'+esc(r.key)+'</h3>'+(r.review?'<p>最近读取的官方审阅状态　'+(r.review[0]==='reviewed'?'已审阅':'未审阅')+' · '+esc(r.review[1])+' · 来源任务 #'+r.review[2]+'</p>':'')+table(['字段','当前值','来源','版本','获取时间 / 范围'],r.fields.map(([f,...rest])=>[fields62[f],...rest.map(esc)]))+source64(r.detail?.gene)+labels64(r.detail?.compound);return
+ }
+ if(a==='rsUpdateManual613'){
+   const entry={group:$('m613grp').value,key:$('m613key').value.trim(),name:$('m613name').value.trim(),cas:$('m613cas').value.trim(),cid:$('m613cid').value.trim(),chembl:$('m613chembl').value.trim(),gene:$('m613gene').value.trim(),pdb:$('m613pdb').value.trim(),aliases:$('m613alias').value.trim(),source:$('m613src').value.trim()||'人工手动添加'}
+   if(!entry.name)return msg('请填写名称')
+   if(!confirm('备份数据库并手动添加/更新「'+entry.name+'」？'))return
+   const res=await request62('manual_add',entry)
+   msg('已添加 '+res.key+'（新增 '+res.added+' / 更新 '+res.updated+'），已保存备份。')
+ }
+ if(a==='rsUpdateConfig'){
+   let config={web64:$('web64').checked,autoFillCommit:$('autoFillCommit613').checked,groups:Object.keys(groups62).filter(g=>$('src62'+g).checked),every:Object.fromEntries(Object.keys(modes62).map(m=>[m,Number($('days62'+m).value)])),auto:$('auto62').checked,commit:$('commit62').checked}
+   if(config.commit&&!confirm('授权更新服务在资源空闲时自动备份并写入通过审核的变更？此授权仅用于官方来源更新。'))return
+   await request62('config',{config,confirm:true});msg('设置已保存')
+ }
+ if(a==='rsUpdateRecheck64'){
+   if(!confirm('按主编号重新核对本批未决定的旧版名称与别名？已收录项会标记为已收录，其他资料不变。'))return
+   await request62('reconcile',{id:cache62.current.id,confirm:true})
+   id62=offset62=0;level62='';tab62='main'
+ }
+ if(a==='rsUpdateGap64'){
+   if(!confirm('台式机将按所选公开库自动联网补缺。只查询公共编号和官方结构标识，不上传本地名称。大批量会按接口限速并发补全，可暂停续查。确认入库前不改正式库。'))return
+   await request62('gapstart',{scope:$('select64').value,confirm:true})
+   id62=offset62=0;level62='';tab62='main'
+ }
+ if(a==='rsUpdateStart'){
+   await request62('start',{mode:v});id62=offset62=0;level62='';tab62='main'
+ }
+ if(a==='rsUpdateOp'){
+   if(v==='apply'&&!confirm('备份并写入全批 '+num(cache62.report.pending64||0)+' 条通过审核的候选？筛选只影响显示范围，冲突项保留原值。'))return
+   if(v==='partial'&&!confirm('将已查项转入审核并结束本次下载？未查的记录可在下一批重新查询。'))return
+   if(v==='end'&&!confirm('结束当前任务？未写入记录保留在报告中。'))return
+   await request62(v,{id:cache62.current.id,confirm:true})
+ }
+ if(a==='rsUpdateKeep'||a==='rsUpdateUse'){
+   if(a==='rsUpdateUse'&&!confirm('确定采用已核对的来源字段？入库前会复检。'))return
+   await request62('review',{row:Number(v),choice:a==='rsUpdateUse'?'采用':'保留',id:cache62.current.id})
+ }
+ const x=await request62('status',{id:id62,level:level62,offset:offset62,group:group64,query:query64});cache62=x
+ if(a==='rsUpdates')navigation('Updates')
+ const active=x.current.id&&!['已入库','完成','结束'].includes(x.current.state)
+ const header='<div class="spread"><div><h1>数据更新中心</h1><p>台式机负责下载、审核和备份。'+(x.admin?'本机管理员':'只读访问')+' · 定时更新'+(x.config.auto?'已开启':'已关闭')+' · 自动入库'+(x.config.commit?'已授权':'已关闭')+'</p></div><div class="buttons">'+btn('刷新','rsUpdateRefresh')+btn('数据库管理','rsCatalog')+'</div></div>'
+ const nav='<div class="buttons u62nav">'+Object.entries({main:'进度与审核',chem:'化合物补全',past:'更新报告',trace:'字段溯源',config:'来源与计划'}).map(([k,t])=>btn(t,'rsUpdateTab',k,k===tab62?'primary':'')).join('')+'</div>'
+ let main=''
+ if(tab62==='chem')main=await chemicals63(x,active)
+ else if(tab62==='config')main='<fieldset '+(x.admin?'':'disabled')+'>'+settings62(x.config,x.admin)+'</fieldset>'
+ else if(tab62==='trace')main='<section class="pad"><div class="rRow"><select id="traceG62" aria-label="数据库">'+opts(groups62,'compound')+'</select><input id="traceK62" placeholder="输入本库主编号" maxlength="64">'+btn('查来源','rsUpdateTrace','','primary')+'</div><div id="out62"></div></section>'
+ else {
+  if(tab62==='main'&&!active)main+=await gaps64(x)
+  if(tab62==='main'&&!active&&x.admin)main+='<div class="buttons">'+Object.entries(modes62).map(([m,t])=>btn(m==='fill'?'仅补官方基础字段':t,'rsUpdateStart',m,'')).join('')+'</div>'
+  if(tab62==='past'&&x.history.length)main+='<select id="hist62" aria-label="更新报告">'+opts(Object.fromEntries(x.history.map(j=>[j.id,'#'+j.id+' · '+title63(j)+' · '+j.started+' · '+j.state])),String(id62||x.current.id))+'</select>'
+  main+=panel62(x)
+  if(x.report.id&&x.report.mode!=='check')main+=review62(x)
+ }
+ $('desk').innerHTML='<div id="upd62">'+header+nav+main+'</div>'
+ if($('scope63'))$('scope63').onchange=e=>{const mode=e.target.value;$('key63').hidden=!['one','next'].includes(mode);$('key63').value='';$('key63').placeholder=mode==='one'?'例如 CHEMBL1000':'从此编号之后继续（可留空）'}
+ if($('query63'))$('query63').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)guard(()=>update62('rsUpdateFind63'))}
+ if($('reportQuery64'))$('reportQuery64').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)guard(()=>update62('rsUpdateFind64'))}
+ if($('hist62'))$('hist62').onchange=e=>{group64=query64=level62='';id62=+e.target.value;offset62=0;guard(()=>update62('rsUpdateRefresh'))}
+ if($('grade62'))$('grade62').onchange=e=>{if($('reportGroup64')){group64=$('reportGroup64').value;query64=$('reportQuery64').value.trim()}level62=e.target.value;offset62=0;guard(()=>update62('rsUpdateRefresh'))}
+ if(active&&tab62==='main'&&!['待审核','已暂停','失败'].includes(x.current.state)){
+   timer62=setTimeout(function pulse(){if(!$('upd62')||$('desk').hidden)return;if(document.body.className||document.hidden){timer62=setTimeout(pulse,3500);return}guard(()=>update62('rsUpdateRefresh'))},3500)
+ }
+}
+
+ function navigation(where){
+  clearTimeout(timer62)
+  $('desk').hidden=where==='Catalog';$('work').hidden=where!=='Catalog'
+  document.querySelectorAll('#switcher button').forEach(b=>b.classList.toggle('active',b.dataset.a==='rs'+where))
+  document.title='DrugLab · '+({Ot612:'疾病与靶点证据',Desk:'研究工作台',Queue:'计算队列',Results:'结果中心',Updates:'数据更新中心',List:'任务中心',Catalog:'数据库管理中心'})[where]
+  window.scrollTo(0,0)
+ }
+ function pageControls(from,len,total,prefix){
+  return '<div class="pad spread"><small>'+(total?'第 '+(from+1)+' – '+(from+len)+' 条，共 '+num(total)+' 条':'暂无匹配条目')+'</small><div class="line">'+(from?btn('上一页',prefix+'Prev'):'')+(from+len<total?btn('下一页',prefix+'Next'):'')+'</div></div>'
+ }
+ function inputs(){
+  let c=counts()
+  return !retired65(r.mode)&&(r.mode===1?c.human+c.mouse>0:c.compound>0)
+ }
+ function repaint(){
+  const c=counts(),first=r.items.findIndex(x=>x.group==='compound')
+  $('rCount').textContent=tally(c)
+  const last=$('rPicked').scrollTop
+  $('rPicked').innerHTML=r.items.map((x,i)=>{
+   const diff=change(x),role=r.mode===4&&x.group==='compound'?(i===first?'母体':'对照'):types[x.group]
+   return '<div class="rPick '+x.group+(diff?' changed':'')+'"><div>'+btn(esc(role+' · '+x.key),'rsSelected',i,'plain')+'<small>'+esc(diff?(diff.current?'来源已更新，请核对':'已从目录移除'):x.gene||x.name)+'</small></div>'+(latest()&&diff&&diff.current?btn('核对','rsUse',i):'')+(latest()?btn('移除','rsRemove',i):'')+'</div>'
+  }).join('')||'<p class="rEmpty">勾选左侧记录，可跨页、跨库添加。</p>'
+  $('rPicked').scrollTop=last
+  $('rFooter').innerHTML='<p class="rGuide">'+esc(r.changes.length?'目录已发生变化。请逐条核对后再保存。':guidance[r.mode])+'</p><div class="line">'+btn('导出清单','rsExport')+btn(r.version?'保存新版本':'保存任务','rsSave')+((r.tools||[]).length?btn(dirty||!r.id?'保存并配置计算':'配置计算与提交','rsCompute','','primary'):'')+'</div><p class="rNotes">'+(dirty?'有尚未保存的修改。':r.id?'已保存至台式机。':'命名并选择条目后即可保存。')+' 默认本人和管理员可见。可在任务中心设置只读共享。</p>'
+  if(!latest())$('rFooter').innerHTML='<p class="rGuide">当前为只读版本，保留原始输入。</p>'+btn('导出清单','rsExport')+(view.me.role==='guest'||retired65(r.mode)?'':' '+btn('另存为新任务','rsCopy'))
+  if($('rResults'))for(const el of document.querySelectorAll('[data-rcheck]')){
+   let checked=find(res.rows[+el.dataset.rcheck])>=0
+   el.checked=checked;el.closest('tr').classList.toggle('rSelected',checked)
+  }
+  if($('rAll'))$('rAll').textContent=res.rows.length&&res.rows.every(x=>find(x)>=0)?'取消本页':'选择本页'
+ }
+ function renderDesk(){
+  navigation('Desk')
+  oldView=!latest()
+  const versions=r.version?'<select id="rVer" aria-label="任务版本">'+Array.from({length:r.latest||r.version},(_,i)=>(r.latest||r.version)-i).map(v=>'<option value="'+v+'" '+(v===r.version?'selected':'')+'>版本 '+v+'</option>').join('')+'</select>':''
+  $('desk').innerHTML='<div class="spread"><div><h1>研究工作台</h1><p>选择对象和工具，在此配置参数并提交。台式机执行计算，关闭浏览器后可在任务中心继续查看。</p></div><div class="buttons">'+(r.id?'<span class="rS">'+esc(r.id)+'</span>'+versions+btn('计算与结果','rsRunView','current','secondary'):'')+(view.me.role==='guest'?'':btn('新建任务','rsNew','','primary'))+'</div></div>'+
+  switch65()+
+  '<div class="rLayout"><section><div class="pad spread"><h2>选择研究对象</h2>'+(!oldView?btn('V9 可用条目','rsRef65','','secondary'):'<span class="badge">已连接台式机目录</span>')+'</div><nav>'+keys.map((k,i)=>btn(names[i],'rsGroup',k,k===src?'active':'')).join('')+'</nav>'+
+  '<form class="pad rRow" id="rSearch"><input id="rTerm" aria-label="检索台式机目录" maxlength="140" placeholder="'+(src==='compound'?'化合物名称、ChEMBL、已收录的 CAS 或 CID':'基因名、UniProt ID、PDB ID 或蛋白名称')+'" value="'+esc(term)+'"><button class="primary">检索</button>'+btn('清空','rsClear')+'</form><div id="rResults"></div></section>'+
+  '<section><div class="pad"><label>任务名称<input id="rTitle" maxlength="100" value="'+esc(r.title)+'" placeholder="填写便于查找的名称"></label><label>研究备注（选填）<textarea id="rNote" maxlength="2000" placeholder="记录用途和待核对的资料">'+esc(r.note)+'</textarea></label></div>'+plan60()+'<div class="pad rSummary"><h2>已选条目</h2><p id="rCount"></p><div id="rPicked" class="rPicked"></div></div><div id="rFooter" class="pad"></div></section></div>'
+  for(const el of document.querySelectorAll('[data-tool60]'))el.onchange=()=>{
+   if(oldView)return
+   const dock=document.querySelector('[data-tool60="dock"]'),md=document.querySelector('[data-tool60="md"]')
+   if(el===md&&md.checked)dock.checked=true
+   if(el===dock&&!dock.checked)md.checked=false
+   r.tools=Array.from(document.querySelectorAll('[data-tool60]:checked'),x=>x.dataset.tool60)
+   dirty=true;repaint()
+  }
+  $('rTitle').readOnly=$('rNote').readOnly=oldView
+  $('rSearch').onsubmit=e=>{e.preventDefault();guard(async()=>{term=$('rTerm').value.trim();start=0;await search()})}
+  for(const [id,k] of [['rTitle','title'],['rNote','note']])$(id).oninput=e=>{r[k]=e.target.value;dirty=true;repaint()}
+  if($('rVer'))$('rVer').onchange=e=>{let n=+e.target.value;e.target.value=r.version;guard(()=>loadTask(r.id,n))}
+  repaint()
+  return search()
+ }
+ async function search(){
+  $('rResults').innerHTML='<div class="rEmpty">正在读取台式机目录…</div>'
+  try{res=await call('search',{group:src,q:term,offset:start})}catch(e){$('rResults').innerHTML='<div class="rEmpty">读取失败。请重新检索或重新登录。</div>';throw e}
+  let cp=src==='compound'
+  $('rResults').innerHTML='<div class="pad spread rSummary"><span>库内 '+num(res.counts[src]||0)+' 条 · 匹配 '+num(res.total)+' 条</span>'+(res.rows.length&&!oldView?'<button class="plain" data-a="rsPage" id="rAll">选择本页</button>':'')+'</div>'+
+  table(['选择',cp?'主键':'UniProt ID',cp?'化合物名称':'蛋白名称 / 基因','来源与版本'],res.rows.map((x,i)=>[
+   '<input type="checkbox" data-rcheck="'+i+'" aria-label="选择 '+esc(x.key)+'" '+(oldView?'disabled':'')+'>',
+   btn(esc(x.key),'rsDetail',i,'plain'),clip(x.name)+'<small>'+esc(cp?x.cas||(x.key!==x.chembl?x.chembl:''):x.gene)+'</small>',esc(x.source)+'<br><small>'+esc(x.rev)+'</small>'
+  ]))+pageControls(start,res.rows.length,res.total,'rs')
+  repaint()
+ }
+ function detail(x,diff=null){
+  let pairs=[['类型',types[x.group]],['名称',x.name],['编号',x.key],['基因名',x.gene],['CAS',x.cas],['CID',x.cid],['ChEMBL',x.chembl],['UniProt',x.uniprot],['PDB 索引',x.pdb],['别名',x.aliases],['来源',x.source],['版本',x.rev]]
+  $('content').innerHTML='<h2>目录记录</h2>'+pairs.filter(p=>p[1]).map(([k,v])=>'<p><b>'+k+'</b>　'+esc(v)+'</p>').join('')+(diff?'<div class="tip">当前目录 '+esc(diff.current?[diff.current.name,diff.current.source,diff.current.rev].join(' · '):'该条目已移除')+'</div>':'')
+  if(x.group==='compound')$('content').innerHTML+='<div class="buttons" style="margin-top:12px">'+btn('打开独立分子档案（2D/3D / 指纹 / 骨架 / 关系）','rsChemProfile67',x.key,'primary')+'</div>'
+  $('detail').showModal()
+ }
+
+ function limit(n){if(n>1000)throw Error('一份清单最多 1,000 条，请拆分为多份任务。')}
+ function add(x){
+  if(find(x)>=0){msg('该条目已经在清单中');return}
+  limit(r.items.length+1);r.items.push(x);dirty=true
+ }
+ function remove(i){
+  const x=r.items[i]
+  r.changes=r.changes.filter(t=>key(t)!==key(x))
+  r.items.splice(i,1);dirty=true
+ }
+ function canReplace(){return !dirty||confirm('当前任务尚未保存，确定放弃修改？')}
+ async function loadTask(id,version){
+  if(!canReplace())return
+  r=await call('get',{id,version})
+  dirty=false;start=0;term='';src=r.items[0].group
+  return renderDesk()
+ }
+ async function tasks(){
+  dataList=await call('list',{q:filter,offset:skip,review:status60})
+  navigation('List')
+  $('desk').innerHTML='<div class="spread"><div><h1>任务中心</h1><p>在“计算与结果”中管理资料核对、历史记录和预测。此处列出每项任务的最新版本。</p></div>'+(view.me.role==='guest'?'':btn('新建任务','rsNew','','primary'))+'</div>'+
+  (dirty?'<div class="tip">当前编辑尚未保存。'+btn('继续编辑','rsDesk','','plain')+'</div>':'')+
+  '<section id="rList" style="margin-top:20px"><form id="rFind" class="pad rRow"><input aria-label="检索任务" maxlength="100" value="'+esc(filter)+'" placeholder="搜索任务名称或编号"><button class="primary">检索</button>'+'<select id="status60" aria-label="核对状态">'+opts({'':'全部核对状态',draft:'已保存',pending:'待核对',returned:'待补充',checked:'已核对',archived:'已归档'},status60)+'</select>'+btn('刷新全部','rsReset')+'</form>'+
+  (dataList.total?table(['任务名称 / 编号','类型 / 条目数','核对与结果','最新版本','保存时间','操作'],dataList.rows.map((x,i)=>[esc(x.title)+'<br><small>'+esc(x.id)+' · '+esc(x.owner)+(x.editable?'':' · 只读')+'</small>',modes[x.mode]+'<br><small>'+esc(tally(x.counts))+'</small>',meta60(x),'V'+x.version,esc(x.saved.replace('T',' ').slice(0,19)),'<div class="buttons">'+btn('打开','rsOpen',i,'plain')+btn('计算与结果','rsRunView',i,'primary')+(x.editable?btn('共享','acShare',x.id):'')+'</div>'])):'<div class="rEmpty">暂无匹配任务。请核对检索条件或联系任务所有者。</div>')+
+  pageControls(skip,dataList.rows.length,dataList.total,'rsList')+'</section><div class="rNotes">在任务中切换版本可查看历史记录。目录库的备份与恢复不会改写共享任务，任务请另行导出留存。</div>'
+  $('status60').onchange=e=>{status60=e.target.value;skip=0;guard(tasks)}
+  $('rFind').onsubmit=e=>{e.preventDefault();filter=e.target.elements[0].value.trim();skip=0;guard(tasks)}
+ }
+ document.addEventListener('change',e=>{
+  if(e.target.dataset.rcheck===undefined||oldView)return
+  const x=res.rows[+e.target.dataset.rcheck]
+  try{if(e.target.checked)add(x);else if(find(x)>=0)remove(find(x))}
+  catch(err){msg(err.message)}
+  repaint()
+ })
+ window.addEventListener('beforeunload',e=>{if(dirty&&!window.signedOut){e.preventDefault();e.returnValue=true}})
+// Calculation records belong to a saved task version, not to browser state.
+const runActions=(()=>{
+ let context=null, info=null, preview=null
+// V9 service controls stay inside the existing authenticated DrugLab application.
+const eng65={vina:'AutoDock Vina',autodock4:'AutoDock4',both:'双引擎',diffdock:'DiffDock (AI)','vina+diffdock':'Vina + DiffDock (AI)'}
+const scope65={off:'未启用',local:'仅本机管理员',research:'管理员与研究员'}
+const binds65={quick:'快速 · V9 默认',full:'完整 · V9 预设',custom:'自定义'}
+const mm65={auto:'由 V9 选择',cpu:'CPU',cuda:'CUDA'}
+const rm65=id=>$(id)?.value
+const call65=(op,d={})=>api('v9.'+op,{id:context.id,version:context.version,...d})
+const text65=(s,cls='')=>'<p class="'+cls+'">'+esc(s)+'</p>'
+const hint65=(s)=>text65(s,'sub65')
+const sel65=(id,name,data,k)=>'<label>'+esc(name)+'<select id="'+id+'">'+opts(data,String(k))+'</select></label>'
+const field65=(id,name,value,min,max,step=1)=>'<label>'+esc(name)+'<input type="number" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(value)+'"></label>'
+const seed65=(id,seeds)=>'<label>随机种子<input id="'+id+'" autocomplete="off" maxlength="70" value="'+esc(seeds.join(', '))+'"></label>'
+const check65=(id,name,checked=false)=>'<label class="tick65"><input id="'+id+'" type="checkbox" '+(checked?'checked':'')+'>'+esc(name)+'</label>'
+const readSeeds65=id=>rm65(id).trim().split(/[,，\s]+/).map(Number)
+const status65=x=>'<span class="dot65 '+(x.connected?'ready65':'')+'">'+esc(x.connected?'已连接':x.scope==='off'?'已暂停':'等待连接')+'</span>'
+const button65=(x,where)=>x.canCancel?btn(x.phase==='review'?'放弃预检':'取消排队','rs'+where+'65Cancel',x.rid):''
+/* DrugLab 0.6.14: PoseGate + PoseBusters unified conformer QC UI & DiffDock deployment guide */
+function qcBadge614(state,label){
+ const map={passed:['pass','通过'],partial:['partial','部分核验通过'],failed:['fail','未通过'],unverified:['unverified','待核验']}
+ const [cls,txt]=map[state]||['unverified','未知']
+ return '<span class="qcTag614 '+cls+'">'+esc(label||txt)+'</span>'
+}
+function linkedMdByRun618(dockJob){
+ const map={}
+ const runs=(typeof info!=='undefined'&&info?.runs)||[]
+ for(const r of runs){
+  if(r?.kind!=='md'||!r.source65||r.source65.job!==dockJob)continue
+  const runIdx=r.source65.run
+  if(typeof runIdx!=='number')continue
+  const rev=r.review65
+  if(rev&&typeof rev.poseGate==='boolean'){
+   map[runIdx]={checked:true,passed:rev.poseGate,reasons:[],fromMd:r.job}
+  }else if(!(runIdx in map)){
+   map[runIdx]={checked:false,passed:null,reasons:[],fromMd:r.job}
+  }
+ }
+ return map
+}
+function poseQcTable614(x){
+ const qc=x?.poseQC614
+ if(!qc||!qc.items?.length)return ''
+ const tools=(typeof info!=='undefined'&&info?.hub?.tools)||[]
+ const mdMap=linkedMdByRun618(x.job)
+ const hasPgChecked=qc.items.some(it=>it.qc?.poseGate?.checked)
+ const hasBoth=tools.includes('md')||Object.keys(mdMap).length>0||hasPgChecked||qc.scope==='both'
+ const c={total:qc.items.length,passed:0,partial:0,failed:0,unverified:0,ai_poses:0}
+ const rows=qc.items.map(it=>{
+  const pb=it.qc?.poseBusters||{}
+  const rawPg=it.qc?.poseGate||{}
+  const pg=(!rawPg.checked&&mdMap[it.run])?mdMap[it.run]:rawPg
+  let overall='unverified'
+  if(hasBoth){
+   if(pg.passed===false||pb.passed===false)overall='failed'
+   else if(pg.checked&&pb.checked&&pg.passed===true&&pb.passed===true)overall='passed'
+   else if((pg.checked&&pg.passed===true)||(pb.checked&&pb.passed===true))overall='partial'
+  }else{
+   if(pb.passed===false)overall='failed'
+   else if(pb.checked&&pb.passed===true)overall='passed'
+  }
+  c[overall]+=1
+  if(it.ai_pose)c.ai_poses+=1
+  const pbHtml=!pb.checked?'<span class="qcTag614 unverified">待核验</span>':pb.passed?'<span class="qcTag614 pass">通过'+(pb.version?' ('+esc(pb.version)+')':'')+'</span>':'<span class="qcTag614 fail">未通过</span>'+(pb.failed_items?.length?'<br><small>'+esc(pb.failed_items.join('、'))+'</small>':'')
+  const eng=eng65[it.engine]||it.engine||'vina'
+  const ai=it.ai_pose?' <span class="qcTag614 ai">AI 姿势</span>':''
+  const conf=it.confidence!=null?'<br><small>置信度 '+esc(it.confidence)+'</small>':''
+  if(!hasBoth){
+   return ['#'+(it.run+1)+' · '+esc(it.ligand)+' / '+esc(it.receptor),esc(eng)+ai+conf,pbHtml,qcBadge614(overall)]
+  }
+  const pgHtml=!pg.checked?'<span class="qcTag614 unverified">'+(pg.fromMd?'未返回':'待预检')+'</span>':pg.passed?'<span class="qcTag614 pass">通过</span>'+(pg.fromMd?'<br><small>'+esc(pg.fromMd)+'</small>':''):'<span class="qcTag614 fail">未通过</span>'+(pg.reasons?.length?'<br><small>'+esc(pg.reasons.join('；'))+'</small>':'')
+  return ['#'+(it.run+1)+' · '+esc(it.ligand)+' / '+esc(it.receptor),esc(eng)+ai+conf,pgHtml,pbHtml,qcBadge614(overall)]
+ })
+ const title=hasBoth?'PoseGate + PoseBusters 统一构象质检':'PoseBusters 构象质检（仅对接）'
+ const hint=c.unverified&&!c.failed?(hasBoth?'提示：<b>对接计算已正常完成</b>。上方「待核验 / 待预检」仅表示 PoseBusters 尚未写入或尚未运行对应动力学 PoseGate 预检（不阻断查看对接得分）。':'提示：<b>对接计算已正常完成</b>。仅运行分子对接时只检查并显示 PoseBusters；上方「待核验」仅表示本次对接尚未生成 PoseBusters 结果（待核验 ≠ 失败，不阻断查看对接得分）。'):''
+ const headCols=hasBoth?['构象组合','引擎 / 来源','PoseGate','PoseBusters','综合结论']:['构象组合','引擎 / 来源','PoseBusters','结论']
+ return '<div class="qcBox614"><div class="spread"><b>'+title+'</b><small>共 '+num(c.total||0)+' 个姿势'+(c.ai_poses?' · 含 AI 姿势 '+c.ai_poses+' 个':'')+'</small></div>'+
+  '<div class="qcSummary614">'+
+  '<span class="qcTag614 pass">通过 '+c.passed+'</span>'+
+  (hasBoth?'<span class="qcTag614 partial">部分通过 '+c.partial+'</span>':'')+
+  '<span class="qcTag614 fail">未通过 '+c.failed+'</span>'+
+  '<span class="qcTag614 unverified">待核验 '+c.unverified+'</span>'+
+  '</div>'+
+  (hint?'<p class="qNote" style="margin:4px 0 8px">'+hint+'</p>':'')+
+  (c.failed?'<p class="warn60">存在未通过物理/化学合理性检查的姿势，送入分子动力学（MD）前请务必人工复核。</p>':'')+
+  table(headCols,rows,'')+
+  '</div>'
+}
+function mdQcCard618(x){
+ if(x?.kind!=='md')return ''
+ const rev=x.review65, src=x.source65
+ if(!rev&&!src)return ''
+ const pgBadge=!rev?'<span class="qcTag614 unverified">未记录</span>':rev.poseGate===true?'<span class="qcTag614 pass">通过</span>':rev.poseGate===false?'<span class="qcTag614 fail">未通过</span>':'<span class="qcTag614 unverified">未返回</span>'
+ const mode=(x.submitted65||{}).mode==='production'?'正式模拟':'流程测试'
+ const pairs=[]
+ if(src)pairs.push(['来源对接构象',esc((src.job||'—')+' · '+(src.receptor||'—')+' × '+(src.ligand||'—')+' · 构象 '+(src.rank??'—')+' · 种子 '+(src.seed??'—'))])
+ if(rev){
+  pairs.push(['蛋白残基 / 重原子',esc((rev.residues??'—')+' / '+(rev.atoms??'—'))])
+  pairs.push(['配体重原子 / 形式电荷',esc((rev.ligand??'—')+' / '+(rev.charge??'—'))])
+  pairs.push(['二硫键',esc((rev.disulfides??'—')+' 对')])
+  pairs.push(['运行范围',esc(mode)])
+ }
+ return '<div class="qcBox614"><div class="spread"><b>PoseGate 构象审核（仅动力学）</b>'+pgBadge+'</div>'+
+  (pairs.length?'<div class="fields61" style="margin-top:8px">'+pairs.map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+v+'</b></div>').join('')+'</div>':'')+
+  '<p class="qNote" style="margin:6px 0 0">仅运行分子动力学时只显示对应的 PoseGate 审核结果；如同一构象也运行了对接质检，可在对接记录或双选任务中同时查看 PoseGate 与 PoseBusters。</p></div>'
+}
+function openPoseQcGuide614(){
+ $('content').innerHTML='<h2>DiffDock + PoseGate / PoseBusters 接入说明</h2>'+
+  '<p>DrugLab 0.6.14 已完成前端、引擎契约和统一构象质检汇总。以下组件在台式机独立环境中按需部署，<b>绝不修改 WSL2 DockingMD GROMACS 环境</b>：</p>'+
+  '<div class="qcBox614"><b>1. PoseBusters（物理与化学合理性检查，CPU 即可）</b><p>推荐独立环境：<code>E:\\docking\\envs\\poseqc</code>，安装 <code>posebusters</code> 与 <code>rdkit</code>；或在 V9 的 <code>/api/status</code> 中返回 <code>tools.posebusters</code> 并在作业目录生成 <code>pose_qc.json</code>（详见更新包内 <code>v9_patch/pose_qc_runner.py</code>）。</p></div>'+
+  '<div class="qcBox614"><b>2. DiffDock（AI 姿势预测与疑难构象补充，独立 GPU）</b><p>推荐独立环境：<code>E:\\docking\\envs\\diffdock</code>；与 RTX 4070 上的 GROMACS MD 互斥调度（详见更新包内 <code>v9_patch/diffdock_adapter.py</code>）。部署完成后，在 V9 <code>/api/status</code> 返回 <code>tools.diffdock.available=true</code> 即可在对接下拉菜单中启用 <b>DiffDock (AI)</b> 与 <b>Vina + DiffDock</b>。</p></div>'+
+  '<div class="qcBox614"><b>3. 哈希校验提醒</b><p>如改动了 V9 的 4 个核心脚本（<code>progestin_web.py</code>、<code>md_web.py</code>、<code>lan_accounts.py</code>、<code>task_center.py</code>），须在无排队任务时同步更新 <code>scripts/integrated_v9.json</code> 的 SHA-256，然后重启 DrugLab。</p></div>'
+ if(!$('detail').open)$('detail').showModal()
+ $('detail').classList.add('runWide')
+}
+
+function envGrid66(x){
+ if(!x.catalog)return ''
+ const env=x.catalog.env||{},tools=env.tools||{},md=x.mdEnv
+ const toolLabel=(k,n)=>tools[k]?.available?(n+(tools[k].version&&tools[k].version!=='installed'?' '+tools[k].version:'')):''
+ const engines=x.catalog.engines.filter(k=>k!=='both'&&k!=='vina+diffdock').map(k=>toolLabel(k,eng65[k])||eng65[k]).join('、')
+ const aux=['autogrid4','obabel','openfe'].map(k=>toolLabel(k,{autogrid4:'AutoGrid4',obabel:'OpenBabel',openfe:'OpenFE'}[k])).filter(Boolean).join('、')
+ const mdText=md?(md.ready?[md.state,md.gromacs?'GROMACS '+md.gromacs:'',md.mdanalysis?'MDAnalysis '+md.mdanalysis:'',md.distro||'',md.gpuTest?'GPU 测试'+md.gpuTest:''].filter(Boolean).join(' · '):md.state):'未检测'
+ const cell=(k,v,sub='')=>'<div class="envItem66"><small>'+esc(k)+'</small><strong>'+esc(v||'—')+'</strong>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>'
+ return '<div class="envGrid66">'+
+  cell('对接引擎',engines||'未检出',aux)+
+  cell('Python / RDKit',env.python?'Python '+env.python:'未返回',env.rdkit?'RDKit 已就绪':'RDKit 未检出')+
+  cell('计算硬件',(env.cpu||x.catalog.cpu)+' 核 CPU',env.gpu||'未返回 GPU 信息')+
+  cell('分子动力学 (WSL / MD)',mdText,'参考目录 '+x.catalog.ligands.length+' 个配体 / '+x.catalog.receptors.length+' 个受体结构')+
+  cell('AI 姿势与构象质检','DiffDock: '+(x.catalog.diffdockReady?'已就绪':'未部署'),
+       'PoseBusters (对接): '+((x.catalog.poseBustersReady||x.localPoseBusters?.available)?'已就绪':'未部署')+' · PoseGate (动力学): '+(x.catalog.poseGate?'已启用':'未检出'))+
+  '</div><div class="buttons" style="margin-top:8px">'+btn('查看 DiffDock / PoseBusters 接入说明','rsPoseQcGuide614','','plain')+'</div>'
+}
+function progress65(x){
+ const a=x.progress||{},p=a.percent
+ return '<div class="vProg65" aria-live="polite"><div class="spread"><strong>'+esc(groups[x.kind])+' · '+esc(x.state)+'</strong><b>'+(Number.isFinite(p)?p+'%':'')+'</b></div>'+
+ (Number.isFinite(p)?'<progress value="'+p+'" max="100"></progress>':'')+
+ (a.stage?hint65([a.stage,x.kind==='dock'&&a.total?a.done+' / '+a.total+' 个计算单元':'',Number.isFinite(a.ns)?a.ns+' ns':''].filter(Boolean).join(' · ')):'')+
+ (x.message?text65(x.message):'')+'<small>'+esc(x.job||x.rid)+'　·　'+esc(x.seen)+'</small></div>'
+}
+function q65(x){
+ if(!x)return ''
+ const actions=x.can&&x.scope!=='off'?btn('检查连接','rsQueue65Probe'):''
+ const sub=x.catalog?'V9 本机直连　·　核对时间 '+x.catalog.stamp:x.health
+ let box='<section class="qBox bridge65"><div class="spread"><div><h2>分子对接与动力学　'+status65(x)+'</h2><p>'+esc(sub)+'</p></div><div class="buttons">'+actions+'</div></div>'
+ if(x.catalog)box+=envGrid66(x)
+ else if(!x.can)box+=hint65('当前账号仅可查看已授权结果。')
+ if(x.rows.length)box+=table(['研究任务','类型 / 作业号','台式机进度','操作'],x.rows.map((r,i)=>[
+    esc(r.task)+' · V'+r.version+(r.actor?'<small>'+esc(r.actor)+'</small>':''),esc(groups[r.kind])+'<small>'+esc(r.job||r.rid)+'</small>',
+    stateBadge(r.state)+(Number.isFinite(r.progress?.percent)?' '+r.progress.percent+'%':'')+'<small>'+esc(r.message||r.progress?.stage||r.seen)+'</small>',
+    '<div class="buttons">'+btn('查看','rsQueue65Open',i)+button65(r,'Queue')+(x.localAdmin&&(r.phase==='uncertain'||r.state==='等待同步')?btn('核对回执','rsQueue65Receipt',i):'')+'</div>']))
+ else box+=hint65('暂无直连作业。在研究工作台保存清单后，可配置并提交计算。')
+ return box+'</section>'
+}
+async function configAction65(a,v){
+ const x=qPage.v9
+ if(a==='rsQueue65Probe')await api('v9.probe')
+ if(a==='rsQueue65Cancel'){if(!confirm('仅取消未交接的请求？'))return;await api('v9.cancel',{rid:v})}
+ if(a==='rsQueue65Open'){
+    const q=x.rows[+v],t=await call('get',{id:q.task,version:q.version})
+    context={id:q.task,version:q.version,title:t.title};await reload()
+    const i=info.runs.findIndex(k=>k.job===q.job)
+    if(i>=0)reveal65(i)
+    return
+ }
+ if(a==='rsQueue65Receipt'){
+    const q=x.rows[+v]
+    $('content').innerHTML='<div class="cfg65"><h2>核对回执</h2>'+text65(q.rid)+text65('请按原始记录确认该作业的归属。系统不会自动重发。')+
+    (q.phase==='uncertain'?'<label>已核对的原作业号<input maxlength="45" id="recover65" placeholder="完整 dock_ 或 md_ 编号"></label>'+btn('核对并恢复跟踪','rsQueue65Recover',q.rid,'primary'):'')+
+    '<hr>'+text65('只有在确认原作业未启动或已结束且无法恢复时，才可结束本地跟踪。此操作不会停止 V9 作业。')+
+    btn('已人工核实，结束跟踪','rsQueue65End',q.rid)+'<p id="v9feedback65"></p></div>'
+    $('detail').showModal();return
+ }
+ if(['rsQueue65Recover','rsQueue65End'].includes(a)){
+    const remote=a==='rsQueue65Recover'?rm65('recover65').trim():''
+    if(a==='rsQueue65Recover'&&!remote)throw Error('请填写已核实的作业号。')
+    if(!confirm(remote?'已核实该原作业确由当前任务提交？':'已确认 V9 原任务未在运行或排队，且不再需要跟踪？'))return
+    await api('v9.resolve',{rid:v,confirmed:true,remote});$('detail').close()
+ }
+ await queuePage('rsQueue','',true)
+}
+function dock65(x){
+ const s=x.settings,d=s.dock,c=x.choices,seen=new Set()
+ function list(k,title,saved){
+  return '<div><div class="spread"><strong>'+title+'</strong>'+btn('全选 / 清空','rsRun65All',k,'plain')+'</div><div class="vChoices65">'+c[k].map(o=>{
+   const checked=saved&&!seen.has(o.key);seen.add(o.key)
+   return '<label class="vChip65"><input type="checkbox" data-obj65="'+k+'" value="'+esc(o.id)+'" '+(checked?'checked':'')+'><span><b>'+esc(o.label||o.id+' · '+o.chain)+'</b><small>'+esc(o.key)+(o.target?' · '+esc(o.target):'')+'</small></span></label>'
+  }).join('')+'</div></div>'
+ }
+ const ligand=list('ligands',c.hasL?'已选化合物':'从 V9 选择化合物',c.hasL)
+ const rec=list('receptors',c.hasR?'已匹配的受体结构':'从 V9 选择受体结构',c.hasR)
+ const proteins=info.hub.mode===1
+ return '<div id="dock65"><div class="spread"><strong>'+(proteins?'化合物筛选':info.hub.mode===0?'靶点预测':'分子对接')+' · V9 参考目录</strong><span class="badge">分子对接</span></div>'+
+ hint65('按所选组合进行对接评分，仅覆盖 V9 内置参考条目。每个已选对象均须参与，受体可选多个结构。')+
+ '<div class="vPair65">'+(proteins?rec+ligand:ligand+rec)+'</div>'+
+ '<div class="vHeader65"><strong>对接参数</strong>'+btn('恢复推荐','rsRun65Reset','dock','plain')+'</div>'+
+ '<div class="vGrid65">'+sel65('engine65','计算引擎',Object.fromEntries(s.engines.map(k=>[k,eng65[k]])),d.engine)+sel65('preset65','V9 预设',binds65,d.preset)+field65('cpu65','CPU 线程',d.cpu,1,s.cpu)+
+ field65('size65','盒边长 (Å)',d.box_size,10,40,'any')+field65('modes65','构象数上限',d.num_modes,1,20)+field65('depth65','Vina 搜索强度',d.exhaustiveness,1,64)+seed65('seeds65',d.seeds)+'</div>'+
+ hint65('推荐值沿用 V9 快速预设。改为“自定义”可编辑种子和搜索强度。盒中心沿用各内置结构的 V9 设置。AutoDock4 使用原引擎默认搜索配置。')+
+ '<div class="vSubmit65"><strong id="sum65"></strong>'+btn('提交对接','rsRun65Submit','','primary')+'</div></div>'
+}
+function md65(x,source,extra){
+ const d=x.settings.md
+ return '<details class="vMd65" id="md65"><summary>'+(extra?'追加动力学':'分子动力学')+' · 选择已完成的构象</summary>'+
+ hint65('仅使用本版本直连对接的原始构象。先预检，核对后才提交动力学。')+
+ '<label>来源记录与计算行<select id="origin65">'+source.map((p,i)=>'<option value="'+i+'">'+esc(p.job+' · '+p.receptor+' × '+p.ligand+' · '+eng65[p.engine]+' · 种子 '+p.seed)+'</option>').join('')+'</select></label>'+
+ '<label>构象与原评分 (kcal/mol)<select id="rank65"></select></label>'+
+ '<div class="vHeader65"><strong>动力学参数</strong>'+btn('恢复推荐','rsRun65Reset','md','plain')+'</div>'+
+ '<div class="vGrid65">'+sel65('mode65','V9 预设',{pilot:'流程测试 · 默认',production:'正式模拟'},d.mode)+field65('ns65','每次时长 (ns)',d.length_ns,.01,1000,'any')+
+ field65('temp65','温度 (K)',d.temperature_K,250,350,'any')+field65('cores65','CPU 线程',d.cpu,1,Math.min(64,x.settings.cpu))+sel65('gpu65','计算设备',mm65,d.gpu)+seed65('mdSeed65',d.seeds)+'</div>'+
+ check65('gb65','附加 MM/GBSA 后处理',d.mmgbsa)+hint65('推荐值来自 V9。'+(x.settings.poseGate?'正式模拟仍须通过原工作台的构象检查与试跑。':'按已安装版本的预检规则执行，本机版本未声明额外试跑。')+'测试结果仅供流程核对。')+
+ btn('提交构象预检','rsRun65Preflight','','primary')+'</details>'
+}
+function approval65(r){
+ const a=r.review,p=r.params,s=r.source
+ if(!a)return hint65('等待原提交人核对预检。')
+ return '<div class="vApprove65"><h3>确认 V9 预检结果</h3>'+text65(s.job+' · '+s.receptor+' × '+s.ligand+' · 构象 '+s.rank+' · 种子 '+s.seed)+
+ table(['项目','V9 返回记录'],[
+  ['蛋白残基 / 重原子',a.residues+' / '+a.atoms],['配体重原子 / 形式电荷',a.ligand+' / '+a.charge],['组氨酸状态',esc(a.hist.join('，')||'无')],['二硫键',a.disulfides+' 对'],
+  ['范围',p.mode==='production'?(a.poseGate?'正式模拟 · V9 静态审核通过，仍须试跑':'正式模拟 · 已完成本版本预检，未返回额外构象审核'):'流程测试'],
+  ['参数',esc(p.length_ns+' ns × '+p.seeds.length+' 次 · '+p.temperature_K+' K · '+p.cpu+' 线程 · '+mm65[p.gpu])],
+  ['种子 / 后处理',esc(p.seeds.join(', ')+(p.mmgbsa?' · 启用 MM/GBSA':' · 不启用 MM/GBSA'))]])+
+ check65('review65','我已核对所选构象、残基完整性、组氨酸状态、配体电荷、去水及无辅因子方案，接受 V9 固定质子化模型。')+
+ btn('确认并提交动力学','rsRun65Confirm',r.rid,'primary')+'</div>'
+}
+let candidates65=[],watchTimer65=0,watchEpoch65=0
+function direct65(){
+ const x=info.v9
+ if(!x)return ''
+ if(!info.hub.tools.some(k=>k==='dock'||k==='md')&&!x.rows.length)return ''
+ const live=x.rows.find(r=>r.active),last=x.rows[0],tools=info.hub.tools
+ let body=''
+ candidates65=info.runs.flatMap(x=>x.via65&&x.kind==='dock'&&x.state==='已完成'?(x.poses65||[]).map(p=>({...p,job:x.job})):[])
+ if(live)body='<div id="running65">'+progress65(live)+'</div>'+(live.phase==='review'?approval65(live):'')+
+   '<div class="buttons">'+button65(live,'Run')+btn('刷新进度','rsRunReload')+'</div>'
+ else{
+   if(last)body+='<div class="last65"><div><b>'+esc(groups[last.kind]+' · '+last.state)+'</b>　'+esc(last.job||last.rid)+hint65(last.message)+'</div>'+
+    (last.job&&info.runs.some(x=>x.job===last.job)?btn('查看结果','rsRun65Reveal',last.job):'')+'</div>'
+   if(x.reason)body+=text65(x.reason,'notice65')
+   else if(x.choices.missing)body+=text65('有 '+x.choices.missing+' 个条目未通过 V9 参考目录核对，已阻止不完整提交。'+x.choices.gaps.join('、')+(x.choices.missing>x.choices.gaps.length?' 等':'')+'。请核对编号、物种与结构，或用研究工作台的“V9 可用条目”重选。','notice65')
+   else{
+    const mdAvailable=candidates65.length>0
+    if(tools.includes('dock'))body+=last&&mdAvailable?'<details class="vRe65"><summary>再次配置对接</summary>'+dock65(x)+'</details>':dock65(x)
+    if(mdAvailable)body+=md65(x,candidates65,!tools.includes('md'))
+    else if(tools.includes('md'))body+=hint65('动力学等待本版本完成直连对接和构象核对。'+(tools.includes('dock')?'':'请先选中分子对接并保存。'))
+   }
+ }
+ return '<div class="runBlock vBlock65"><div class="spread"><h3>V9 直连计算</h3>'+status65(x)+'</div>'+body+'<p id="v9feedback65" role="status"></p></div>'
+}
+function selected65(k){return Array.from(document.querySelectorAll('[data-obj65="'+k+'"]:checked'),el=>el.value)}
+function params65(){
+ return {engine:rm65('engine65'),preset:rm65('preset65'),cpu:+rm65('cpu65'),num_modes:+rm65('modes65'),box_size:+rm65('size65'),exhaustiveness:+rm65('depth65'),seeds:readSeeds65('seeds65')}
+}
+function sum65(){
+ const n=selected65('ligands').length,k=selected65('receptors').length,p=params65()
+ const count=n*k*p.seeds.length*((p.engine==='both'||p.engine==='vina+diffdock')?2:1)
+ $('sum65').textContent=n+' 个配体 × '+k+' 个受体结构 · '+count+' 个计算单元'
+ const b=$('dock65').querySelector('[data-a="rsRun65Submit"]')
+ const choices=info.v9.choices
+ const chosen=new Set(selected65('receptors'))
+ const incomplete=(choices.hasL&&n<choices.ligands.length)||(choices.hasR&&choices.receptors.some(o=>!choices.receptors.some(s=>s.key===o.key&&chosen.has(s.id))))
+ b.disabled=!n||!k||incomplete
+ if(incomplete)$('sum65').textContent+=' · 请覆盖全部已选对象'
+}
+function preset65(){
+ const mode=rm65('preset65')
+ $('seeds65').readOnly=mode!=='custom'
+ $('depth65').readOnly=mode!=='custom'||rm65('engine65')==='autodock4'
+ if(mode!=='custom'){$('depth65').value=mode==='full'?32:8;$('seeds65').value=mode==='full'?'42, 7, 2026':'42'}
+ sum65()
+}
+function rank65(){
+ const p=candidates65[+rm65('origin65')]
+ $('rank65').innerHTML=p.scores.map((s,i)=>Number.isFinite(s)?'<option value="'+(i+1)+'">构象 '+(i+1)+'　·　'+s+'</option>':'').join('')
+}
+function reveal65(i){
+ const el=document.querySelectorAll('.runRecord')[i]
+ if(el){el.open=true;el.scrollIntoView({block:'nearest'})}
+}
+function bind65(){
+ clearTimeout(watchTimer65);const epoch=++watchEpoch65
+ if(!info.v9)return
+ if($('dock65')){
+    $('preset65').onchange=$('engine65').onchange=preset65
+    $('dock65').oninput=sum65;preset65()
+ }
+ if($('md65')){
+    $('origin65').onchange=rank65;rank65()
+    $('mode65').onchange=()=>{
+       const full=rm65('mode65')==='production'
+       $('ns65').value=full?50:.1;$('mdSeed65').value=full?'942, 907, 902026':'942'
+    }
+ }
+ const live=info.v9.rows.find(r=>r.active)
+ if(live)$('detail').scrollTop=0
+ if(!live||live.phase==='review')return
+ const el=$('running65')
+ const watching=()=>epoch===watchEpoch65&&$('detail').open&&$('running65')===el
+ const watch=async()=>{
+   if(!watching())return
+   if(!document.hidden&&!document.body.className){
+     try{
+       const y=await call65('progress',{rid:live.rid})
+       if(!watching())return
+       if(!y.active||y.phase==='review'){
+         const memo=$('reviewMemo')?.value
+         const data=await send('list')
+         if(!watching())return
+         info=data;drawRun()
+         if(memo&&$('reviewMemo'))$('reviewMemo').value=memo
+         if(y.job&&!y.active&&info.runs[0]?.job===y.job)reveal65(0)
+         return
+       }
+       el.innerHTML=progress65(y)
+       if($('v9feedback65')?.textContent.startsWith('无法更新进度'))$('v9feedback65').textContent=''
+     }catch{if(watching())$('v9feedback65').textContent='无法更新进度，保留上次状态。将继续检查，不会重发作业。'}
+   }
+   if(watching())watchTimer65=setTimeout(watch,4500)
+ }
+ watchTimer65=setTimeout(watch,2200)
+}
+async function directAction65(a,v){
+ const x=info.v9
+ if(a==='rsRun65Reveal'){reveal65(info.runs.findIndex(x=>x.job===v));return}
+ if(a==='rsRun65All'){
+    const rows=Array.from(document.querySelectorAll('[data-obj65="'+v+'"]')),on=rows.some(e=>!e.checked)
+    rows.forEach(e=>e.checked=on);sum65();return
+ }
+ if(a==='rsRun65Reset'){
+    const d=x.settings[v]
+    const fields=v==='md'?{mode65:d.mode,ns65:d.length_ns,temp65:d.temperature_K,cores65:d.cpu,gpu65:d.gpu,mdSeed65:d.seeds.join(', ')}:{engine65:d.engine,preset65:d.preset,cpu65:d.cpu,size65:d.box_size,modes65:d.num_modes}
+    for(const [id,value] of Object.entries(fields))$(id).value=value
+    if(v==='md')$('gb65').checked=d.mmgbsa;else preset65()
+    return
+ }
+ if(a==='rsRun65Cancel'){
+    if(!confirm('取消尚未交接的请求？'))return
+    await call65('cancel',{rid:v});return reload()
+ }
+ const extra=!info.hub.tools.includes('md')
+ if(a==='rsRun65Confirm'){
+    if(!$('review65').checked)throw Error('请先完成预检核对。')
+    await call65('confirm',{rid:v,reviewed:true,extra});return reload()
+ }
+ const md=a==='rsRun65Preflight',form=md?'md65':'dock65'
+ for(const inp of document.querySelectorAll('#'+form+' input[type=number]'))if(!inp.value||!inp.reportValidity())throw Error('请完整填写范围内的参数。')
+ let request,desc
+ if(md){
+   const s=candidates65[+rm65('origin65')]
+   request={extra,job:s.job,run:s.run,rank:+rm65('rank65'),params:{mode:rm65('mode65'),length_ns:+rm65('ns65'),temperature_K:+rm65('temp65'),cpu:+rm65('cores65'),gpu:rm65('gpu65'),seeds:readSeeds65('mdSeed65'),mmgbsa:$('gb65').checked}}
+   desc=(extra?'追加动力学，':'')+'申请预检构象 '+request.rank+'。通过后需要人工核对才能启动模拟。'
+ }else{
+   request={ligands:selected65('ligands'),receptors:selected65('receptors'),params:params65()}
+   desc='提交 '+$('sum65').textContent+'。'
+ }
+ request.public=true
+ if(!confirm(desc+'\n计算对象、参数与结果将保存在 V9 公共工作区，V9 本机管理员可见。确认提交？'))return
+ const op=md?'preflight':'submit'
+ const response=await call65(op,request)
+ if(response.duplicate){
+   if(!confirm('同一输入和设置已有记录（'+response.state+'）。确认再次申请、另存一条作业？'))return
+   const second=await call65(op,{...request,repeat:response.duplicate})
+   if(second.duplicate)throw Error('已存在相同记录，请先刷新。')
+ }
+ await reload()
+}
+
+/* DrugLab 0.6.7: 6-tab ADMET & RDKit evaluation + 1A molecule profile modal */
+let evalTab67='A', evalMol67='', chemCache67=null
+
+function evalCategories67(){
+ return info?.categories||[['A','吸收（A）'],['D','分布（D）'],['M','代谢（M）'],['E','排泄（E）'],['T','毒性（T）'],['Q','成药性（RDKit）']]
+}
+function fmtDesc67(val){
+ if(val===true)return '通过'
+ if(val===false)return '未通过'
+ if(val===null||val===undefined||val==='')return '—'
+ if(typeof val==='number')return Number.isFinite(val)?String(Number(val.toPrecision(6))):'—'
+ return esc(val)
+}
+function safeSvg67(svg){
+ if(typeof svg!=='string'||!svg.startsWith('<svg'))return ''
+ return svg.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son[a-z]+\s*=\s*(['"]).*?\1/gi,'')
+}
+/* DrugLab 0.6.12: Open Targets disease-target evidence + ADMET batch compare & flexible gate */
+let otState612={q:'',online:true,hits:[],cached:[],active:null,minScore:0,onlyLocal:false,picked:new Set(),msg:''}
+let admetSteroidOnly612=false, evalCompare612=false
+
+function otScoreBar612(s){
+ const pct=Math.max(0,Math.min(100,Math.round((Number(s)||0)*100)))
+ return '<div class="otScore612"><div class="otBar612"><i style="width:'+pct+'%"></i></div><b>'+Number(s||0).toFixed(3)+'</b></div>'
+}
+function otBadges612(ds,labels){
+ const entries=Object.entries(ds||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,5)
+ if(!entries.length)return '<small style="color:#70839c">—</small>'
+ return entries.map(([k,v])=>'<span class="otDt612">'+esc(labels[k]||k)+' '+Number(v).toFixed(2)+'</span>').join('')
+}
+async function openOtPage612(){
+ const data=await api('ot.list',{})
+ otState612.cached=data.diseases||[]
+ navigation('Ot612')
+ renderOtPage612()
+}
+function renderOtPage612(){
+ const st=otState612
+ const cachedChips=st.cached.length?st.cached.map(d=>btn(esc(d.name)+'（'+esc(d.efo_id)+'）','rsOtOpen612',d.efo_id)).join(''):'<small style="color:#697c96">暂无本地缓存疾病，请上方搜索并拉取。</small>'
+ const hitsHtml=st.hits.length?'<div style="margin-top:12px"><b>检索结果 · '+st.hits.length+' 条</b>'+st.hits.map(h=>'<div class="otHit612"><div style="min-width:0;flex:1"><b>'+esc(h.name)+'</b> <span class="evalTag67">'+esc(h.efo_id)+'</span>'+(h.cached?' <span class="evalTag67 ok">已缓存</span>':'')+'<small>'+esc(h.description||'无摘要')+'</small></div><div class="buttons">'+btn(h.cached?'更新证据':'拉取靶点证据','rsOtFetch612',h.efo_id,'primary')+(h.cached?btn('查看缓存','rsOtOpen612',h.efo_id):'')+'</div></div>').join('')+'</div>':''
+
+ let detailHtml=''
+ const d=st.active
+ if(d){
+  const labels=d.datatype_labels||{}
+  const rows=(d.targets||[]).filter(t=>(t.score||0)>=st.minScore&&(!st.onlyLocal||!!t.local_key))
+  const pickedCount=st.picked.size
+  detailHtml='<section class="otBox612"><div class="spread"><div><h2>'+esc(d.name)+' <span class="evalTag67">'+esc(d.efo_id)+'</span></h2><p>'+esc(d.description||'暂无疾病说明')+'</p><small>Open Targets API v'+esc(d.api_version||'—')+' · 获取时间 '+esc(d.fetched_at||'—')+' · 共 '+num(d.total_targets||0)+' 个关联靶点（当前展示 Top '+d.targets.length+'）</small></div>'+
+   '<div class="buttons">'+link('Open Targets ↗','https://platform.opentargets.org/disease/'+encodeURIComponent(d.efo_id))+btn('刷新证据','rsOtFetch612',d.efo_id)+btn('删除缓存','rsOtDel612',d.efo_id)+'</div></div>'+
+   '<div class="otToolbar612"><div class="rRow"><label style="margin:0;display:flex;align-items:center;gap:6px">最低分值 <input id="otMin612" type="number" min="0" max="1" step="0.05" style="width:76px" value="'+esc(st.minScore)+'"></label>'+
+   '<label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400"><input type="checkbox" id="otLocalOnly612" '+(st.onlyLocal?'checked':'')+'> 仅看本地已收录靶点</label>'+btn('应用筛选','rsOtFilter612')+'</div>'+
+   '<div class="buttons"><span>已勾选 <b>'+pickedCount+'</b> 个本地靶点</span>'+btn('带入新建双向筛选任务','rsOtStartTask612','','primary')+'</div></div>'+
+   (rows.length?table(['选择','靶点 / Ensembl','本地库映射','综合分值','证据类型分布'],rows.map(t=>{
+    const checked=st.picked.has(t.local_key)?'checked':''
+    const pick=t.local_key?'<input type="checkbox" data-otpick612="'+esc(t.local_key)+'" '+checked+'>':'<small style="color:#94a3b8">—</small>'
+    const mapBadge=t.match_kind==='uniprot'?'<span class="evalTag67 ok">UniProt 精确</span><br><small>'+esc(t.local_key)+'</small>':t.match_kind==='gene'?'<span class="evalTag67 warn">基因名匹配</span><br><small>'+esc(t.local_key)+'</small>':'<span class="evalTag67">未入库</span>'+(t.uniprot_id?'<br><small>'+esc(t.uniprot_id)+'</small>':'')
+    return [pick,'<b>'+esc(t.symbol)+'</b><br><small>'+esc(t.target_name||'')+'<br><code>'+esc(t.ensembl_id)+'</code></small>',mapBadge,otScoreBar612(t.score),otBadges612(t.datatype_scores,labels)]
+   })):'<p class="qNote">当前筛选条件下无靶点记录。</p>')+
+   '<p class="qNote">仅发送公开疾病名或 EFO/MONDO 编号查询 Open Targets（api.platform.opentargets.org），不上传本地私有数据。分值为计算证据综合评分，请结合文献和实验判断。</p></section>'
+ }
+
+ $('desk').innerHTML='<div class="spread"><div><h1>疾病与靶点证据（Open Targets）</h1><p>从疾病出发查阅关联靶点与证据分值，一键勾选本地人类靶点进入「双向筛选」研究流程。</p></div></div>'+
+  '<section class="otBox612"><div class="rRow"><input id="otQ612" maxlength="120" placeholder="输入疾病英文名或 EFO/MONDO 编号（如 endometriosis、prostate cancer、EFO_0001065）" value="'+esc(st.q)+'">'+
+  '<label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:400"><input type="checkbox" id="otOnline612" '+(st.online?'checked':'')+'> 在线检索</label>'+
+  btn('搜索疾病','rsOtSearch612','','primary')+'</div>'+
+  (st.msg?'<p class="qWarn" role="status">'+esc(st.msg)+'</p>':'')+
+  hitsHtml+
+  '<div style="margin-top:14px"><b>本地已缓存疾病 · '+st.cached.length+'</b><div class="otChips612">'+cachedChips+'</div></div></section>'+detailHtml
+ $('desk').querySelectorAll?.('[data-otpick612]').forEach(el=>{
+  el.onchange=()=>{if(el.checked)st.picked.add(el.dataset.otpick612);else st.picked.delete(el.dataset.otpick612);renderOtPage612()}
+ })
+}
+
+async function otAction612(a,v){
+ if(a==='rsOt612')return openOtPage612()
+ const st=otState612
+ st.msg=''
+ try{
+  if(a==='rsOtSearch612'){
+   st.q=$('otQ612').value.trim();st.online=!!$('otOnline612')?.checked
+   const res=await api('ot.search',{q:st.q,online:st.online})
+   st.hits=res.hits||[]
+   if(!st.hits.length)st.msg='未找到匹配疾病，请尝试英文疾病名或标准 EFO 编号。'
+   return renderOtPage612()
+  }
+  if(a==='rsOtFetch612'){
+   const detail=await api('ot.fetch',{efo_id:v,size:50})
+   st.active=detail;st.picked=new Set()
+   st.cached=(await api('ot.list',{})).diseases||[]
+   st.hits=st.hits.map(h=>h.efo_id===v?{...h,cached:true}:h)
+   return renderOtPage612()
+  }
+  if(a==='rsOtOpen612'){
+   st.active=await api('ot.targets',{efo_id:v});st.picked=new Set()
+   return renderOtPage612()
+  }
+  if(a==='rsOtDel612'){
+   if(!confirm('删除疾病 '+v+' 的本地缓存？（不影响已创建的研究任务）'))return
+   await api('ot.delete',{efo_id:v})
+   if(st.active?.efo_id===v)st.active=null
+   st.cached=(await api('ot.list',{})).diseases||[]
+   st.hits=st.hits.map(h=>h.efo_id===v?{...h,cached:false}:h)
+   return renderOtPage612()
+  }
+  if(a==='rsOtFilter612'){
+   st.minScore=Number($('otMin612').value||0)
+   st.onlyLocal=!!$('otLocalOnly612')?.checked
+   return renderOtPage612()
+  }
+  if(a==='rsOtStartTask612'){
+   const keys=[...st.picked]
+   if(!keys.length){st.msg='请至少勾选 1 个已收录于本地库的靶点。';return renderOtPage612()}
+   if(!st.active)return
+   const loaded=[]
+   for(const k of keys)loaded.push(await api('research.lookup',{group:'human',key:k}))
+   if(!loaded.length)throw Error('未能读取本地靶点快照')
+   if(!confirm('新建双向筛选任务并带入 '+loaded.length+' 个来自「'+st.active.name+'」的人类靶点？'))return
+   r={id:'',version:0,latest:0,title:(st.active.name+' · 靶点筛选').slice(0,95),mode:1,note:'来源：Open Targets '+st.active.efo_id+' (API v'+(st.active.api_version||'—')+', '+String(st.active.fetched_at||'').slice(0,10)+')',tools:['dock','admet'],items:loaded,changes:[],readOnly:false,saved:null}
+   dirty=true;src='human';term='';start=0
+   return renderDesk()
+  }
+ }catch(e){
+  st.msg=e.message;renderOtPage612()
+ }
+}
+
+function batchCompareHtml612(adRun){
+ if(!adRun||!adRun.rows?.length)return '<p class="qNote">暂无可对比的 ADMET 批量预测结果。</p>'
+ const drugMap=info?.druggability||{}
+ const fEntries=Object.entries(info?.fields||{})
+ const header=['分子','母核','HIA','PPBR%','BBB','CYP3A4','CL','T½','hERG','DILI','AMES','MW','LogP','QED','SA']
+ const shortNum=v=>Number.isFinite(v)?String(Number(v.toPrecision(4))):'—'
+ const rows=adRun.rows.map(row=>{
+  const k=row.compound
+  const chk=adRun.checks?.[k]||{}
+  const p=drugMap[k]||{}
+  const desc=p.descriptors||{}
+  const badge=p.is_steroid===true?'甾体':p.is_steroid===false?'非甾体':'待验'
+  return [
+   btn(esc(k),'rsChemProfile67',k,'plain'),
+   badge,
+   ...fEntries.map(([fk])=>shortNum(chk[fk]?.value)),
+   shortNum(desc.mw),shortNum(desc.logp),shortNum(desc.qed),shortNum(desc.sa)
+  ]
+ })
+ return '<div class="evalCmp612">'+table(header,rows,'')+'</div><p class="qNote">同批共 '+adRun.rows.length+' 个分子。ADMET 数值来自 '+esc(adRun.model)+'（作业 '+esc(adRun.job)+'）；MW/LogP/QED/SA 来自独立 RDKit 缓存。未通过校验项显示“—”。</p>'
+}
+
+function admetGate67(){
+ const g=info?.admet67
+ if(!g)return ''
+ const onlySt=admetSteroidOnly612
+ const ok=(onlySt&&g.eligibleSteroid?g.eligibleSteroid:g.eligible)||[]
+ const ex=(onlySt&&g.excludedSteroid?g.excludedSteroid:g.excluded)||[]
+ const rk=g.rdkit||{}
+ const rkBadge=rk.ok?'<span class="evalTag67 ok">RDKit '+esc(rk.rdkit)+'</span>':'<span class="evalTag67 warn">RDKit 未就绪</span>'
+ const okItems=ok.map(m=>'<li><b>'+esc(m.name)+'</b>（'+esc(m.key)+'）· '+esc(m.source)+(m.is_steroid?' <span class="evalTag67 ok">甾体</span>':' <span class="evalTag67">项目分子</span>')+(m.multi_fragment?' <span class="evalTag67 warn">多组分/盐</span>':'')+(m.warnings?.length?' <span class="evalTag67 warn">'+m.warnings.length+' 项提示</span>':'')+'</li>').join('')
+ const exItems=ex.map(m=>'<li><b>'+esc(m.name||m.key)+'</b>（'+esc(m.key)+'）：'+esc(m.reason)+'</li>').join('')
+ const btnFetch=info.editable&&ex.length?btn('一键补齐缺失 SMILES（PubChem）','rsChemFetch616','task'):''
+ const btnChem=info.editable&&(info.taskCompounds||[]).length?btn('生成/刷新分子档案（RDKit）','rsChemCompute67','task'):''
+ const toggle='<label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:400;font-size:12.5px"><input type="checkbox" id="admetStOnly612" '+(onlySt?'checked':'')+'> 仅提交甾体类（6-6-6-5）</label>'
+ return '<div class="evalGate67"><div class="spread"><div><b>项目分子结构核验与输入范围</b>　'+rkBadge+'<span class="evalTag67">单批上限 '+g.cap+' 条</span></div><div class="buttons">'+toggle+btnFetch+btnChem+'</div></div>'+
+ '<p class="qNote">'+(onlySt?'已开启仅限 6-6-6-5 甾体类分子筛选。':'已开放全部经结构核验的项目分子（不再仅限 3 个参考分子）。')+'通过核验 <b class="evalOk67">'+ok.length+'</b> 条'+(ex.length?' · 已排除 <b class="evalEx67">'+ex.length+'</b> 条':'')+(g.truncated?' · 超出上限顺延 '+g.truncated+' 条':'')+'。部分合格时允许先提交合格分子。</p>'+
+ '<details'+(ex.length||ok.length<=5?' open':'')+'><summary>查看核验明细</summary><div class="evalLists67">'+
+ '<div><b class="evalOk67">可提交（'+ok.length+'）</b>'+(ok.length?'<ul>'+okItems+'</ul>':'<p>暂无通过核验的分子。</p>')+'</div>'+
+ '<div><b class="evalEx67">已排除（'+ex.length+'）</b>'+(ex.length?'<ul>'+exItems+'</ul>':'<p>无排除条目。</p>')+'</div>'+
+ '</div></details></div>'
+}
+function latestAdmetRun67(){
+ return (info?.runs||[]).find(r=>r.kind==='admet'&&r.rows?.length) || null
+}
+function evaluationPanel67(){
+ const adRun=latestAdmetRun67()
+ const drugMap=info?.druggability||{}
+ const taskComps=(info?.admet67?.eligible||[]).map(m=>m.key)
+ const runComps=adRun?adRun.rows.map(r=>r.compound):[]
+ const mols=[...new Set([...runComps,...Object.keys(drugMap),...taskComps])]
+ if(!mols.length)return ''
+ if(!evalMol67||!mols.includes(evalMol67))evalMol67=mols[0]
+ const cats=evalCategories67()
+ if(!cats.some(([c])=>c===evalTab67))evalTab67='A'
+ const prof=drugMap[evalMol67]||null
+ const svg=prof?.svg?safeSvg67(prof.svg):''
+ const meta=adRun?.structure_meta67?.[evalMol67]||{}
+ const tabs='<div class="evalTabs67" role="tablist">'+cats.map(([code,label])=>'<button type="button" role="tab" aria-selected="'+(evalTab67===code)+'" class="'+(evalTab67===code?'active':'')+'" data-a="rsEvalTab67" data-v="'+code+'">'+esc(label)+'</button>').join('')+'</div>'
+ const picker='<div class="evalBar67"><label style="margin:0;display:flex;align-items:center;gap:8px">当前分子 <select id="evalMolSel67">'+opts(Object.fromEntries(mols.map(k=>[k,k])),evalMol67)+'</select></label><div class="buttons">'+btn('查看分子档案','rsChemProfile67',evalMol67)+(info.editable?btn('刷新 RDKit 档案','rsChemCompute67',evalMol67):'')+'</div></div>'
+ const molCard='<div class="evalMolRow67"><div class="evalThumb67">'+(svg||'<small style="color:#697d97;text-align:center;padding:4px">暂无 2D 图</small>')+'</div><div class="evalMeta67"><b>'+esc(evalMol67)+'</b>'+(prof?' <span class="evalTag67 ok">RDKit '+esc(prof.rdkit_ver)+'</span>':' <span class="evalTag67">待计算档案</span>')+(prof?.is_steroid===true?' <span class="evalTag67 ok">甾体母核</span>':prof?.is_steroid===false?' <span class="evalTag67 warn">非甾体</span>':'')+(prof?.chiral_unassigned?' <span class="evalTag67 warn">未指定手性 '+prof.chiral_unassigned+'</span>':'')+(prof?.multi_fragment?' <span class="evalTag67 warn">多组分/盐</span>':'')+
+ '<br>分子式：'+esc(prof?.formula||'—')+'　·　InChIKey：<code>'+esc(prof?.inchikey||meta.inchikey||'—')+'</code>'+(adRun?'<br>预测作业：'+esc(adRun.job)+' · '+esc(adRun.model):'<br>暂无已完成的 ADMET-AI 预测作业（仍可查看成药性与录入实测）')+'</div></div>'
+ let body=''
+ if(evalTab67==='Q'){
+  const desc=prof?.descriptors||{}
+  const dfields=info?.drugFields||[]
+  if(!prof){
+   body='<p class="qNote">该分子尚未生成 RDKit 成药性档案。点击上方“刷新 RDKit 档案”计算（仅用 CPU，复用 models/admet-2.0.1/site 内已有 RDKit，不重复调用 ADMET-AI）。</p>'
+  }else{
+   const warns=(prof.warnings||[]).map(w=>'<div class="chemWarn67">'+esc(w)+'</div>').join('')
+   body=warns+'<div class="evalDescGrid67">'+dfields.map(([fk,flabel,funit,fnote])=>'<div><small>'+esc(flabel)+'</small><strong>'+fmtDesc67(desc[fk])+'</strong><small>'+esc(funit)+' · '+esc(fnote)+'</small></div>').join('')+'</div>'+
+   '<p class="qNote">来源：<b>RDKit '+esc(prof.rdkit_ver)+'</b>（与分子档案共用同一份缓存，不重复计算）。计算时间：'+esc(prof.computed_at||'—')+'</p>'
+  }
+ }else{
+  const fMeta=info?.fieldMeta||{}
+  const fields=Object.entries(info?.fields||{}).filter(([k])=>(fMeta[k]?.category||'A')===evalTab67)
+  const audit=adRun?.checks?.[evalMol67]||{}
+  const measList=(info?.measurements||[]).filter(m=>m.compound===evalMol67)
+  const rows=fields.map(([k,[label,unit,explain]])=>{
+   const fm=fMeta[k]||{}
+   const item=audit[k]||{}
+   const val=item.value
+   const disp=adRun?(Number.isFinite(val)?(val===0?'0':String(Number(val.toPrecision(6)))):'—'):'待预测'
+   const raw=!adRun?'—':item.legacy?'旧版未保留':item.raw===null?'未返回':item.raw===''?'空字符串':item.raw
+   const status=!adRun?'<span class="evalTag67">未运行</span>':item.reason?'<span class="qWarn">'+esc(item.reason)+'</span>':'<span class="qPass">通过</span>'
+   const hits=measList.filter(m=>m.endpoint===k)
+   const measHtml=hits.length?hits.map(m=>'<div class="evalMeas67"><b>'+esc(m.reading)+' '+esc(m.unit)+'</b><br><small>'+esc(m.ref)+' · '+esc(m.conditions||'')+'</small></div>').join(''):'<small style="color:#6d7f98">暂无实测</small>'
+   return [
+    '<details><summary>'+esc(label)+'</summary><small>'+esc(k)+' · 物种：'+esc(fm.species||'—')+'<br>'+esc(explain)+'</small></details>',
+    esc(adRun?.model||'ADMET-AI 2.0.1'),
+    '<b>'+disp+'</b> '+esc(unit)+(adRun?'<br><details><summary><small>原值</small></summary><code>'+esc(raw)+'</code></details>':''),
+    '<small>'+esc(fm.scope||'未量化适用域')+'</small>',
+    status,
+    measHtml
+   ]
+  })
+  body=table(['指标与说明','模型与版本','预测值与单位','适用范围 / 可信度','校验与异常','文献实测（独立存储）'],rows,'')+
+   '<p class="qNote">模型输出（run_records）与文献实测（measured55）分开保存，不自动换算或替代。分类分数不代表临床发生率。</p>'
+ }
+ const cmpBtn=adRun&&adRun.rows?.length>1?btn(evalCompare612?'返回单分子 6 栏':'同批分子对比（'+adRun.rows.length+'）','rsEvalCmp612',''):''
+ const panelInner=evalCompare612&&adRun?batchCompareHtml612(adRun):(picker+molCard+tabs+body)
+ return '<section class="runBlock" id="evalPanel67"><div class="spread"><h3>ADMET 与成药性评价（6 栏）</h3><div class="buttons">'+cmpBtn+'<small>ADMET-AI / RDKit 缓存 / 独立实测库</small></div></div>'+panelInner+'</section>'
+}
+function bindEval67(){
+ const sel=$('evalMolSel67')
+ if(sel)sel.onchange=()=>{evalMol67=sel.value;drawRun()}
+ const st=$('admetStOnly612')
+ if(st)st.onchange=()=>{admetSteroidOnly612=!!st.checked;drawRun()}
+}
+/* DrugLab 0.6.11: Search-to-profile + 1B rotatable 3D canvas, Morgan/SMARTS/Murcko search & evolution graph */
+let chemSearchState611={mode:'similarity',key:'',smiles:'',smarts:'',threshold:0.3,steroidOnly:true,result:null}
+let chem3dState611={rx:0.35,ry:-0.45,zoom:1,style:'ball',showChiral:true,cleanup:null}
+
+const CPK611={
+ C:['#3b4656',0.42],N:['#2c5fd5',0.42],O:['#d9382e',0.40],S:['#d4a71c',0.48],
+ P:['#d9781f',0.48],F:['#2fa85e',0.38],Cl:['#1c9e47',0.46],Br:['#9d3b2b',0.50],
+ I:['#7232a8',0.54],H:['#d8dfe8',0.26]
+}
+const SMARTS_PRESETS611=[
+ ['6-6-6-5 甾体母核','[#6]1~[#6]~[#6]2~[#6](~[#6]~[#6]1)~[#6]~[#6]~[#6]1~[#6]~2~[#6]~[#6]~[#6]2~[#6]~1~[#6]~[#6]~[#6]2'],
+ ['Δ4-3-酮（孕激素/雄激素）','[#6](=O)1~[#6]~[#6]~[#6]2~[#6](=[#6]1)~[#6]~[#6]~[#6]2'],
+ ['芳香 A 环（雌激素）','c1cc(O)ccc1'],
+ ['17α-乙炔基','C#C'],
+ ['酮基 C=O','[#6]=O'],
+ ['羟基 -OH','[OX2H]']
+]
+
+function mount3D611(canvas,conf){
+ if(chem3dState611.cleanup){try{chem3dState611.cleanup()}catch(_){} chem3dState611.cleanup=null}
+ if(!canvas||!canvas.getContext||!conf?.atoms?.length)return
+ const ctx=canvas.getContext('2d')
+ const atoms=conf.atoms, bonds=conf.bonds||[]
+ let maxR=1
+ for(const a of atoms){const r=Math.hypot(a.x,a.y,a.z);if(r>maxR)maxR=r}
+
+ function project(a){
+  const cx=Math.cos(chem3dState611.rx), sx=Math.sin(chem3dState611.rx)
+  const cy=Math.cos(chem3dState611.ry), sy=Math.sin(chem3dState611.ry)
+  const x1=a.x*cy+a.z*sy
+  const z1=-a.x*sy+a.z*cy
+  const y2=a.y*cx-z1*sx
+  const z2=a.y*sx+z1*cx
+  const w=canvas.width, h=canvas.height
+  const scale=(Math.min(w,h)*0.39/maxR)*chem3dState611.zoom
+  const persp=4.2/(4.2+z2/(maxR*1.6))
+  return {x:w/2+x1*scale*persp,y:h/2-y2*scale*persp,z:z2,p:persp}
+ }
+ function draw(){
+  const dpr=(typeof window!=='undefined'&&window.devicePixelRatio)||1
+  const cw=canvas.clientWidth||360, ch=canvas.clientHeight||230
+  if(canvas.width!==Math.round(cw*dpr)||canvas.height!==Math.round(ch*dpr)){
+   canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr)
+  }
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  const proj=atoms.map(project)
+  const prims=[]
+  for(const [i,j,ord] of bonds){
+   if(!proj[i]||!proj[j])continue
+   prims.push({t:'b',z:(proj[i].z+proj[j].z)/2,i,j,ord})
+  }
+  for(let i=0;i<atoms.length;i++){
+   prims.push({t:'a',z:proj[i].z,i})
+  }
+  prims.sort((a,b)=>b.z-a.z)
+  for(const pr of prims){
+   if(pr.t==='b'){
+    const p1=proj[pr.i], p2=proj[pr.j]
+    const dx=p2.x-p1.x, dy=p2.y-p1.y, len=Math.hypot(dx,dy)||1
+    const nx=-dy/len, ny=dx/len
+    const off=3.2*dpr*chem3dState611.zoom
+    const drawSeg=(sx,sy,ex,ey,dash)=>{
+     ctx.beginPath()
+     ctx.setLineDash(dash?[4*dpr,3*dpr]:[])
+     ctx.moveTo(sx,sy);ctx.lineTo(ex,ey)
+     ctx.strokeStyle='#5a6b82'
+     ctx.lineWidth=(chem3dState611.style==='stick'?3.4:2.2)*dpr
+     ctx.lineCap='round'
+     ctx.stroke()
+    }
+    if(pr.ord===2){
+     drawSeg(p1.x+nx*off*0.55,p1.y+ny*off*0.55,p2.x+nx*off*0.55,p2.y+ny*off*0.55,false)
+     drawSeg(p1.x-nx*off*0.55,p1.y-ny*off*0.55,p2.x-nx*off*0.55,p2.y-ny*off*0.55,false)
+    }else if(pr.ord===3){
+     drawSeg(p1.x,p1.y,p2.x,p2.y,false)
+     drawSeg(p1.x+nx*off*0.95,p1.y+ny*off*0.95,p2.x+nx*off*0.95,p2.y+ny*off*0.95,false)
+     drawSeg(p1.x-nx*off*0.95,p1.y-ny*off*0.95,p2.x-nx*off*0.95,p2.y-ny*off*0.95,false)
+    }else if(pr.ord===4){
+     drawSeg(p1.x,p1.y,p2.x,p2.y,false)
+     drawSeg(p1.x+nx*off*0.65,p1.y+ny*off*0.65,p2.x+nx*off*0.65,p2.y+ny*off*0.65,true)
+    }else{
+     drawSeg(p1.x,p1.y,p2.x,p2.y,false)
+    }
+    ctx.setLineDash([])
+   }else{
+    const a=atoms[pr.i], pt=proj[pr.i]
+    const [color,rad]=CPK611[a.el]||['#64748b',0.42]
+    const r=(chem3dState611.style==='stick'?3.0:rad*17)*dpr*pt.p*Math.sqrt(chem3dState611.zoom)
+    ctx.beginPath()
+    ctx.arc(pt.x,pt.y,Math.max(2*dpr,r),0,Math.PI*2)
+    ctx.fillStyle=color
+    ctx.fill()
+    if(chem3dState611.style!=='stick'){
+     ctx.beginPath()
+     ctx.arc(pt.x-r*0.28,pt.y-r*0.28,Math.max(1,r*0.28),0,Math.PI*2)
+     ctx.fillStyle='rgba(255,255,255,0.45)'
+     ctx.fill()
+     if(a.el!=='C'){
+      ctx.fillStyle='#ffffff'
+      ctx.font=`bold ${Math.max(9,Math.round(r*0.95))}px sans-serif`
+      ctx.textAlign='center';ctx.textBaseline='middle'
+      ctx.fillText(a.el,pt.x,pt.y)
+     }
+    }
+    if(chem3dState611.showChiral&&a.chiral){
+     ctx.strokeStyle=a.chiral==='?'?'#d97706':'#0f766e'
+     ctx.lineWidth=1.8*dpr
+     ctx.beginPath()
+     ctx.arc(pt.x,pt.y,Math.max(5*dpr,r+2.5*dpr),0,Math.PI*2)
+     ctx.stroke()
+    }
+   }
+  }
+ }
+ let drag=false, lx=0, ly=0
+ const onDown=e=>{drag=true;lx=e.clientX;ly=e.clientY}
+ const onMove=e=>{
+  if(!drag)return
+  chem3dState611.ry+=(e.clientX-lx)*0.012
+  chem3dState611.rx+=(e.clientY-ly)*0.012
+  lx=e.clientX;ly=e.clientY
+  draw()
+ }
+ const onUp=()=>{drag=false}
+ const onWheel=e=>{
+  e.preventDefault()
+  chem3dState611.zoom=Math.max(0.45,Math.min(2.6,chem3dState611.zoom*(e.deltaY<0?1.1:0.91)))
+  draw()
+ }
+ canvas.addEventListener?.('pointerdown',onDown)
+ window.addEventListener?.('pointermove',onMove)
+ window.addEventListener?.('pointerup',onUp)
+ canvas.addEventListener?.('wheel',onWheel,{passive:false})
+ chem3dState611.redraw=draw
+ chem3dState611.cleanup=()=>{
+  canvas.removeEventListener?.('pointerdown',onDown)
+  window.removeEventListener?.('pointermove',onMove)
+  window.removeEventListener?.('pointerup',onUp)
+  canvas.removeEventListener?.('wheel',onWheel)
+ }
+ draw()
+}
+
+async function openChemProfile67(key){
+ const data=await api('chem.profile',{key})
+ chemCache67=data
+ const item=data.item||{}, prof=data.profile, rec=data.records||{}, rel=data.relations||{parents:[],children:[]}
+ const svg=prof?.svg?safeSvg67(prof.svg):''
+ const conf3d=prof?.conformer3d
+ const has3d=!!(conf3d?.atoms?.length)
+ const desc=prof?.descriptors||{}
+ const scaf=prof?.scaffolds||{}
+ const fp=prof?.fp_summary
+ const dItems=[
+  ['分子量 (MW)',desc.mw,'g/mol'],['精确质量',desc.exact_mw,'Da'],['LogP',desc.logp,''],
+  ['TPSA',desc.tpsa,'Å²'],['HBD / HBA',prof?((desc.hbd??'—')+' / '+(desc.hba??'—')):'—','个'],
+  ['可旋转键',desc.rotb,'个'],['环数 / 芳环',prof?((desc.rings??'—')+' / '+(desc.arom_rings??'—')):'—','个'],
+  ['Fsp3',desc.fsp3,''],['重原子数',desc.heavy_atoms,'个'],['QED',desc.qed,'0–1'],['SA 评分',desc.sa,'1–10'],
+  ['Lipinski',desc.lipinski_pass==null?'—':(desc.lipinski_pass?'通过':'未通过')+'（违背 '+(desc.lipinski_violations??0)+'）',''],
+  ['Veber',desc.veber_pass==null?'—':(desc.veber_pass?'通过':'未通过'),''],
+  ['手性中心',prof?((desc.chiral_total??0)+'（未指定 '+(desc.chiral_unassigned??0)+'）'):'—','个']
+ ]
+ const issueBox=data.issue?'<div class="chemErr67">结构核验未通过：'+esc(data.issue)+'</div>':''
+ const warnBoxes=(prof?.warnings||[]).map(w=>'<div class="chemWarn67">'+esc(w)+'</div>').join('')
+ const needs1B=prof&&(!has3d||!fp||!scaf.murcko_smiles&&!scaf.is_acyclic)
+ const relOpts=opts(Object.fromEntries((data.rel_types||['母体-衍生物','前药','代谢物','立体异构体','结构优化','类似物','其他']).map(t=>[t,t])))
+ const relCard=(list,title,empty)=>
+  '<div class="chemRelCard611"><b>'+title+' · '+list.length+'</b>'+
+  (list.length?list.map(x=>'<div class="chemRelItem611"><div>'+btn(esc(x.name||x.key),'rsChemProfile67',x.key,'plain')+' <span class="evalTag67">'+esc(x.rel_type)+'</span><br><small>'+esc(x.key)+(x.note?' · '+esc(x.note):'')+'</small></div>'+btn('移除','rsChemRelDel611',x.rid)+'</div>').join(''):'<p class="qNote">'+empty+'</p>')+
+  '</div>'
+ const admetRows=(rec.admet||[]).map(x=>[esc(x.task+' V'+x.version),esc(x.job),esc(x.model),esc(x.state),esc(x.seen)])
+ const v9Rows=(rec.v9||[]).map(x=>[esc(x.task+' V'+x.version),esc(x.kind),esc(x.job),esc(x.state),esc(x.seen)])
+ const measRows=(rec.measured||[]).map(x=>[esc(x.task+' V'+x.version),esc(x.endpoint),esc(x.reading+' '+x.unit),esc(x.ref),esc(x.conditions)])
+
+ $('content').innerHTML='<div class="spread"><div><h2>分子档案 · '+esc(item.name||key)+'</h2><p>'+esc(key)+(item.cas?' · CAS '+esc(item.cas):'')+(item.cid?' · CID '+esc(item.cid):'')+'</p></div>'+
+ '<div class="buttons">'+btn('结构检索','rsChemSearch611','')+(fp?btn('查相似分子','rsChemSimFrom611',key):'')+btn('生成/刷新 RDKit 档案','rsChemCompute67',key,'primary')+'</div></div>'+
+ issueBox+warnBoxes+
+ (needs1B?'<div class="chemWarn67">该档案由旧版（0.6.7–0.6.10）生成，尚未包含 3D 构象 / Morgan 指纹 / 公共骨架。点击右上角「生成/刷新 RDKit 档案」补齐。</div>':'')+
+ '<div class="chemDual611">'+
+ '<div class="chemPane611"><div class="chemPaneHead611"><span>二维结构（2D SVG）</span><span class="evalTag67 '+(prof?.is_steroid===true?'ok':prof?.is_steroid===false?'warn':'')+'">'+(prof?.is_steroid===true?'6-6-6-5 甾体':prof?.is_steroid===false?'非甾体':'待核验')+'</span></div><div class="chemSvg67">'+(svg||'<small style="color:#637792;text-align:center">暂无二维结构图<br>点击右上角用 RDKit 生成</small>')+'</div></div>'+
+ '<div class="chemPane611"><div class="chemPaneHead611"><span>可旋转三维构象（3D Canvas）</span>'+(has3d?btn('下载 SDF','rsChemSdf611',key):'')+'</div><div class="chemCanvasWrap611">'+(has3d?'<canvas id="chem3dCanvas611" aria-label="可旋转三维结构"></canvas>':'<small style="color:#637792;text-align:center;padding:12px">暂无 3D 构象<br>点击右上角「生成/刷新 RDKit 档案」<br>（ETKDGv3 + MMFF94/UFF 离线生成）</small>')+'</div>'+
+ (has3d?'<div class="chem3dCtrl611"><span>'+esc(conf3d.method||'ETKDGv3')+(conf3d.energy!=null?' · '+esc(conf3d.energy)+' '+esc(conf3d.unit):'')+'</span><span style="flex:1"></span>'+btn('球棍/棍状','rsChem3dStyle611','')+btn('手性圈','rsChem3dChiral611','')+btn('放大','rsChem3dZoom611','in')+btn('缩小','rsChem3dZoom611','out')+btn('重置视角','rsChem3dReset611','')+'</div>':'')+
+ '</div></div>'+
+ '<div class="chemInfoRow611">'+
+ '<div class="chemBox611"><b>规范异构 SMILES</b><br><code>'+esc(prof?.canonical_smiles||data.resolved?.smiles||'缺失')+'</code><br><b>标准 InChIKey</b><br><code>'+esc(prof?.inchikey||data.resolved?.inchikey||'缺失')+'</code><br><b>分子式</b>：'+esc(prof?.formula||data.card?.formula||'—')+' · <b>来源</b>：'+esc(data.resolved?.source||item.source||'—')+'</div>'+
+ '<div class="chemBox611"><b>Morgan 指纹</b><br>'+(fp?('半径 '+fp.radius+' / '+fp.nbits+' bit · 置位 <b>'+fp.on_count+'</b> 个（含手性）<br>'+btn('以本分子做相似性检索','rsChemSimFrom611',key,'plain')):'尚未生成')+'<br><b>Bemis-Murcko 公共骨架</b><br><code>'+esc(scaf.is_acyclic?'(无环分子)':(scaf.murcko_smiles||'尚未生成'))+'</code>'+(scaf.murcko_generic_smiles?'<br><small>通用碳骨架：<code>'+esc(scaf.murcko_generic_smiles)+'</code></small>':'')+'<br><b>RDKit 状态</b>：'+(data.rdkit?.ok?('可用（'+esc(data.rdkit.rdkit)+'）'):esc(data.rdkit?.error||'未就绪'))+'</div>'+
+ '</div>'+
+ '<h3>理化与成药性（RDKit 缓存）</h3>'+
+ (prof?'<div class="evalDescGrid67">'+dItems.map(([k,v,u])=>'<div><small>'+k+'</small><strong>'+fmtDesc67(v)+'</strong><small>'+esc(u)+'</small></div>').join('')+'</div>':'<p class="qNote">尚未计算该分子的 RDKit 描述符。</p>')+
+ '<h3>母体、衍生物与结构演化关系</h3>'+
+ '<div class="chemRelGrid611">'+relCard(rel.parents||[],'上游母体 / 来源','暂无上游母体记录')+relCard(rel.children||[],'下游衍生物 / 演化','暂无下游衍生物记录')+'</div>'+
+ '<details class="evalGate67"><summary>登记一条结构演化关系</summary><div class="chemRelForm611">'+
+ '<label>角色方向<select id="relDir611"><option value="child">当前分子是母体（新增下游衍生物）</option><option value="parent">当前分子是衍生物（登记上游母体）</option></select></label>'+
+ '<label>对方化合物编号<input id="relPeer611" maxlength="64" placeholder="如 CHEMBL1389"></label>'+
+ '<label>关系类型<select id="relType611">'+relOpts+'</select></label></div>'+
+ '<div class="rRow" style="margin-top:8px"><input id="relNote611" maxlength="200" placeholder="修饰位点或演化说明（如 17α-乙炔基化）"><input id="relSrc611" maxlength="100" placeholder="文献/来源（可选）">'+btn('保存关系','rsChemRelAdd611',key,'primary')+'</div></details>'+
+ '<h3>关联 ADMET 预测 · '+(rec.admet||[]).length+'</h3>'+
+ (admetRows.length?table(['任务版本','作业','模型','状态','时间'],admetRows):'<p class="qNote">暂无关联 ADMET 记录。</p>')+
+ '<h3>关联分子对接 / 动力学 · '+(rec.v9||[]).length+'</h3>'+
+ (v9Rows.length?table(['任务版本','类型','作业','状态','时间'],v9Rows):'<p class="qNote">暂无关联对接或动力学记录。</p>')+
+ '<h3>关联文献实测 · '+(rec.measured||[]).length+'</h3>'+
+ (measRows.length?table(['任务版本','指标','读数','来源','条件'],measRows):'<p class="qNote">暂无关联文献实测记录。</p>')
+ if(!$('detail').open)$('detail').showModal()
+ $('detail').classList.add('runWide')
+ if(has3d){
+  chem3dState611.rx=0.35;chem3dState611.ry=-0.45;chem3dState611.zoom=1
+  mount3D611($('chem3dCanvas611'),conf3d)
+ }
+}
+
+function renderChemSearch611(){
+ const st=chemSearchState611
+ const tabs='<div class="chemSearchTabs611">'+
+  [['similarity','Morgan 相似性检索'],['substructure','SMARTS 子结构检索'],['scaffold','公共骨架分析（Murcko）']]
+   .map(([m,lbl])=>'<button type="button" class="'+(st.mode===m?'active':'')+'" data-a="rsChemSTab611" data-v="'+m+'">'+lbl+'</button>').join('')+'</div>'
+ const filter='<label style="display:inline-flex;align-items:center;gap:6px;margin:8px 0;font-weight:400"><input type="checkbox" id="csSteroid611" '+(st.steroidOnly?'checked':'')+'> 仅检索甾体类分子（6-6-6-5）</label>'
+ let form=''
+ if(st.mode==='similarity'){
+  form='<div class="rRow"><input id="csKey611" placeholder="化合物编号（如 CHEMBL103）" maxlength="64" value="'+esc(st.key)+'"><input id="csSmi611" placeholder="或直接粘贴 SMILES" maxlength="1000" value="'+esc(st.smiles)+'"><label style="margin:0;display:flex;align-items:center;gap:6px">阈值 <input id="csThr611" type="number" min="0" max="1" step="0.05" style="width:78px" value="'+esc(st.threshold)+'"></label>'+btn('开始检索','rsChemSRun611','','primary')+'</div>'
+ }else if(st.mode==='substructure'){
+  form='<div class="rRow"><input id="csSmarts611" placeholder="输入 SMARTS 表达式" maxlength="300" value="'+esc(st.smarts)+'">'+btn('匹配子结构','rsChemSRun611','','primary')+'</div>'+
+   '<div class="chemChips611">'+SMARTS_PRESETS611.map(([name,pat])=>'<button type="button" data-a="rsChemSPreset611" data-v="'+esc(pat)+'">'+esc(name)+'</button>').join('')+'</div>'
+ }else{
+  form='<div class="rRow"><p class="qNote" style="margin:0;flex:1">按 Bemis-Murcko 骨架对已缓存的分子档案自动聚类，并显示通用碳骨架。</p>'+btn('分析公共骨架','rsChemSRun611','','primary')+'</div>'
+ }
+ let out=''
+ const res=st.result
+ if(res){
+  if(res.mode==='similarity'){
+   out='<p class="qNote">查询：<b>'+esc(res.query)+'</b> · 扫描 '+res.scanned+' 个分子（跳过无指纹 '+res.skipped_no_fp+'）· 命中 <b>'+res.total+'</b> 条</p>'+
+    (res.rows.length?'<div class="chemHitGrid611">'+res.rows.map(r=>'<div class="chemHit611"><div class="chemHitSvg611">'+(r.svg?safeSvg67(r.svg):'<small>无 2D 图</small>')+'</div><b>'+esc(r.name)+'</b><div><span class="evalTag67 ok">Tanimoto '+r.tanimoto.toFixed(3)+'</span>'+(r.self?'<span class="evalTag67">查询本身</span>':'')+(r.has_3d?'<span class="evalTag67">3D</span>':'')+'</div><small>'+esc(r.key)+' · '+esc(r.formula||'—')+' · MW '+fmtDesc67(r.mw)+'</small>'+btn('打开分子档案','rsChemProfile67',r.key,'plain')+'</div>').join('')+'</div>':'<p class="qNote">未找到满足阈值的相似分子，可降低阈值或先补充生成分子档案。</p>')
+  }else if(res.mode==='substructure'){
+   out='<p class="qNote">SMARTS：<code>'+esc(res.smarts)+'</code> · 扫描 '+res.scanned+' 个分子 · 命中 <b>'+res.total+'</b> 条</p>'+
+    (res.rows.length?'<div class="chemHitGrid611">'+res.rows.map(r=>'<div class="chemHit611"><div class="chemHitSvg611">'+(r.svg?safeSvg67(r.svg):'<small>无 2D 图</small>')+'</div><b>'+esc(r.name)+'</b><div><span class="evalTag67 ok">匹配 '+r.match_count+' 处</span>'+(r.is_steroid?'<span class="evalTag67 ok">甾体</span>':'')+'</div><small>'+esc(r.key)+' · MW '+fmtDesc67(r.mw)+' · QED '+fmtDesc67(r.qed)+'</small>'+btn('打开分子档案','rsChemProfile67',r.key,'plain')+'</div>').join('')+'</div>':'<p class="qNote">未命中匹配子结构。</p>')
+  }else{
+   out='<p class="qNote">扫描 '+res.scanned+' 个分子 · 共 <b>'+res.total_groups+'</b> 种 Murcko 骨架（跳过无骨架 '+res.skipped_no_scaffold+'）</p>'+
+    (res.groups.length?res.groups.map(g=>'<div class="chemScafGroup611"><div class="spread"><div><b>骨架（'+g.count+' 个分子）</b><br><code>'+esc(g.scaffold)+'</code>'+(g.generic?'<br><small>通用碳骨架：<code>'+esc(g.generic)+'</code></small>':'')+'</div></div><div class="chemScafMembers611">'+g.members.map(m=>btn(esc(m.name)+' ('+esc(m.key)+')','rsChemProfile67',m.key,'plain')).join('')+'</div></div>').join(''):'<p class="qNote">暂无已计算的骨架数据。</p>')
+  }
+ }
+ $('content').innerHTML='<div class="spread"><div><h2>化学结构检索与骨架分析</h2><p>基于已缓存的 RDKit 分子档案（Morgan 指纹、SMARTS 子结构、Bemis-Murcko 骨架），100% 离线运行。</p></div></div>'+tabs+filter+form+'<p id="csMsg611" class="qWarn"></p>'+out
+ if(!$('detail').open)$('detail').showModal()
+ $('detail').classList.add('runWide')
+}
+
+async function chemAction67(a,v){
+ if(a==='rsEvalTab67'){evalTab67=v;evalCompare612=false;drawRun();return}
+ if(a==='rsEvalCmp612'){evalCompare612=!evalCompare612;drawRun();return}
+ if(a==='rsChemProfile67')return openChemProfile67(v)
+ if(a==='rsChemSearch611'){chemSearchState611.result=null;renderChemSearch611();return}
+ if(a==='rsChemSTab611'){chemSearchState611.mode=v;chemSearchState611.result=null;renderChemSearch611();return}
+ if(a==='rsChemSPreset611'){chemSearchState611.smarts=v;renderChemSearch611();return}
+ if(a==='rsChemSimFrom611'){
+  chemSearchState611={...chemSearchState611,mode:'similarity',key:v,smiles:'',threshold:0.3,result:null}
+  chemSearchState611.result=await api('chem.search',{mode:'similarity',key:v,threshold:0.3,steroid_only:chemSearchState611.steroidOnly})
+  renderChemSearch611();return
+ }
+ if(a==='rsChemSRun611'){
+  const st=chemSearchState611
+  st.steroidOnly=!!$('csSteroid611')?.checked
+  const body={mode:st.mode,steroid_only:st.steroidOnly}
+  if(st.mode==='similarity'){
+   st.key=$('csKey611').value.trim();st.smiles=$('csSmi611').value.trim();st.threshold=Number($('csThr611').value||0.3)
+   Object.assign(body,{key:st.key,smiles:st.smiles,threshold:st.threshold})
+  }else if(st.mode==='substructure'){
+   st.smarts=$('csSmarts611').value.trim()
+   body.smarts=st.smarts
+  }
+  st.result=await api('chem.search',body)
+  renderChemSearch611();return
+ }
+ if(a==='rsChemSdf611'){
+  const res=await api('chem.sdf',{key:v})
+  const blob=new Blob([res.content],{type:'chemical/x-mdl-sdfile;charset=utf-8'})
+  const url=URL.createObjectURL(blob)
+  const link=document.createElement('a');link.href=url;link.download=res.file;document.body.append(link);link.click();link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),20000);return
+ }
+ if(a==='rsChem3dStyle611'){chem3dState611.style=chem3dState611.style==='ball'?'stick':'ball';chem3dState611.redraw?.();return}
+ if(a==='rsChem3dChiral611'){chem3dState611.showChiral=!chem3dState611.showChiral;chem3dState611.redraw?.();return}
+ if(a==='rsChem3dZoom611'){chem3dState611.zoom=Math.max(0.45,Math.min(2.6,chem3dState611.zoom*(v==='in'?1.2:0.83)));chem3dState611.redraw?.();return}
+ if(a==='rsChem3dReset611'){chem3dState611.rx=0.35;chem3dState611.ry=-0.45;chem3dState611.zoom=1;chem3dState611.redraw?.();return}
+ if(a==='rsChemRelAdd611'){
+  const dir=$('relDir611').value, peer=$('relPeer611').value.trim().toUpperCase()
+  const parent_key=dir==='child'?v:peer, child_key=dir==='child'?peer:v
+  await api('chem.relation.add',{parent_key,child_key,rel_type:$('relType611').value,note:$('relNote611').value.trim(),source:$('relSrc611').value.trim()})
+  return openChemProfile67(v)
+ }
+ if(a==='rsChemRelDel611'){
+  if(!confirm('确定移除这条结构演化关系？'))return
+  await api('chem.relation.delete',{rid:v})
+  if(chemCache67?.item?.key)return openChemProfile67(chemCache67.item.key)
+  return
+ }
+ if(a==='rsChemFetch616'){
+  const res=await api('chem.fetch_smiles',{id:context.id,version:context.version})
+  await reload()
+  if($('runFeedback'))$('runFeedback').textContent='已补齐 '+(res.fetched?.length||0)+' 个缺失 SMILES'+(res.skipped?.length?'，另有 '+res.skipped.length+' 个未命中':'')+'。可点击「生成/刷新分子档案（RDKit）」完成核验。'
+  return
+ }
+ if(a==='rsChemCompute67'){
+  if(v==='task'){
+   await api('chem.compute',{id:context.id,version:context.version})
+   await reload()
+   return
+  }
+  await api('chem.compute',{keys:[v]})
+  if(context&&info&&$('evalPanel67')&&!$('chem3dCanvas611'))await reload()
+  else await openChemProfile67(v)
+ }
+}
+
+
+ const groups={dock:'分子对接',md:'分子动力学',admet:'药代与毒性预测'}
+ const labels={engine:'引擎',ligand:'配体',receptor:'受体',row:'原行号',seeds_run:'重复数',seed:'Seed',median_top1_kcal_mol:'首位评分中位数 (kcal/mol)',score_sd:'评分 SD',top1_score_kcal_mol:'首位评分 (kcal/mol)',frames:'帧数',protein_rmsd_mean_A:'蛋白 RMSD 均值 (Å)',ligand_rmsd_mean_A:'配体 RMSD 均值 (Å)',gb_mean_kcal_mol:'MM/GBSA 均值 (kcal/mol)',HIA_Hou:'肠道吸收 · 分数',PPBR_AZ:'血浆蛋白结合率 (%)',BBB_Martins:'血脑屏障通透性 · 分数',CYP3A4_Veith:'CYP3A4 抑制 · 分数',Clearance_Microsome_AZ:'肝微粒体清除率 (µL/min/mg)',Half_Life_Obach:'半衰期 (h)',hERG:'hERG · 分数',DILI:'药物性肝损伤 · 分数',AMES:'Ames · 分数'}
+function meter(label,value,foot,pct,hot=false){
+ const known=Number.isFinite(pct)
+ return '<div class="qMeter"><div>'+label+'</div><strong>'+value+'</strong><div class="qBar"><i style="width:'+(known?Math.max(0,Math.min(100,pct)):0)+'%;background:'+(hot?'#c45b22':'#2367d7')+'"></i></div><small>'+esc(foot)+'</small></div>'
+}
+function stateBadge(x){
+ const tone=x==='已完成'?'done':['未完成','未通过校验','已中断'].includes(x)?'bad':x==='运行中'?'live':''
+ return '<span class="qState '+tone+'">'+esc(x)+'</span>'
+}
+const kinds61={dock:'V9 分子对接',md:'V9 动力学',py:'Python 独立报告',admet:'药代与毒性预测'}
+let list61=null,filter61={q:'',kind:'',flag:'',offset:0},targets61=[]
+function details61(x){
+ if(x.kind==='admet')return ''
+ const pairs=[['记录来源',x.batch?'Python · '+x.batch:x.via65?'V9 · 本版本直连':'V9 公共历史'],['用途标记',x.purpose||'未标明']]
+ if(x.incomplete)pairs.push(['摘要核对','信息不完整'])
+ if(x.kind==='md')pairs.push(['参数说明','时长与线程为设置值，不代表实际用时或占用'])
+ if(x.original)pairs.push(['报告原编号',x.original])
+ if(x.kind==='md')pairs.push(['配体',x.ligand||'未记录'],['受体',x.receptor||'未记录'])
+ if(Object.keys(x.parameters||{}).length)pairs.push(...Object.entries(x.parameters))
+ else pairs.push(['原任务参数','未记录'])
+ return '<div class="fields61">'+pairs.map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+
+ (x.warnings||[]).map(w=>'<p class="note61">'+esc(w)+'</p>').join('')+
+ (x.purpose?'':'<p>此为旧版摘要。如需补充来源字段，请本机管理员重新预览并授权。</p>')
+}
+function independent61(found){
+ return '<div class="audit60"><b>Python 独立批次 · 匹配 '+found.matched+' 项</b><p>按本机固定目录识别主批次、nine 和 nine / pr_only。仅核对请求和报告，保留原文件。</p>'+
+ found.notes.map(n=>'<p>'+esc(n)+'</p>').join('')+'</div>'+
+ (found.items.length?table(['批次 / 索引号','报告原编号','状态','操作'],found.items.map(([token,state,batch,uid,why],i)=>[esc(batch)+'<br><small>'+esc(token)+'</small>',esc(uid||'—'),stateBadge(state),why?esc(why):btn('预览','rsRunPreview',i,'plain')])):'<p>没有找到匹配的独立报告或请求。</p>')
+}
+async function center61(a,v){
+ if(a==='rsResultsOpen'||a==='rsResultsSave'){
+   const row=list61.rows[+v]
+   context={id:row.id,version:row.version,title:row.title}
+   if(a==='rsResultsSave'){
+     const got=await send('list'),record=got.runs.find(x=>x.job===row.job)
+     if(!record)return msg('记录已更新，请刷新结果中心')
+     return exportJSON({...context,id:context.id+'_'+record.job,task:context.id,record})
+   }
+   await reload()
+   const idx=info.runs.findIndex(x=>x.job===row.job)
+   const el=document.querySelectorAll('.runRecord')[idx]
+   if(el){el.open=true;el.scrollIntoView({block:'nearest'})}
+   return
+ }
+ if(a==='rsResultsChoose'||a==='rsResultsSearch'){
+   const q=a==='rsResultsSearch'?$('target61').value.trim():''
+   const data=await call('list',{q,offset:0})
+   targets61=data.rows.filter(x=>!retired65(x.mode))
+   $('detail').classList.add('runWide')
+   $('content').innerHTML='<h2>选择要关联的研究任务</h2><p>先选定任务，再预览 V9 或 Python 记录。只在你再次确认后关联到所选版本。</p>'+
+   '<div class="rRow"><input id="target61" maxlength="100" placeholder="名称或任务编号" value="'+esc(q)+'">'+btn('查找任务','rsResultsSearch')+'</div>'+
+   (targets61.length?table(['任务 / 编号','版本','操作'],targets61.map((x,i)=>[esc(x.title)+'<br><small>'+esc(x.id)+'</small>','V'+x.version,btn('查看历史','rsResultsBrowse',i,'plain')])):'<p>没有匹配任务，请先在研究工作台保存任务。</p>')+
+   (data.total>20?'<p>显示前 20 项，输入任务编号可精确查找。</p>':'')+'<p id="runFeedback"></p>'
+   if(!$('detail').open)$('detail').showModal()
+   return
+ }
+ if(a==='rsResultsBrowse'){
+    const row=targets61[+v]
+    context={id:row.id,version:row.version,title:row.title}
+    await reload()
+    if(!info.local)return
+    await browse60(true,0)
+    $('nativePicker').scrollIntoView({block:'nearest'})
+    return
+ }
+ if(a==='rsResults'||a==='rsResultsReset')filter61={q:'',kind:'',flag:'',offset:0}
+ if(a==='rsResultsFind')filter61={q:$('search61').value.trim(),kind:$('kind61').value,flag:$('flag61').value,offset:0}
+ if(a==='rsResultsKind'){filter61.kind=filter61.kind===v?'':v;filter61.offset=0}
+ if(a.endsWith('Next')||a.endsWith('Prev'))filter61.offset=Math.max(0,filter61.offset+(a.endsWith('Next')?20:-20))
+ let page=await api('results.index',filter61)
+ if(!page.rows.length&&filter61.offset){filter61.offset=0;page=await api('results.index',filter61)}
+ list61=page
+ navigation('Results')
+ const head='<div class="spread"><div><h1>结果中心</h1><p>汇总你有权查看的各版本摘要。按关联记录计数，同一报告可属于不同任务。</p></div><div class="buttons">'+btn('刷新','rsResultsRefresh')+(page.local?btn('关联本机历史','rsResultsChoose','','primary'):'')+'</div></div>'
+ const cards='<div class="cards61">'+Object.entries(kinds61).map(([k,t])=>'<button data-a="rsResultsKind" data-v="'+k+'" aria-pressed="'+(k===filter61.kind)+'"><small>'+esc(t)+'</small><strong>'+page.counts[k]+'</strong></button>').join('')+'</div>'
+ const search='<section class="ledger61"><div class="pad rRow"><input id="search61" maxlength="100" aria-label="检索结果" placeholder="任务、原编号、配体或受体" value="'+esc(filter61.q)+'"><select id="kind61" aria-label="结果来源">'+opts({'':'全部来源',...kinds61},filter61.kind)+'</select><select id="flag61" aria-label="状态与用途">'+opts({'':'全部记录',done:'已完成',failed:'失败',warn:'需核对',partial:'摘要不完整',dup:'相同文件',pilot:'标记为测试',prod:'标记为正式'},filter61.flag)+'</select>'+btn('检索','rsResultsFind','','primary')+btn('清空','rsResultsReset')+'</div>'
+ const body=page.rows.length?table(['研究任务 / 版本','来源 / 原编号','研究对象','状态与提示','记录时间','操作'],page.rows.map((x,i)=>[
+  esc(x.title)+'<br><small>'+esc(x.id)+' · V'+x.version+'</small>',
+  esc(kinds61[x.kind])+'<br><small>'+esc(x.original||x.job)+'</small>',
+  esc(x.names||'未记录'),stateBadge(x.state)+(x.purpose?' '+esc(x.purpose):'')+(x.incomplete?'<br><span class="warn60">摘要不完整</span>':x.warnings?'<br><span class="warn60">需核对 '+x.warnings+' 项</span>':'')+(x.copies>1?'<br><span class="dup61">相同文件 · '+x.copies+' 条</span>':''),
+  esc(x.at.replace('T',' ').slice(0,16)), '<div class="buttons">'+btn('查看','rsResultsOpen',i,'plain')+btn('导出 JSON','rsResultsSave',i)+'</div>'])):'<div class="rEmpty">未找到已关联的记录。'+(page.local?'点击“关联本机历史”选择研究任务，再预览并确认关联。':'可请台式机本机管理员核对并关联历史。')+'</div>'
+ $('desk').innerHTML=head+cards+search+body+pageControls(filter61.offset,page.rows.length,page.total,'rsResults')+'</section><p class="rNotes">相同文件按可见记录的报告校验值识别，无报告时使用任务文件。用途沿用原始标记，缺失时保留未标明。</p>'
+ $('search61').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();guard(()=>center61('rsResultsFind'))}}
+ $('kind61').onchange=$('flag61').onchange=()=>guard(()=>center61('rsResultsFind'))
+}
+
+let qTimer=0,qEpoch=0,qPage=null
+async function queuePage(a,v,quiet=false){
+ const epoch=++qEpoch
+ clearTimeout(qTimer)
+ let op='list',d={}
+ if(a==='rsQueuePause'){op='pause';d.pause=!qPage.paused}
+ if(a==='rsQueueCancel'){
+  if(confirm('确认取消 '+v+' 的排队？此操作不影响原计算工作台。')){op='cancel';d.job=v}
+ }
+ let q
+ try{q=await api('queue.'+op,d)}catch(e){
+   if(op!=='list'){msg(e.message);return queuePage('rsQueue')}
+   throw e
+ }
+ if(epoch!==qEpoch||quiet&&!$('qNow'))return
+ qPage=q
+ if(!quiet)navigation('Queue')
+ const x=q.resources||{},fmt=x=>Number.isFinite(x)?x.toFixed(1):'—'
+ const used=(a,b)=>Number.isFinite(a)&&b?100*(1-a/b):null
+ const pct=v=>Number.isFinite(v)?v+'%':'—'
+ const hold=q.hold.length?q.hold.join(' · '):q.busy?'当前作业完成后再调度下一项':'等待下次采样，按提交顺序启动'
+ const header='<div class="spread"><div><h1 id="qNow">计算队列</h1><p>台式机 · V9 计算与 ADMET-AI 预测　/　约每 15 秒更新</p></div><div class="buttons">'+(q.localAdmin?btn(q.paused?'恢复调度':'暂停调度','rsQueuePause'):'')+btn('刷新','rsQueueRefresh','','primary')+'</div></div>'
+ const meters=meter('CPU 占用',pct(x.cpu),'启动要求 < 75%',x.cpu,x.cpu>=75)+
+ meter('内存可用',fmt(x.free)+' GiB','共 '+fmt(x.ram)+' GiB',used(x.free,x.ram),x.free<6)+
+ meter('GPU 0 占用',pct(x.gpu),x.gpu==null?'未取得显卡读数':'NVIDIA · 监测',x.gpu,x.gpu>=85)+
+ meter('专用显存占用',x.vtotal?fmt(x.vram)+' GiB':'—',x.vtotal?'共 '+fmt(x.vtotal)+' GiB':'未取得显存读数',x.vtotal?100*x.vram/x.vtotal:null,x.vtotal&&x.vram/x.vtotal>=.9)+
+ meter('数据盘可用',fmt(x.disk)+' GiB','共 '+fmt(x.capacity)+' GiB',used(x.disk,x.capacity),x.disk<5)
+ function jobs(data,live){
+   if(!data.length)return '<div class="qEmpty">'+(live?'暂无等待或运行中的预测。请在任务中心打开“计算与结果”提交。':'暂无队列历史。旧版本的计算记录可在任务中心查看。')+'</div>'
+   return table(['研究任务 / 版本','作业编号','提交者',live?'队列位置':'记录时间','状态','操作'],data.map((r,i)=>[esc(r.task)+' · V'+r.version,esc(r.job),esc(r.actor),live?'#'+r.position:esc(r.at),stateBadge(r.state)+(r.error?'<br><small>'+esc(r.error)+'</small>':''),'<div class="buttons">'+btn('查看','rsRunQueued',(live?'a':'d')+i)+(live&&r.state!=='运行中'?btn('取消排队','rsQueueCancel',r.job):'')+'</div>']))
+ }
+ const html=header+'<section class="qBox"><div class="qHead"><div><strong>'+(q.paused?'已暂停新作业':q.busy?'正在预测':q.v9?.rows.some(k=>k.active&&k.phase==='track')?'V9 已接收作业':q.hold.length?'等待资源':'可调度')+'</strong><p>'+esc(hold)+'</p></div><div>ADMET 排队与运行　<b>'+q.count+'</b> 项　/　同时运行 1 项</div></div><div class="qGrid">'+meters+'</div><div class="qFoot">采样时间　'+esc(x.at||'等待中')+'　 ·　模拟与 WSL 进程　'+esc(x.activity||'未知')+'　 ·　模型　'+(q.ready?'已有自检标记':'待完成自检')+'</div></section>'+
+ '<details class="qPolicy"><summary>查看调度条件</summary><p>可用内存至少 6 GiB、数据盘可用至少 5 GiB、CPU 低于 75%。取得显卡读数时，GPU 须低于 85%、显存低于 90%。ADMET 预测只用 CPU。模拟、WSL 活动、维护期或必要检查未通过时延后。暂停仅阻止启动下一项。</p></details>'+
+ q65(q.v9)+'<section class="qBox"><h2>ADMET 当前队列 · '+q.active.length+'</h2>'+jobs(q.active,true)+'</section><section class="qBox"><h2>ADMET 近期作业 · 最近 20 项</h2>'+jobs(q.recent,false)+'</section><p>仅列出本版队列中有权查看的作业。V9 记录和预测记录分别列示。</p>'
+ const expanded=quiet&&document.querySelector('.qPolicy')?.open
+ $('desk').innerHTML=html
+ if(expanded)document.querySelector('.qPolicy').open=true
+ qTimer=setTimeout(()=>{
+  if(epoch!==qEpoch||quiet&&!$('qNow'))return
+  if($('detail').open||document.hidden||document.body.className){qTimer=setTimeout(()=>{if(epoch===qEpoch)guard(()=>queuePage('rsQueue','','silent'))},15000)}
+  else guard(()=>queuePage('rsQueue','',true))
+ },q.v9?.health?.includes('正在核对')||q.v9?.health?.includes('正在连接')?2200:15000)
+}
+function predictionTable(x,row){
+ const audit=x.checks?.[row.compound]||{}
+ const fields=Object.entries(info.fields||{})
+ const valid=fields.filter(([k])=>Number.isFinite(audit[k]?.value)).length
+ return '<div class="spread predTitle"><h3>'+esc(row.compound)+'</h3><small>数值校验通过 '+valid+' / '+fields.length+'</small></div>'+
+ table(['预测终点','模型原始输出','校验后显示','单位','校验结果'],fields.map(([k,[label,unit,explain]])=>{
+   const item=audit[k]||{},val=item.value
+   const value=Number.isFinite(val)?(val===0?'0':String(Number(val.toPrecision(6)))):'—'
+   const raw=item.legacy?'旧版未保留':item.raw===null?'未返回':item.raw===''?'空字符串':item.raw
+   return ['<details><summary>'+esc(label)+'</summary><small>'+esc(k)+'<br>'+esc(explain)+'</small></details>','<code>'+esc(raw)+'</code>',value,esc(unit),item.reason?'<span class="qWarn">'+esc(item.reason)+'</span>':'<span class="qPass">通过</span>']
+ }),'')+'<p class="qNote">点击预测终点查看说明。原值按原始数值的文本表示保留，校验后显示最多 6 位有效数字。旧版仅保留了通过校验的数值。</p>'
+}
+function paperBox(){
+ const list=info.measurements||[]
+ const taskComps=(info.taskCompounds||[]).map(x=>x.key)
+ const runComps=info.runs.filter(r=>r.kind==='admet').flatMap(r=>r.rows.map(x=>x.compound))
+ const compounds=[...new Set([...taskComps,...runComps])]
+ if(!list.length&&!compounds.length)return ''
+ const labels=Object.fromEntries(Object.entries(info.fields||{}).map(([k,v])=>[k,v[0]]))
+ const form=info.editable&&compounds.length?'<details><summary>登记一条文献实测值</summary><div class="qForm">'+
+ '<label>化合物<select id="evMol">'+opts(Object.fromEntries(compounds.map(k=>[k,k])))+'</select></label><label>指标<select id="evEnd">'+opts(labels)+'</select></label>'+
+ '<label>原文结果<input id="evRead" maxlength="64" placeholder="按原文录入，可保留不等号"></label><label>原文单位<input id="evUnit" maxlength="32" placeholder="无单位时填写无量纲"></label>'+
+ '<label>来源<input id="evSource" maxlength="180" placeholder="DOI 或 PMID:…"></label><label>实验条件与原文定位<input id="evNote" maxlength="240" placeholder="如物种、实验体系、表号"></label></div>'+
+ '<label><input type="checkbox" id="evCheck"> 已核对文献原文，确认此条为实测记录</label>　'+btn('保存实测值','rsRunMeasure','','primary')+'</details>':''
+ return '<div class="runBlock qPaper"><h3>文献实测 · '+list.length+'</h3><p>由用户据原文录入，系统未核实。与本任务版本关联，独立于模型输出。支持本任务所有项目分子（不再限于参考分子）。单位和实验条件可能不同，不自动比较或换算。</p>'+
+ (list.length?table(['化合物','指标','实测记录','文献来源','条件与定位',''],list.map((r,i)=>[esc(r.compound),esc(labels[r.endpoint]),esc(r.reading)+' '+esc(r.unit),esc(r.ref),esc(r.conditions),info.editable?btn('撤回','rsRunRetract',i):''])):'<p>暂无文献实测值。</p>')+form+'</div>'
+}
+function extraResult(x,i){
+ const ready=x.rows.length>0
+ return '<div class="qNote">提交　'+esc(x.submitted||'旧版未记录')+'　/　启动　'+esc(x.started||'—')+'</div>'+
+ (ready?'<div class="qScope"><b>预测可信度 · 未量化</b><p>'+esc(info.scope)+'</p></div><div class="buttons">'+btn('下载 Excel','rsRunExcel',i)+btn('下载打印报告','rsRunReport',i)+'</div>':'')
+}
+async function saveReport(x,format){
+ const result=await send('export',{job:x.job,format})
+ const blob=new Blob([Uint8Array.from(atob(result.content),c=>c.charCodeAt(0))],{type:format==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/html;charset=utf-8'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=result.file;document.body.append(a);a.click()
+ a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),25000)
+}
+
+ function result(x){
+   const pred=x.kind==='admet'
+   const fields=x.rows.length?Object.keys(x.rows[0]):[]
+   const entries=pred?x.rows.map(row=>predictionTable(x,row)).join(''):table(fields.map(k=>labels[k]||k),x.rows.map(o=>fields.map(k=>esc(o[k]??'—'))))
+   return '<div class="rGuide">'+esc(groups[x.kind])+' · '+esc(x.job)+' · '+esc(x.state)+'<br>记录于 '+esc(x.seen)+(x.model?' · '+esc(x.model):'')+'</div>'+
+   details61(x)+(x.kind==='md'?mdQcCard618(x):poseQcTable614(x))+(x.rows.length?entries:'<p>'+esc(x.error||(pred?(x.state==='运行中'?'台式机正在计算，稍后请刷新状态。':(info.hold||[]).join(' · ')||'已排队，可在计算队列中查看状态。'):'未读取到可用数值，请检查原任务。'))+'</p>')+
+   (x.total>200?'<p>仅显示原报告前 200 行内的有效摘要。</p>':'')+
+   (x.files?'<details><summary>原始文件校验信息</summary>'+Object.entries(x.files).map(([name,h])=>'<p>'+esc(name)+' SHA-256<br><code>'+esc(h)+'</code></p>').join('')+'</details>':'')+
+   '<p>'+(pred?'仅为模型输出，分数不是临床发生率。未核对适用域，不能用于人体剂量或安全性结论。':x.via65?'直连回执 '+esc(x.receipt)+'。计算结果仅用于研究比较，不等同于实测数据。':'任务编号由台式机操作人员核对并关联。原行号对应原报告，不据此自动推定分子或蛋白身份。')+'</p>'
+ }
+ const send=(op,data={})=>api('run.'+op,{id:context.id,version:context.version,...data})
+function describe60(found){
+ const s=found.summary
+ if(!s)return ''
+ const k=s.kind,label=k==='md'?'动力学':'对接'
+ const bad=Object.entries(s.reasons).map(([why,n])=>esc(why)+' '+n+' 条').join('，')
+ const other=s.scope.other
+ const rows=s.scope.scripts||[]
+ const scriptInfo=k==='md'&&rows.length?'<div class="py60"><b>Python 独立批次</b><p>检查 results / four_progestins_production 下的固定位置</p>'+
+ table(['批次位置','检查状态','请求文件','报告文件'],rows.map(r=>[esc(r.label),esc(r.state),String(r.requests),String(r.reports)]))+
+ '<small>仅统计文件名。存在报告不能证明模拟成功。自定义路径未纳入统计，独立文件不会自动关联。</small></div>':''
+ const msg=!s.counts[k]?'当前公共目录没有符合编号格式的'+label+'目录。':!s.matched?'有'+label+'目录，但没有匹配当前关键词的编号。':!s.examined?'本页目录已变化，请重新查找。':!found.items.length?'本页候选记录都被过滤。':found.items.every(r=>r[1]==='失败')?'本页可见记录均为原任务失败状态，历史读取正常。':'已读取本页的原任务状态。'
+ return '<div class="audit60" role="status"><div class="spread"><b>历史范围检查</b><span>'+esc(s.scope.source)+'</span></div>'+
+ '<p>'+esc(s.scope.comparison)+(s.scope.location?' · '+esc(s.scope.location):'')+(other?'。另一处 V9 标准公共目录有 '+other.dock+' 个对接编号、'+other.md+' 个动力学编号。未切换目录。':'')+'</p>'+
+ '<div class="count60"><span>对接目录 <b>'+s.counts.dock+'</b></span><span>动力学目录 <b>'+s.counts.md+'</b></span><span>流程目录 <b>'+s.counts.wf+'</b></span></div>'+
+ '<p>'+msg+'</p><p>符合检索 '+s.matched+' 个 · 本页检查 '+s.examined+' 个 · 可显示 '+found.items.length+' 条'+(found.more?' · 还有下一页':'')+'</p>'+
+ (bad?'<p class="warn60">本页过滤原因　'+bad+'</p>':'')+
+ (s.unusual||s.skipped?'<p>另有 '+s.unusual+' 个'+label+'目录编号不规范，'+s.skipped+' 项非普通目录或不可读取。</p>':'')+
+ '<small>流程目录不代表动力学作业。未查看个人账号目录、归档和轨迹。</small>'+scriptInfo+'</div>'
+}
+
+let page60=[],scope60='dock',term60='',offset60=0
+async function browse60(reset,next){
+ if(reset){scope60='dock';term60='';offset60=0}
+ else{
+  const changed=scope60!==$('historyType').value||term60!==$('historyText').value.trim().toLowerCase()
+  scope60=$('historyType').value;term60=$('historyText').value.trim().toLowerCase()
+  offset60=changed?0:Math.max(0,offset60+next)
+ }
+ preview=null;$('runPreview').innerHTML=''
+ const wrap=$('nativePicker')
+ wrap.innerHTML='<p>正在读取本机记录…</p>'
+ try{
+ const found=await send('browse',{kind:scope60,q:term60,offset:offset60})
+ page60=found.items
+ wrap.innerHTML='<div class="history60"><div class="rRow"><select id="historyType" aria-label="记录类别">'+opts({dock:'分子对接',md:'分子动力学',py:'Python 独立批次'},scope60)+'</select><input id="historyText" placeholder="'+(scope60==='py'?'批次或索引号':'日期或编号片段（可选）')+'" maxlength="40" value="'+esc(term60)+'">'+btn('查找','rsRunFind')+'</div>'+
+ (found.independent?independent61(found):describe60(found)+(page60.length?table(['原记录','状态快照','操作'],page60.map(([j,s],i)=>[esc(j),esc(s),btn('预览','rsRunPreview',i,'plain')])):''))+
+ '<div class="buttons">'+(offset60?btn('上一页','rsRunBack'):'')+(found.more?btn('下一页','rsRunNext'):'')+'</div></div>'
+ $('historyType').onchange=()=>guard(()=>browse60(false,0))
+ }catch(e){wrap.innerHTML='<p class="warn60">'+esc(e.message)+'</p>'}
+}
+
+ function drawRun(){
+   $('detail').classList.add('runWide')
+   $('content').innerHTML='<h2>计算与结果</h2><p>'+esc(context.title)+' · '+esc(context.id)+' · V'+context.version+'</p>'+
+   direct65()+review60(info)+native60(info)+(info.skipped?'<p class="warn60">有 '+info.skipped+' 条记录未自动更新，保留上次快照。请展开记录检查时间并单独同步。</p>':'')+
+   '<div id="admetPanel65" class="runBlock"><div class="spread"><h3>ADMET-AI · CPU 预测</h3>'+btn('提交预测','rsRunPredict','','primary')+'</div><p id="modelHint"></p>'+admetGate67()+(info.prior&&info.editable&&info.ready&&!info.runs.some(x=>x.checks&&Object.values(x.checks).some(m=>Object.values(m).some(a=>!a.legacy)))?btn('重新预测以保留原值','rsRunCapture'):'')+'</div>'+
+   evaluationPanel67()+
+   '<div class="spread"><h3>本版本记录 · '+info.runs.length+'</h3><div class="buttons">'+btn('刷新状态','rsRunReload')+(info.runs.length?btn('导出记录','rsRunExport'):'')+'</div></div><p>V9 直连作业由台式机持续跟踪。历史关联记录可单独同步。</p>'+
+   info.runs.map((x,i)=>'<details class="runRecord"><summary>'+esc(groups[x.kind])+' · '+esc(x.job)+' · '+esc(x.state)+'</summary>'+(x.kind==='admet'?extraResult(x,i):'')+result(x)+(x.kind==='admet'||x.via65||!info.editable?'':'<div class="buttons">'+btn('同步','rsRunSync',i)+(info.local?btn('取消关联','rsRunUnlink',i):'')+'</div>')+'</details>').join('')+
+   paperBox()+'<p id="runFeedback" role="status"></p>'
+   const g67=info.admet67
+   const warn=!info.editable?'此任务只读，可查看已共享的结果。':!info.supported?'当前任务没有通过结构核验的化合物（需具备已核验 SMILES 的跨库资料卡或审核通过的补录，或使用内置参考分子）。':info.runs.some(x=>x.kind==='admet'&&['排队中','等待资源','运行中'].includes(x.state))?'已有预测作业。可在计算队列中查看，或刷新本页。':info.prior?'已有同版本有效记录 '+info.prior+'，已直接显示。无需重复预测。':!info.ready?'预测环境尚未通过自检。请在台式机运行 Enable_ADMET.cmd。':''
+   $('admetPanel65').hidden=!!(info.v9&&!info.supported&&!info.hub.tools.includes('admet')&&!info.runs.some(x=>x.kind==='admet'))
+   $('modelHint').textContent=warn||('将提交 '+(g67?.eligible?.length||0)+' 个通过结构核验的分子'+(g67?.excluded?.length?'（已排除 '+g67.excluded.length+' 个）':'')+'，由台式机 CPU 依次计算，无需开放数据库维护。'+(info.hold?.length?'当前将等待 · '+info.hold.join(' · '):''))
+   $('content').querySelector('[data-a="rsRunPredict"]').disabled=!!warn
+   if(!$('detail').open)$('detail').showModal()
+   bind65()
+   bindEval67()
+ }
+ async function reload(){
+   info=await send('list');preview=null;page60=[];drawRun()
+ }
+ $('detail').addEventListener('close',()=>{++watchEpoch65;clearTimeout(watchTimer65);if(chem3dState611.cleanup){try{chem3dState611.cleanup()}catch(_){}chem3dState611.cleanup=null}$('detail').classList.remove('runWide')})
+ return async(a,v)=>{
+  try{
+   if(a.startsWith('rsResults'))return await center61(a,v)
+   if(a==='rsPoseQcGuide614')return openPoseQcGuide614()
+   if(a.startsWith('rsOt'))return await otAction612(a,v)
+   if(a.startsWith('rsEvalTab67')||a==='rsEvalCmp612'||a.startsWith('rsChem'))return await chemAction67(a,v)
+   if(a.startsWith('rsRun65'))return await directAction65(a,v)
+   if(a.startsWith('rsQueue65'))return await configAction65(a,v)
+   if(a.startsWith('rsQueue'))return await queuePage(a,v,a!=='rsQueue')
+   if(a==='rsRunQueued'){
+    const x=(v[0]==='a'?qPage.active:qPage.recent)[+v.slice(1)]
+    const saved=await call('get',{id:x.task,version:x.version})
+    context={id:x.task,version:x.version,title:saved.title}
+    await reload()
+    const i=info.runs.findIndex(r=>r.job===x.job)
+    const target=document.querySelectorAll('.runRecord')[i]
+    if(target){target.open=true;target.scrollIntoView({block:'nearest'})}
+    return
+   }
+   if(a==='rsRunView'){
+    const x=v==='current'?r:dataList.rows[+v]
+    if(v==='current'&&dirty)return msg('请先保存任务修改')
+    context={id:x.id,version:x.version,title:x.title}
+    return await reload()
+   }
+   if(a==='rsRunReload')return await reload()
+   if(a==='rsRunReview'){
+    await send('review',{seq:info.hub.seq,action:v,comment:$('reviewMemo').value.trim()})
+    await reload()
+    if($('rFind'))await tasks()
+    return
+   }
+   if(a==='rsRunCheck'){
+    $('nativeReport').innerHTML=health60(await send('diagnostic'));return
+   }
+   if(a==='rsRunBrowse')return await browse60(true,0)
+   if(['rsRunNext','rsRunBack','rsRunFind'].includes(a))return await browse60(false,a==='rsRunNext'?10:a==='rsRunBack'?-10:0)
+   if(a==='rsRunPreview'){
+    preview=null;$('runPreview').innerHTML=''
+    const job=page60[+v][0],kind=job.startsWith('py_')?'md':job.split('_')[0]
+    const p=await send('preview',{job,kind})
+    preview=p
+    $('runPreview').innerHTML=result(p.preview)+'<p>请核对任务归属、原记录、研究对象及共享范围。系统不会按账号同名或编号相似自动配对。关联后，本任务获授权的成员均可读取摘要。</p>'+(p.duplicate?'<p class="note61">这个版本已关联同一文件，已阻止重复关联。</p>':btn(p.exists?'核对并更新关联':'核对并关联','rsRunBind','','primary'))
+    $('runPreview').scrollIntoView({block:'nearest'})
+    return
+   }
+   if(a==='rsRunBind'){
+    if(!preview)throw Error('请重新选择记录')
+    const {job,kind}=preview.preview
+    if(!confirm('关联 '+job+' 到 '+context.id+' V'+context.version+'，并向任务授权成员共享来源标记、研究对象、已记录参数与数值摘要？'))return
+    await send('link',{job,kind,digest:preview.digest,confirm:true})
+    await reload();if($('rFind'))await tasks();if($('search61'))await center61('rsResultsRefresh');return
+   }
+   if(a==='rsRunSync'||a==='rsRunUnlink'){
+    const {job,kind}=info.runs[+v]
+    if(a==='rsRunUnlink'&&!confirm('取消此关联并移除共享摘要？原工作台文件保持原样。'))return
+    await send(a==='rsRunSync'?'refresh':'unlink',{job,kind});await reload();if($('search61'))await center61('rsResultsRefresh');return
+   }
+   if(a==='rsRunPredict'||a==='rsRunCapture'){
+    const capture=a==='rsRunCapture'
+    const g67=info.admet67||{}, onlySt=admetSteroidOnly612
+    const okN=(onlySt&&g67.eligibleSteroid?g67.eligibleSteroid:g67.eligible)?.length||0
+    const exN=(onlySt&&g67.excludedSteroid?g67.excludedSteroid:g67.excluded)?.length||0
+    if(!confirm(capture?'保留原有历史记录并重新计算一次，采集新输出。旧版已丢弃的异常值无法恢复。':'提交至台式机预测队列？将计算 '+okN+' 个通过结构核验的分子'+(onlySt?'（仅限甾体）':'')+(exN?'（排除 '+exN+' 个未核验条目）':'')+'。'))return
+    const answer=await send('predict',{capture,steroid_only:onlySt})
+    await reload()
+    $('runFeedback').textContent=answer.notice
+    return
+   }
+   if(a==='rsRunExcel'||a==='rsRunReport')return await saveReport(info.runs[+v],a==='rsRunExcel'?'xlsx':'html')
+   if(a==='rsRunMeasure'){
+    await send('measure',{compound:$('evMol').value,endpoint:$('evEnd').value,reading:$('evRead').value,unit:$('evUnit').value,ref:$('evSource').value,conditions:$('evNote').value,confirmed:$('evCheck').checked})
+    return await reload()
+   }
+   if(a==='rsRunRetract'){
+    if(confirm('撤回这条手工录入的文献实测值？')){await send('retract',{uid:info.measurements[+v].uid});return await reload()}
+    return
+   }
+   if(a==='rsRunExport')return exportJSON({...context,review:info.hub,id:context.id+'_runs',runs:info.runs})
+  }catch(e){
+   if($('detail').open&&$('v9feedback65')&&(a.startsWith('rsRun65')||a.startsWith('rsQueue65'))){$('v9feedback65').textContent=e.message;$('v9feedback65').scrollIntoView({block:'nearest'})}
+   else if($('detail').open&&$('csMsg611')&&a.startsWith('rsChemS')){$('csMsg611').textContent=e.message}
+   else if($('detail').open&&$('runFeedback')){$('runFeedback').textContent=e.message;$('runFeedback').scrollIntoView({block:'nearest'})}
+   else msg(e.message)
+  }
+ }
+})()
+
+ return async(a,v)=>{
+  if(a==='rsPoseQcGuide614')return runActions(a,v)
+  if(a.startsWith('rsOt'))return runActions(a,v)
+  if(a==='rsEvalCmp612')return runActions(a,v)
+  if(a.startsWith('rsUpdate'))return update62(a,v)
+  if(a.startsWith('rsRun')||a.startsWith('rsQueue')||a.startsWith('rsResults')||a.startsWith('rsEvalTab67')||a.startsWith('rsChem'))return runActions(a,v)
+  if(a==='rsCatalog'){if(!$('work').hidden)return;await refresh();navigation('Catalog');return}
+  if(a==='rsList'||a==='rsReset'){skip=0;filter='';status60='';return tasks()}
+  if(a==='rsListPrev'||a==='rsListNext'){skip=Math.max(0,skip+(a==='rsListPrev'?-20:20));return tasks()}
+  if(a==='rsOpen')return loadTask(dataList.rows[+v].id)
+  if(a==='rsNew'){if(!canReplace())return;r=null;dirty=false;src='compound';term='';start=0}
+  if(a==='rsBring'){
+   const row=view.rows[+v]
+   let x=await call('lookup',{group,key:row[0]})
+   if([x.name,x.cas,x.cid,x.chembl,x.gene,x.uniprot,x.pdb,x.aliases,x.source,x.rev].some((value,index)=>value!==row[index+1]))throw Error('该记录已变化，刷新后请重新核对。')
+   if(r&&!latest()){if(!confirm('当前为历史版本，是否新建任务？'))return;r=null}
+   if(!r)r=blank(group==='compound'?0:1)
+   add(x);src=group;start=0;term=x.key;return renderDesk()
+  }
+  if(!r)r=blank(0)
+  if(a==='rsDesk'||a==='rsNew')return renderDesk()
+  if(a==='rsPrev'||a==='rsNext'){start=Math.max(0,start+(a==='rsPrev'?-25:25));return search()}
+  if(a==='rsClear'){start=0;term='';$('rTerm').value='';return search()}
+  if(a==='rsGroup'){src=v;term='';start=0;return renderDesk()}
+  if(a==='rsDetail')return detail(res.rows[+v])
+  if(a==='rsSelected')return detail(r.items[+v],change(r.items[+v]))
+  if(a==='rsExport'){
+    exportJSON({id:r.id||'',version:r.version,category:modes[r.mode],title:r.title,note:r.note,tools:r.tools||[],items:r.items,counts:counts(),saved:r.saved||null,unsaved:dirty,status:'仅导出输入清单，计算记录请单独导出'})
+    return
+  }
+  if(a==='rsCopy'){
+   if(retired65(r.mode))return msg('该历史模块已停用')
+   r={...r,readOnly:false,id:'',version:0,latest:0,title:(r.title+' · 副本').slice(0,100),saved:null};dirty=true
+   return renderDesk()
+  }
+  if(!latest())return msg('历史版本只读')
+  if(a==='rsRef65'){
+    const z=await api('v9.catalog')
+    if(!z.catalog){msg(z.health+'。请先在计算队列检查连接与运行环境。');return}
+    const rows=[...z.catalog.ligands.map(o=>['compound',o.key,o.label]),...Object.entries(Object.groupBy?Object.groupBy(z.catalog.receptors,o=>o.key):z.catalog.receptors.reduce((m,x)=>{(m[x.key]??=[]).push(x);return m},{})).map(([k,rows])=>['human',k,rows[0].target+' · '+rows.map(p=>p.id).join(' / ')])]
+    $('content').innerHTML='<h2>V9 可用条目</h2><p>与台式机参考目录相符的编号。选择后加入当前清单，保存后可选择具体结构与参数。</p><div id="pick65">'+rows.map(([g,k,n])=>'<label class="vChip65"><input type="checkbox" data-ref65="'+g+'" value="'+esc(k)+'" '+(find({group:g,key:k})>=0?'checked disabled':'')+'><span><b>'+esc(n)+'</b><small>'+esc(k)+'</small></span></label>').join('')+'</div><p id="refNotice65"></p>'+btn('加入清单','rsInclude65','','primary')
+    $('detail').showModal();return
+  }
+  if(a==='rsInclude65'){
+   try{
+    const selected=Array.from(document.querySelectorAll('[data-ref65]:checked:not(:disabled)'))
+    if(!selected.length)throw Error('请至少选择一个新条目')
+    const fresh=[]
+    for(const el of selected)fresh.push(await call('lookup',{group:el.dataset.ref65,key:el.value}))
+    limit(r.items.length+fresh.length)
+    fresh.forEach(add);$('detail').close();repaint()
+   }catch(e){$('refNotice65').textContent=e.message}
+   return
+  }
+  if(a==='rsRecommend'){r.tools=[...defaults60[r.mode]];dirty=true;return renderDesk()}
+  if(a==='rsDirection'){
+   if(r.mode>1||![0,1].includes(+v)||r.mode===+v)return
+   r.mode=+v;src=r.mode===1?'human':'compound';term='';start=0
+   dirty=dirty||!!r.id||r.items.length>0;return renderDesk()
+  }
+  if(a==='rsMode'){
+   if(![0,3,4].includes(+v)||r.mode===+v||(+v===0&&r.mode===1))return
+   r.mode=+v;r.tools=[...defaults60[r.mode]];src=r.mode===1?'human':'compound';term='';start=0
+   dirty=dirty||!!r.id||r.items.length>0
+   return renderDesk()
+  }
+  if(a==='rsPage'){
+   const unseen=res.rows.filter(x=>find(x)<0)
+   if(unseen.length){limit(r.items.length+unseen.length);unseen.forEach(add)}
+   else for(const x of res.rows)remove(find(x))
+   repaint();return
+  }
+  if(a==='rsRemove'){remove(+v);repaint();return}
+  if(a==='rsUse'){
+   const prior=r.items[+v],t=change(prior),x=t.current
+   if(confirm('替换 '+x.key+' 的目录快照？\n原记录 '+[prior.name,prior.source,prior.rev].join(' · ')+'\n新记录 '+[x.name,x.source,x.rev].join(' · '))){
+    r.items[+v]=x;r.changes=r.changes.filter(y=>y!==t);dirty=true;repaint()
+   }
+   return
+  }
+  if(a==='rsSave'||a==='rsCompute'){
+   if(!r.title.trim())return msg('请填写任务名称')
+   if(!inputs())return msg(guidance[r.mode])
+   if(r.changes.length)return msg('请核对已更新的条目或移除失效记录')
+   if(!dirty&&r.id)return a==='rsCompute'?runActions('rsRunView','current'):msg('任务已保存')
+   const out=await call('save',{id:r.id||'',version:r.version,title:r.title,mode:r.mode,note:r.note,tools:r.tools||[],items:r.items.map(({key,group,signature})=>({key,group,signature}))})
+   r={...out,latest:out.version,changes:[]};dirty=false
+   msg('已保存 '+r.id+' · 版本 '+r.version)
+   if(a==='rsCompute'){await renderDesk();return runActions('rsRunView','current')}
+   skip=0;filter='';status60='';return tasks()
+  }
+ }
+})()
+</script>

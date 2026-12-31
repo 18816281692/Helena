@@ -1,0 +1,6 @@
+# Preserve exact byte-for-byte line endings for SHA-256 verified DrugLab files
+# (prevents LF/CRLF drift between Windows and Linux CI runners)
+app/** -text
+updater/** -text
+v9_patch/** -text
+*.cmd -text
